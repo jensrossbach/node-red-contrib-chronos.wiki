@@ -1,0 +1,1 @@
+**node-red-contrib-chronos** - Copyright (c) 2020 Jens-Uwe Rossbach. Licensed under the MIT License.
