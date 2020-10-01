@@ -1,3 +1,0 @@
-# Configuration Node
-
-Under construction!
