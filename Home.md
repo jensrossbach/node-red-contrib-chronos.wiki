@@ -1,8 +1,16 @@
-# Documentation
-
 Welcome to the documentation of the Node-RED package **node-red-contrib-chronos**. This package comes with time-based scheduling, queueing, routing and filtering nodes. Times can be expressed as user specified times or calculated based on the sun or moon position. There are predefined sun and moon positions but it is also possible to specify own custom sun positions based on the solar zenith angle.
 
-## Time Input
+# Nodes
+
+The following nodes are available, please click on the link to get further help.
+
+* [Configuration Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node)
+* [Scheduler Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Scheduler-Node)
+* [Delay Until Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Delay-Until-Node)
+* [Time Switch Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node)
+* [Time Filter Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node)
+
+# Time Input
 Each of the nodes somehow deals with times or time ranges. These times can specified in different ways depending on what is selected with the button on the left side of the time input fields. When clicking on the button, a popup menu appears and the type of input can be selected.
 
 ![Input Type Selection](images/input_type_selection.png)
@@ -16,7 +24,7 @@ The provided possibilities are described in more detail in the following table.
 |![Moon Position](images/input_type_moon.png)|The moon position input is similar to the sun position input but calculates the time based on the selected position of the moon.<br>![Moon Position Selection](images/moon_pos_selection.png)|
 |![Custom Sun Position](images/input_type_custom.png)|This input type allows to specify one of the user-defined sun positions which can be defined in a [configuration node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node). The entered name must match the name of the sun position for either the rising or the setting sun.|
 
-## Error Handling
+# Error Handling
 
 Any error that the user should be aware of is catchable using a catch node. Such errors include invalid time formats and if the time for a given sun or moon positions cannot be calculated at the current date and the configured geographical location. This can happen for instance for sun position based times at very northern locations at specific seasons, when the sun is always above or below the horizon. Also if the moon never rises or sets, the moon position based time cannot be calculated. In this case, an error is emitted and when caught by a catch node, depending on the emitting node, details of the error are either added to the received input message as a property with the name `errorDetails` or provided as standalone message. If the input message already contains a property called `errorDetails`, it is renamed to `_errorDetails`.
 
@@ -32,13 +40,3 @@ The provided error information looks like the following:
 ```
 
 The properties `alwaysUp` and `alwaysDown` are only present if `type` is equal to "moon". In case of custom sun positions, property `type` is set to "sun" and `value` contains the custom sun position name prefixed by "\_\_cust\_".
-
-## Nodes
-
-The following nodes are available, please click on the link to get further help.
-
-* [Configuration Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node)
-* [Scheduler Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Scheduler-Node)
-* [Delay Until Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Delay-Until-Node)
-* [Time Switch Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node)
-* [Time Filter Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node)

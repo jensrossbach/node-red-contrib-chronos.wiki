@@ -5,23 +5,26 @@ The scheduler node can send messages or set global or flow variables at specific
 # Configuration
 On the configuration page, various settings of the node can be configured.
 
+## General
+![General Configuration](images/node_general.png)
+
 ### Name
 The name is optional and can be used to better distinguish different scheduler nodes. If omitted, a default name is displayed on the node instance.
 
 ### Configuration
 The configuration node to be used must be selected here.
 
-### Schedule
+## Schedule
 The schedule contains the list of scheduled events that will be triggered at the configured times. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. Each entry in the list can be configured as follows:
 
-#### Trigger
+### Trigger
 The first row defines the trigger for the event.
 
 ![Event Trigger](images/node_scheduler_trigger.png)
 
 The time can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). On the right to the time input is a numeric field where an offset can be specified which will be added to or substracted from the event time. The offset must be entered in minutes and can be in the range of -5h to +5h. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
-#### Output
+### Output
 The next two rows define the output of the event. The scheduler node supports sending messages on its output port as well as setting variables as a result of triggering events.
 
 ![Output](images/node_scheduler_output.png)
