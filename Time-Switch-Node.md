@@ -51,10 +51,10 @@ For operator _months_ each month of a year can be selected or cleared.
 ![Months](images/node_switchfilter_operands_months.png)
 
 ## Options
-If the options _Stop on first match_ is selected, evaluation of conditions is stopped on the first match, i.e. message are never routed to more than one output port.
+If the option _Stop on first match_ is selected, evaluation of conditions is stopped on the first match, i.e. message are never routed to more than one output port.
 
 # Input
 Incoming messages are routed to none, one or multiple of the configured output ports. If more than one condition is specified and _Stop on first match_ is not selected, messages are always cloned at the output ports.
 
 # Outputs
-Each output port is dedicated to a specific condition which is evaluated against the message's ingress time and date.
+Each output port is dedicated to a specific condition which is evaluated against the message's ingress time and date. If the condition evaluates to `true`, the message is forwarded to the corresponding output port.
