@@ -18,7 +18,7 @@ The configuration node to be used must be selected here.
 ![General Configuration](images/node_delay_target_time.png)
 
 ### When
-The time when the message buffer shall be flushed and all queued messages shall be can forwarded to the output port can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).
+The time when the message buffer shall be flushed and all queued messages shall be forwarded to the output port can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).
 
 ### Offset
 An offset can be specified which will be added to or substracted from the target time. The offset must be entered in minutes and can be in the range of -5h to +5h. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
@@ -34,7 +34,9 @@ Incoming input messages are passed through delayed but can also be used to contr
 }
 ```
 
-The properties `drop` and `flush` are mutually exclusive but both can be combined with property `enqueue` if needed. The latter only has a meaning when being paired with one of the other two. By default, a message containing either `drop` or `flush` is treated a control message and thereby not enqueued but discarded. By adding property `enqeue`, this default behavior is changed and the control message is treated like any other message, i.e. it will be enqueued and forwarded at the target time. As all previous messages in the queue are either dropped or sent out, the control message will be the first new message in the queue then.
+The properties `drop` and `flush` are mutually exclusive but both can be combined with property `enqueue` if needed. The latter only has a meaning when being paired with one of the other two. By default, a message containing either `drop` or `flush` is treated a control message and thereby not enqueued but discarded. By adding property `enqueue`, this default behavior is changed and the control message is treated like any other message, i.e. it will be enqueued and forwarded at the target time. As all previous messages in the queue are either dropped or sent out, the control message will then be the first new message in the queue.
+
+Calculation of the target time (from sun/moon position and offset randomization) only happens upon reception of the first incoming message when the queue is empty. All subsequently enqueued messages do not alter the target time anymore.
 
 # Outputs
 The output port forwards the queued messages either when the target time has been reached or if a message with property `flush` was received.
