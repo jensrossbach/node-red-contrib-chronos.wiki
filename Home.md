@@ -1,9 +1,9 @@
 # Documentation
 
-Welcome to the documentation of the Node-RED node package node-red-contrib-chronos. This package comes with time-based scheduling, queueing, routing and filtering nodes. Times can be expressed as user specified times or calculated based on the sun or moon position. There are predefined sun and moon positions but it is also possible to specify own custom sun positions based on the solar zenith angle.
+Welcome to the documentation of the Node-RED package **node-red-contrib-chronos**. This package comes with time-based scheduling, queueing, routing and filtering nodes. Times can be expressed as user specified times or calculated based on the sun or moon position. There are predefined sun and moon positions but it is also possible to specify own custom sun positions based on the solar zenith angle.
 
 ## Time Input
-Each of the nodes somehow deals with times or time ranges. These times can specified in different ways depending on what is selected with the button on the left side of the time input fields. When clicking on the button, a popup mean appears and the type of input can be selected.
+Each of the nodes somehow deals with times or time ranges. These times can specified in different ways depending on what is selected with the button on the left side of the time input fields. When clicking on the button, a popup menu appears and the type of input can be selected.
 
 ![Input Type Selection](images/input_type_selection.png)
 
@@ -24,10 +24,10 @@ The provided error information looks like the following:
 
 ```javascript
 {
-    "type":       "string",   // time type, can be one of "time", "sun", "moon"
-    "value":      "string",   // depending on the type either the time or the name of the sun/moon position
-    "alwaysUp":   "boolean",  // true if moon is always above the horizon, false otherwise
-    "alwaysDown": "boolean"   // true if moon is always below the horizon, false otherwise
+    "type":       typeof "string",   // time type, can be one of "time", "sun", "moon"
+    "value":      typeof "string",   // depending on the type either the time or the name of the sun/moon position
+    "alwaysUp":   typeof "boolean",  // true if moon is always above the horizon, false otherwise
+    "alwaysDown": typeof "boolean"   // true if moon is always below the horizon, false otherwise
 }
 ```
 
