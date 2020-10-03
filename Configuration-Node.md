@@ -30,4 +30,4 @@ This field specifies the name of the position for rising sun (i.e. in the mornin
 #### Set Name
 This field specifies the name of the position for setting sun (i.e. in the evening).
 
-**Note:** Names can be composed of letters, digits and underscores, must start with a letter and must be unique.
+**Note:** Names can be composed of letters, digits and underscores and must be unique.
