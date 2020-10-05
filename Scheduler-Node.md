@@ -50,6 +50,14 @@ For full messages, the message structure must be described in the third row as J
 
 ![Full Message Output Value](images/node_scheduler_output_fullmsg_json.png)
 
+## Options
+
+If the option _Dedicated output ports for schedule events_ is selected, the node will potentially have multiple output ports instead of a single one.
+
+![Multiple Output Ports](images/node_scheduler_multi_port.png)
+
+In this case, for each schedule event producing an output message, a dedicated output port is created and the event's output message is sent out via the corresponding output port.
+
 # Input
 The scheduler node can be controlled via specifically formed input messages. In this way it is possible to either disable or re-enable the schedule or parts of it.
 
