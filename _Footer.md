@@ -1,1 +1,2 @@
-**node-red-contrib-chronos** - Copyright (c) 2020 Jens-Uwe Rossbach. Licensed under the MIT License.
+**node-red-contrib-chronos** - Copyright (c) 2020 Jens-Uwe Rossbach. Licensed under the MIT License.<br>
+[Home](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home) | [Configuration](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node) | [Scheduler](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Scheduler-Node) | [Delay Until](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Delay-Until-Node) | [Time Switch](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node) | [Time Filter](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node)
