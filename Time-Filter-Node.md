@@ -53,6 +53,13 @@ For operator _months_ each month of a year can be selected or cleared.
 ## Options
 If the option _All conditions must match_ is selected, all conditions must evaluate to `true` in order to forward the message (logical AND combination). Otherwise only a single condition must match (logical OR combination).
 
+If the option _Annotate only, do not filter_ is selected, incoming messages are forwarded in any case and the evaluation result of each condition is stored as an array of boolean values in property `msg.evaluation`. If the message already contains a property with this name, it is renamed to `msg._evaluation`. In annotation only mode, the option _All conditions must match_ is ignored.
+
+The annotaton only mode is useful in case that the built-in expression possibilities (logical OR and logical AND combination of all conditions) are not sufficient. In this case, a function node can be connected downstream in order to form more complex expressions with the evaluation results of the configured conditions and filter accordingly.
+
+![Annotation Only Mode](images/node_filter_annotation.png)
+
+
 # Input
 Incoming messages are either forwarded to the output port or discarded.
 

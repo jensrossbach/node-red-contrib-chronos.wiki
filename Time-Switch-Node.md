@@ -30,6 +30,9 @@ The operator defines the type of operands which are used to evaluate the conditi
 |outside|This operator checks if the message ingress time is before the first or after the second specified time.|
 |week days|This operator checks if the message ingress date is at one of the selected week days.|
 |months|This operator checks if the message ingress date is at one of the selected months.|
+|otherwise|This operator evaluates to true if all other conditions do not match.|
+
+**Note:** Operator _otherwise_ is only allowed once per node instance and must not be the only condition.
 
 ### Operands
 For operators _before_ and _after_ a single comparison time and for operators _between_ and _outside_ two comparison times have to be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).
@@ -54,7 +57,7 @@ For operator _months_ each month of a year can be selected or cleared.
 If the option _Stop on first match_ is selected, evaluation of conditions is stopped on the first match, i.e. message are never routed to more than one output port.
 
 # Input
-Incoming messages are routed to none, one or multiple of the configured output ports. If more than one condition is specified and _Stop on first match_ is not selected, messages are always cloned at the output ports.
+Incoming messages are routed to none, one or multiple of the configured output ports. If the message is delivered to more than one port, it will be cloned at each but the first port.
 
 # Outputs
 Each output port is dedicated to a specific condition which is evaluated against the message's ingress time and date. If the condition evaluates to `true`, the message is forwarded to the corresponding output port.
