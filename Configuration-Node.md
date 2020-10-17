@@ -11,7 +11,7 @@ The name is optional and can be used to better distinguish different configurati
 The latitude denotes the northern or southern distance to the Equator in degrees and is expressed as floating point value between -90° and 90°.
 
 #### Longitude
-The latitude denotes the western or eastern distance to the prime meridian near Greenwich, England in degrees and is expressed as floating point value between -180° and 180°.
+The longitude denotes the western or eastern distance to the prime meridian near Greenwich, England in degrees and is expressed as floating point value between -180° and 180°.
 
 #### Map
 The entered coordinates are visualized on a map provided by [OpenStreetMap](https://www.openstreetmap.org). This helps verifying that the entered latitude and longitude values are correct.
