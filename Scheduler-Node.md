@@ -83,4 +83,4 @@ If `msg.payload` is a boolean value, the entire schedule is enabled if true and 
 If `msg.payload` is an array, each element must be a boolean value and corresponds to the event in the schedule at the same index. If the value is true, the matching event is enabled, otherwise it is disabled.
 
 # Outputs
-Scheduled messages, i.e. for events which have set its output type to message property or full message, are sent to the output port of this node. The structure and content of the messages can be defined through the [configuration](#output).
+Scheduled messages, i.e. for events which have set its output type to message property or full message, are sent to the output port(s) of this node. The structure and content of the messages can be defined through the [configuration](#output).
