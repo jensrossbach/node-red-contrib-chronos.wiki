@@ -32,7 +32,7 @@ The operator defines the type of operands which are used to evaluate the conditi
 |months|This operator checks if the message ingress date is at one of the selected months.|
 
 ### Operands
-For operators _before_ and _after_ a single comparison time and for operators _between_ and _outside_ two comparison times have to be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).
+For operators _before_ and _after_ a single comparison time and for operators _between_ and _outside_ two comparison times have to be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). If the second time is equal to or before the first time, one day is added to the second time, so that you can specify a maximum range of 24 hours.
 
 ![Time Operands](images/node_switchfilter_operands_time.png)
 
