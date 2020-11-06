@@ -37,9 +37,9 @@ The provided possibilities are described in more detail in the following table.
 
 | Selection | Description |
 |:---------:|-------------|
-|![Global Variable](images/node_scheduler_output_global.png)|This output type sets a global variable. The name of the variable has to be entered in the text field on the right to the selection button.|
-|![Flow Variable](images/node_scheduler_output_flow.png)|This output type sets a flow variable. The name of the variable has to be entered in the text field on the right to the selection button.|
-|![Message Property](images/node_scheduler_output_msg.png)|This output type sends a message with a single property. The name of the property has to be entered in the text field on the right to the selection button.|
+|![Global Variable](images/node_global_variable.png)|This output type sets a global variable. The name of the variable has to be entered in the text field on the right to the selection button.|
+|![Flow Variable](images/node_flow_variable.png)|This output type sets a flow variable. The name of the variable has to be entered in the text field on the right to the selection button.|
+|![Message Property](images/node_msg_property.png)|This output type sends a message with a single property. The name of the property has to be entered in the text field on the right to the selection button.|
 |![Full Message](images/node_scheduler_output_fullmsg.png)|This output type sends a message which is completely customizable.|
 
 For global and flow variables as well as message properties, the content is specified on the third row and can be of various types (the types are not described in more detail as they are provided by Node-RED and should be well known):
