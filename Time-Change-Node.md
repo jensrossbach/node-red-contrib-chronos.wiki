@@ -1,0 +1,72 @@
+The time change node is similar to the Node-RED change node, but all set and change operations are based on date and time values. The node sets message properties, flow variables or global variables to specific times or manipulates and converts timestamps from these input fields. Multiple actions can be configured per node which will be executed in the specified order. It is also possible to chain different actions for the same property or variable.
+
+![Time Change Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/master/images/change.png)
+
+# Configuration
+On the configuration page, various settings of the node can be configured.
+
+## General
+![General Configuration](images/node_general.png)
+
+### Name
+The name is optional and can be used to better distinguish different time filter nodes. If omitted, a default name is displayed on the node instance.
+
+### Configuration
+The configuration node to be used must be selected here.
+
+## Change Rules
+The change rules are executed one after another. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. Each entry in the list can be configured as follows:
+
+### Action
+![Action](images/node_change_action.png)
+
+The action defines the type of operation to be executed. The provided possibilities are described in more detail in the chapters below.
+
+### Target
+![Target](images/node_change_target.png)
+
+The target defines the input value that will be set or changed. This can be either a message property, a flow variable or a global variable.
+
+### Set Action
+Sets/overwrites the target value with a date and time value, which can be one of:
+
+![Set Action](images/node_change_set_selection.png)
+
+The provided possibilities are described in more detail in the following table.
+
+| Selection | Description |
+|:---------:|-------------|
+|![Current Time](images/node_change_current_time.png)|Sets the target value to the current time|.
+|![Date and Time](images/input_type_date.png)|Sets the target value to a specific date and time. The date has to be entered in the form `YYYY-MM-DD` and the time has to be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
+
+### Change Action
+Modifies the timestamp value of the selected target according to the configured manipulation and conversion rules. The original target value can be either a number containing the milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string). In the latter case, the modified value will be a numerical timestamp unless the change action _To String_ (see below) is configured as last rule for the target.
+
+The different possibilities for changing the target are described in below chapters.
+
+#### Set
+![Set](images/node_change_setpart.png)
+
+Modifies a part of the target timestamp. The part to be changed can be selected in the dropdown box.
+
+#### Add / Subtract
+![Add/Subtract](images/node_change_addsub.png)
+
+Adds time to or subtracts time from the target timestamp. The amount of time has to entered as number and the unit of time to be added/subtracted can be selected in the dropdown box.
+
+#### Start Of / End Of
+![Start of / end of](images/node_change_startendof.png)
+
+Sets the target timestamp to the start or end of a unit of time. The unit of time can be selected in the dropdown box.
+
+#### To String
+![To String](images/node_change_tostring.png)
+
+Converts the target timestamp to a string representation. The format of the string is specified via the text box and must follow the rules from the [Moment.js documentation](https://momentjs.com/docs/#/displaying/format).
+
+
+# Input
+Incoming messages are modified if there are change rules containing message property based targets.
+
+# Outputs
+The output port forwards any incoming message.
