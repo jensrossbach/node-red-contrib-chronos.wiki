@@ -26,17 +26,34 @@ An offset can be specified which will be added to or substracted from the target
 # Input
 Incoming input messages are passed through delayed but can also be used to control the queueing behavior of the node. For this purpose, the following properties (of any type and value) must be added:
 
-```javascript
-{
-    "drop":    typeof "any",  // drops all queued messages if present
-    "flush":   typeof "any",  // sends out all queued messages immediately if present
-    "enqueue": typeof "any",  // enqueues control message
-}
-```
+| Property    | Type | Description                                         |
+|-------------|------|-----------------------------------------------------|
+|`msg.drop`   | Any  |Drops all queued messages if present.                |
+|`msg.flush`  | Any  |Sends out all queued messages immediately if present.|
+|`msg.enqueue`| Any  |Enqueues control message.                            |
 
 The control properties `drop` and `flush` are mutually exclusive but can both be combined with property `enqueue` if needed. The latter only has a meaning when being paired with one of the other two. By default, a message containing either `drop` or `flush` is treated a control message and thereby discarded and not enqueued. But sometimes it is required that a normal message which shall pass through the node, must control the queueing at the same time. This can be achieved by adding property `enqueue`, which changes the default behavior and the control message is treated like any other message, i.e. it will be enqueued and forwarded at the target time. Additionally, the control properties will be deleted from the message. As all previous messages in the queue are either dropped or sent out, the control message will then be the first new message in the queue.
 
 Calculation of the target time (from sun/moon position and offset randomization) only happens upon reception of the first incoming message when the queue is empty. All subsequently enqueued messages do not alter the target time anymore.
+
+### Examples
+
+```javascript
+// drops all queued messages including this one
+{
+    "drop": true
+}
+```
+
+```javascript
+// sends out all queued messages immediately and enqueues this one
+{
+    "topic":   "my/holy/message",
+    "payload": 42,
+    "flush":   true,
+    "enqueue": true
+}
+```
 
 # Outputs
 The output port forwards the queued messages either when the target time has been reached or if a message with property `flush` was received.

@@ -61,26 +61,30 @@ In this case, for each schedule event producing an output message, a dedicated o
 # Input
 The scheduler node can be controlled via specifically formed input messages. In this way it is possible to either disable or re-enable the schedule or parts of it.
 
+| Property | Type | Description |
+|----------|------|-------------|
+|`msg.payload`|Boolean|Enable entire schedule if `true` and disable otherwise.|
+|`msg.payload`|Array|Each element of the array must be a boolean value and corresponds to the event in the schedule at the same index. If the value is `true`, the matching event is enabled, otherwise it is disabled.|
+
+### Examples
+
 ```javascript
 {
-    "payload": typeof "boolean"  // enable/disable entire schedule
+    "payload": false  // disable entire schedule
 }
 ```
-
-If `msg.payload` is a boolean value, the entire schedule is enabled if true and disabled otherwise.
 
 ```javascript
 {
     "payload":
     [
-        typeof "boolean",  // enable/disable first event
-        typeof "boolean",  // enable/disable second event
-        ...
+        true,   // enable first event
+        false,  // disable second event
+        false,  // disable third event
+        true    // enable fourth event
     ]
 }
 ```
-
-If `msg.payload` is an array, each element must be a boolean value and corresponds to the event in the schedule at the same index. If the value is true, the matching event is enabled, otherwise it is disabled.
 
 # Outputs
 Scheduled messages, i.e. for events which have set its output type to message property or full message, are sent to the output port(s) of this node. The structure and content of the messages can be defined through the [configuration](#output).
