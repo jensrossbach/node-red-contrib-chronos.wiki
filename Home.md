@@ -1,4 +1,4 @@
-Welcome to the documentation of the Node-RED package **node-red-contrib-chronos**. This package comes with time-based scheduling, queueing, routing and filtering nodes. Times can be expressed as user specified times or calculated based on the sun or moon position. There are predefined sun and moon positions but it is also possible to specify own custom sun positions based on the solar zenith angle.
+Welcome to the documentation of the Node-RED package **node-red-contrib-chronos**. This package comes with time-based scheduling, queueing, routing, filtering and manipulating nodes. Times can be expressed as user specified times or calculated based on the sun or moon position. There are predefined sun and moon positions but it is also possible to specify own custom sun positions based on the solar zenith angle.
 
 # Nodes
 
@@ -44,3 +44,5 @@ The provided error information looks like the following:
 ```
 
 The properties `alwaysUp` and `alwaysDown` are only present if `type` is equal to "moon". In case of custom sun positions, property `type` is set to "sun" and `value` contains the custom sun position name prefixed by "\_\_cust\_".
+
+There are also more simple errors emitted in case of invalid user input (e.g. not existing flow variable selected as base time).
