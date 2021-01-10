@@ -67,6 +67,103 @@ For operator _months_ each month of a year can be selected or cleared.
 
 ![Months](images/node_switchfilter_operands_months.png)
 
+### Source
+![Source](images/node_switchfilter_source.png)
+
+When selecting _context_ in the source group of the dropdown menu, a global or flow context variable can be specified from which the condition will be loaded at runtime. This allows dynamic configuration of one more conditions and is useful, if the data for the conditions should be retrieved from a runtime source like e.g. a Node-RED dashboard UI. The content of the context variables is loaded on message ingress and must be an object with the following properties:
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `operator` | String | The operator for comparison, which can be one of "before", "after", "between", "outside", "weekdays", "months" or "otherwise". |
+| `operands` | Object, Array | The operand(s) for comparison, see below for content. |
+
+If `operator` is:
+- "before" or "after", `operands` must be an object.
+- "between" or "outside", `operands` must be an array containing two objects corresponding to the first and second operand.
+
+The objects must each include the following properties:
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `type` | String | The operand type, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
+| `value` | String | The operand value, whose content is depending on the operand type, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
+| `offset` | Number | The offset to the operand time in minutes, must be between -300 und +300. |
+| `random` | Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
+
+If `operator` is "weekdays", `operands` must be an object. It may contain boolean properties with names of days of the week. If `true`, the condition is fullfilled for base times on that day or not fulfilled if the property is `false` or not present.
+
+If `operator` is "months", `operands` must be an object. It may contain boolean properties with names of months of the year. If `true`, the condition is fullfilled for base times in that month or not fulfilled if the property is `false` or not present.
+
+If `operator` is "otherwise", `operands` is not required.
+
+#### Examples
+
+The following examples are JSON representations of context variables as they can be loaded by the time switch node.
+
+```javascript
+// condition evaluates to true if base time is before sunrise
+{
+    "operator": "before",
+    "operands":
+    {
+        "type":   "sun",
+        "value":  "sunrise",
+        "offset": 0,
+        "random": false
+    }
+}
+```
+
+```javascript
+// condition evaluates to true if base time is between sunset  minus 15 minutes (randomized) and 22:30
+{
+    "operator": "between",
+    "operands":
+    [
+        {
+            "type":   "sun",
+            "value":  "sunset",
+            "offset": -15,
+            "random": true
+        },
+        {
+            "type":   "time",
+            "value":  "22:30",
+            "offset": 0,
+            "random": false
+        }
+    ]
+}
+```
+
+```javascript
+// condition evaluates to true if base time is on a weekend
+{
+    "operator": "weekdays",
+    "operands":
+    [
+        "saturday": true,
+        "sunday":   true
+    ]
+}
+```
+
+```javascript
+// condition evaluates to true if base time is between october and march
+{
+    "operator": "months",
+    "operands":
+    [
+        "january":  true,
+        "february": true,
+        "march":    true,
+        "october":  true,
+        "november": true,
+        "december": true
+    ]
+}
+```
+
 ## Options
 If the option _Stop on first match_ is selected, evaluation of conditions is stopped on the first match, i.e. message are never routed to more than one output port.
 

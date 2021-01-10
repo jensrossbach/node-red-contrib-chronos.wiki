@@ -18,14 +18,14 @@ The configuration node to be used must be selected here.
 The schedule contains the list of scheduled events that will be triggered at the configured times. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. Each entry in the list can be configured as follows:
 
 ### Trigger
-The first row defines the trigger for the event.
+The first row defines the trigger for the event. The top four items from the dropdown menu denote the type of time input. However there are two additional items allowing dynamic configuration via a context variable (see chapter [Source](#source) below for details).
 
 ![Event Trigger](images/node_scheduler_trigger.png)
 
 The time can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). On the right to the time input is a numeric field where an offset can be specified which will be added to or substracted from the event time. The offset must be entered in minutes and can be in the range of -5h to +5h. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
 ### Output
-The next two rows define the output of the event. The scheduler node supports sending messages on its output port as well as setting variables as a result of triggering events.
+The next two rows (not available if configuratin through context variable has been selected) define the output of the event. The scheduler node supports sending messages on its output port as well as setting variables as a result of triggering events.
 
 ![Output](images/node_scheduler_output.png)
 
@@ -50,6 +50,133 @@ For full messages, the message structure must be described in the third row as J
 
 ![Full Message Output Value](images/node_scheduler_output_fullmsg_json.png)
 
+## Source
+
+When selecting either _global_ or _flow_ from the dropdown menu in the first row, the name of a context variable must be specified which holds the configuration for the event. This allows to dynamically program a schedule and is useful, if the schedule data should be retrieved from a runtime source like e.g. a Node-RED dashboard UI. The content of such global or flow variable must be an object with the following properties:
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `trigger.type` | String | The trigger type, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
+| `trigger.value` | String | The trigger value, whose content is depending on the trigger type, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
+| `trigger.offset` | Number | The offset to the trigger time in minutes, must be between -300 und +300. |
+| `trigger.random` | Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
+| `output.type` | String | The output type, which can be one of "global", "flow", "msg" or "fullMsg", see also [Output](#output). |
+
+If `output.type` is set to "fullMsg", the following additional property is required:
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `output.value` | Object | Defines the content of the whole output message. |
+
+If `output.type` is set to "global", "flow" or "msg", the following additional properties are required:
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `output.property.name` | String | The name of the output property/variable. In case of context variables, if a variable from a different context store than the default one shall be referenced, the variable name must be specified in the form `#:(context_store)::variable_name`. |
+| `output.property.value` | Any | The value of the output property/variable. |
+
+The following property can optionally be added and must be set to "date". In this case, the property `output.property.value` is not required.
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `output.property.type` | String | Output property/variable will contain a timestamp of the message's egress time (same behavior as if selecting timestamp type in UI). |
+
+### Examples
+
+The following examples are JSON representations of context variables as they can be loaded by the scheduler node.
+
+```javascript
+// send a message at sunset  minus 15 minutes (randomized)
+{
+    "trigger":
+    {
+        "type":   "sun",
+        "value":  "sunset",
+        "offset": -15,
+        "random": true
+    },
+    "output":
+    {
+        "type":  "fullMsg",  // full message, i.e. all properties must be specified
+        "value":
+        {
+            "topic":   "all/my/lamps",
+            "payload":
+            {
+                "on": true
+            }
+        }
+    }
+}
+```
+
+```javascript
+// send a message with payload set to false at 22:30
+{
+    "trigger":
+    {
+        "type":   "time",
+        "value":  "22:30",
+        "offset": 0,
+        "random": false
+    },
+    "output":
+    {
+        "type":  "msg",  // single message property
+        "property":
+        {
+            "name":  "payload",
+            "value": false
+        }
+    }
+}
+```
+
+```javascript
+// set the flow variable "foo" from default context store
+// to current time at custom sun position "blueHourDawn" plus 20 minutes
+{
+    "trigger":
+    {
+        "type":   "custom",
+        "value":  "blueHourDawn",
+        "offset": 20,
+        "random": false
+    },
+    "output":
+    {
+        "type":  "flow",
+        "property":
+        {
+            "name": "foo",
+            "type": "date"
+        }
+    }
+}
+```
+
+```javascript
+// set the global variable "bar" from disk context store to 42 at 8:00 in the morning
+{
+    "trigger":
+    {
+        "type":   "time",
+        "value":  "8:00 am",
+        "offset": 0,
+        "random": false
+    },
+    "output":
+    {
+        "type":  "global",
+        "property":
+        {
+            "name":  "#:(disk)::(bar)",
+            "value": 42
+        }
+    }
+}
+```
+
 ## Options
 
 If the option _Dedicated output ports for schedule events_ is selected, the node will potentially have multiple output ports instead of a single one.
@@ -59,7 +186,7 @@ If the option _Dedicated output ports for schedule events_ is selected, the node
 In this case, for each schedule event producing an output message, a dedicated output port is created and the event's output message is sent out via the corresponding output port.
 
 # Input
-The scheduler node can be controlled via specifically formed input messages. In this way it is possible to either disable or re-enable the schedule or parts of it.
+The scheduler node can be programmatically controlled via specifically formed input messages. In this way it is possible to either disable or re-enable the schedule or parts of it. Enabling the schedule or a schedule event also reloads the configuration from context variables. The `msg.payload` must either be a boolean value or an array, see below for details.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -67,6 +194,8 @@ The scheduler node can be controlled via specifically formed input messages. In 
 |`msg.payload`|Array|Each element of the array must be a boolean value and corresponds to the event in the schedule at the same index. If the value is `true`, the matching event is enabled, otherwise it is disabled.|
 
 ### Examples
+
+The following examples are JSON representations of the complete input message.
 
 ```javascript
 {
@@ -87,4 +216,4 @@ The scheduler node can be controlled via specifically formed input messages. In 
 ```
 
 # Outputs
-Scheduled messages, i.e. for events which have set its output type to message property or full message, are sent to the output port(s) of this node. The structure and content of the messages can be defined through the [configuration](#output).
+Scheduled messages, i.e. for events which have set its output type to message property or full message, are sent to the output port(s) of this node. The structure and content of the messages can be defined through the [configuration](#output) or dynamically [programmed](#source) via context variables.
