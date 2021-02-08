@@ -18,14 +18,61 @@ The configuration node to be used must be selected here.
 The schedule contains the list of scheduled events that will be triggered at the configured times. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. Each entry in the list can be configured as follows:
 
 ### Trigger
-The first row defines the trigger for the event. The top four items from the dropdown menu denote the type of time input. However there are two additional items allowing dynamic configuration via a context variable (see chapter [Source](#source) below for details).
+The first row defines the trigger for the event.
 
 ![Event Trigger](images/node_scheduler_trigger.png)
 
 The time can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). On the right to the time input is a numeric field where an offset can be specified which will be added to or substracted from the event time. The offset must be entered in minutes and can be in the range of -5h to +5h. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
+If _global_ or _flow_ is selected from the dropdown menu, the trigger configuration is loaded from the specified context variable. This allows to dynamically program a schedule and is useful, if the trigger configuration should be retrieved from a runtime source like e.g. a Node-RED dashboard UI.
+
+![Dynamic Event Trigger](images/node_scheduler_dynamic_trigger.png)
+
+The content of such global or flow variable must be an object with the following properties:
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `type` | String | The trigger type, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
+| `value` | String | The trigger value, whose content is depending on the trigger type, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
+| `offset` | Number | The offset to the trigger time in minutes, must be between -300 und +300. |
+| `random` | Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
+
+#### Examples
+
+The following examples are JSON representations of context variables as they can be loaded by the scheduler node.
+
+```javascript
+// trigger at sunset  minus 15 minutes (randomized)
+{
+    "type":   "sun",
+    "value":  "sunset",
+    "offset": -15,
+    "random": true
+}
+```
+
+```javascript
+// trigger at 22:30
+{
+    "type":   "time",
+    "value":  "22:30",
+    "offset": 0,
+    "random": false
+}
+```
+
+```javascript
+// trigger at custom sun position "blueHourDawn" plus 20 minutes
+{
+    "type":   "custom",
+    "value":  "blueHourDawn",
+    "offset": 20,
+    "random": false
+}
+```
+
 ### Output
-The next two rows (not available if configuratin through context variable has been selected) define the output of the event. The scheduler node supports sending messages on its output port as well as setting variables as a result of triggering events.
+The next two rows define the output of the event. The scheduler node supports sending messages on its output port as well as setting variables as a result of triggering events.
 
 ![Output](images/node_scheduler_output.png)
 
@@ -50,17 +97,12 @@ For full messages, the message structure must be described in the third row as J
 
 ![Full Message Output Value](images/node_scheduler_output_fullmsg_json.png)
 
-## Source
-
-When selecting either _global_ or _flow_ from the dropdown menu in the first row, the name of a context variable must be specified which holds the configuration for the event. This allows to dynamically program a schedule and is useful, if the schedule data should be retrieved from a runtime source like e.g. a Node-RED dashboard UI. The content of such global or flow variable must be an object with the following properties:
+#### Dynamic Output Override
+The output can be dynamically overridden if the trigger has been configured to be retrieved from a context variable. To do so, the context variable must be defined using an extended format. In this extended format, the trigger data (see chapter [Trigger](#trigger) above) must be encapsulated in an object property called `trigger` and the following additional properties must be present:
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| `trigger.type` | String | The trigger type, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
-| `trigger.value` | String | The trigger value, whose content is depending on the trigger type, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
-| `trigger.offset` | Number | The offset to the trigger time in minutes, must be between -300 und +300. |
-| `trigger.random` | Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
-| `output.type` | String | The output type, which can be one of "global", "flow", "msg" or "fullMsg", see also [Output](#output). |
+| `output.type` | String | The output type, which can be one of "global", "flow", "msg" or "fullMsg". |
 
 If `output.type` is set to "fullMsg", the following additional property is required:
 
@@ -81,23 +123,20 @@ The following property can optionally be added and must be set to "date". In thi
 | -------- | ---- | ----------- |
 | `output.property.type` | String | Output property/variable will contain a timestamp of the message's egress time (same behavior as if selecting timestamp type in UI). |
 
-### Examples
+##### Examples
 
 The following examples are JSON representations of context variables as they can be loaded by the scheduler node.
 
 ```javascript
-// send a message at sunset  minus 15 minutes (randomized)
+// send a full message, i.e. all properties must be specified
 {
     "trigger":
     {
-        "type":   "sun",
-        "value":  "sunset",
-        "offset": -15,
-        "random": true
+        ...  // see above for examples
     },
     "output":
     {
-        "type":  "fullMsg",  // full message, i.e. all properties must be specified
+        "type":  "fullMsg",
         "value":
         {
             "topic":   "all/my/lamps",
@@ -111,18 +150,15 @@ The following examples are JSON representations of context variables as they can
 ```
 
 ```javascript
-// send a message with payload set to false at 22:30
+// send a message with payload set to false
 {
     "trigger":
     {
-        "type":   "time",
-        "value":  "22:30",
-        "offset": 0,
-        "random": false
+        ...  // see above for examples
     },
     "output":
     {
-        "type":  "msg",  // single message property
+        "type":  "msg",
         "property":
         {
             "name":  "payload",
@@ -133,15 +169,11 @@ The following examples are JSON representations of context variables as they can
 ```
 
 ```javascript
-// set the flow variable "foo" from default context store
-// to current time at custom sun position "blueHourDawn" plus 20 minutes
+// set the flow variable "foo" from default context store to current time
 {
     "trigger":
     {
-        "type":   "custom",
-        "value":  "blueHourDawn",
-        "offset": 20,
-        "random": false
+        ...  // see above for examples
     },
     "output":
     {
@@ -156,14 +188,11 @@ The following examples are JSON representations of context variables as they can
 ```
 
 ```javascript
-// set the global variable "bar" from disk context store to 42 at 8:00 in the morning
+// set the global variable "bar" from disk context store to 42
 {
     "trigger":
     {
-        "type":   "time",
-        "value":  "8:00 am",
-        "offset": 0,
-        "random": false
+        ...  // see above for examples
     },
     "output":
     {
