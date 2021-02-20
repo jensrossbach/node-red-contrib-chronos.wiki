@@ -2,6 +2,8 @@ The time change node is similar to the Node-RED change node, but all set and cha
 
 ![Time Change Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/master/images/change.png)
 
+Time calculation and conversion is locale aware. Please note that the current locale of the Node-RED server is relevant, not the language selected in the Node-RED editor.
+
 # Configuration
 On the configuration page, various settings of the node can be configured.
 
@@ -47,7 +49,7 @@ The different possibilities for changing the target are described in below chapt
 #### Set
 ![Set](images/node_change_setpart.png)
 
-Modifies a part of the target timestamp. The part to be changed can be selected in the dropdown box.
+Modifies a part of the target timestamp. The part to be changed can be selected in the dropdown box. Days of a week range from 1 to 7 and the interpretation of the first day of the week is depending on the current locale of the Node-RED server (e.g. in Germany, 1 means Monday, in US, 1 means Sunday).
 
 #### Add / Subtract
 ![Add/Subtract](images/node_change_addsub.png)
@@ -57,12 +59,12 @@ Adds time to or subtracts time from the target timestamp. The amount of time has
 #### Start Of / End Of
 ![Start of / end of](images/node_change_startendof.png)
 
-Sets the target timestamp to the start or end of a unit of time. The unit of time can be selected in the dropdown box.
+Sets the target timestamp to the start or end of a unit of time. The unit of time can be selected in the dropdown box. The start and end of a week is depending on the current locale of the Node-RED server (e.g. in Germany, start is Monday and end is Sunday, in US, start Sunday and end is Saturday).
 
 #### To String
 ![To String](images/node_change_tostring.png)
 
-Converts the target timestamp to a string representation. The format of the string is specified via the text box and must follow the rules from the [Moment.js documentation](https://momentjs.com/docs/#/displaying/format).
+Converts the target timestamp to a string representation. The format of the string is specified via the text box and must follow the rules from the [Moment.js documentation](https://momentjs.com/docs/#/displaying/format). Locale depending formats and the language for names of days, months etc. are depending on the current locale of the Node-RED server.
 
 
 # Input
