@@ -15,7 +15,7 @@ The name is optional and can be used to better distinguish different scheduler n
 The configuration node to be used must be selected here.
 
 ## Schedule
-The schedule contains the list of scheduled events that will be triggered at the configured times. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. Each entry in the list can be configured as follows:
+The schedule contains the list of scheduled events that will be triggered at the configured times. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. Each entry in the list can be configured as described in the following chapters.
 
 ### Trigger
 The first row defines the trigger for the event.
@@ -42,7 +42,7 @@ The content of such global or flow variable must be an object with the following
 The following examples are JSON representations of context variables as they can be loaded by the scheduler node.
 
 ```javascript
-// trigger at sunset  minus 15 minutes (randomized)
+// trigger at sunset minus 15 minutes (randomized)
 {
     "type":   "sun",
     "value":  "sunset",
@@ -72,7 +72,7 @@ The following examples are JSON representations of context variables as they can
 ```
 
 ### Output
-The next two rows define the output of the event. The scheduler node supports sending messages on its output port as well as setting variables as a result of triggering events.
+The next two rows define the output of the event. The scheduler node supports sending messages on its output ports as well as setting variables as a result of triggering events.
 
 ![Output](images/node_scheduler_output.png)
 
@@ -84,10 +84,10 @@ The provided possibilities are described in more detail in the following table.
 
 | Selection | Description |
 |:---------:|-------------|
-|![Global Variable](images/node_global_variable.png)|This output type sets a global variable. The name of the variable has to be entered in the text field on the right to the selection button.|
-|![Flow Variable](images/node_flow_variable.png)|This output type sets a flow variable. The name of the variable has to be entered in the text field on the right to the selection button.|
-|![Message Property](images/node_msg_property.png)|This output type sends a message with a single property. The name of the property has to be entered in the text field on the right to the selection button.|
-|![Full Message](images/node_scheduler_output_fullmsg.png)|This output type sends a message which is completely customizable.|
+|![Global Variable](images/node_global_variable.png)|The output is written to a global variable. The name of the variable has to be entered in the text field on the right to the selection button.|
+|![Flow Variable](images/node_flow_variable.png)|The output is written to a flow variable. The name of the variable has to be entered in the text field on the right to the selection button.|
+|![Message Property](images/node_msg_property.png)|The output is sent as a message with a single property. The name of the property has to be entered in the text field on the right to the selection button.|
+|![Full Message](images/node_scheduler_output_fullmsg.png)|The output is sent as a completely defined custom message.|
 
 For global and flow variables as well as message properties, the content is specified on the third row and can be of various types (the types are not described in more detail as they are provided by Node-RED and should be well known):
 
@@ -208,11 +208,11 @@ The following examples are JSON representations of context variables as they can
 
 ## Options
 
-If the option _Dedicated output ports for schedule events_ is selected, the node will potentially have multiple output ports instead of a single one.
+By default, the node has a single output port and all output messages, independent from the originating schedule event, are sent through this port. However, if the option _Dedicated output ports for schedule events_ is selected, the node will potentially spawn multiple output ports instead of a single one.
 
 ![Multiple Output Ports](images/node_scheduler_multi_port.png)
 
-In this case, for each schedule event producing an output message, a dedicated output port is created and the event's output message is sent out via the corresponding output port.
+In this case, for each schedule event producing an output message, a dedicated output port is created and the event's output message is sent out through the corresponding output port.
 
 # Input
 The scheduler node can be programmatically controlled via specifically formed input messages. In this way it is possible to either disable or re-enable the schedule or parts of it. Enabling the schedule or a schedule event also reloads the configuration from context variables. The `msg.payload` must either be a boolean value or an array, see below for details.
