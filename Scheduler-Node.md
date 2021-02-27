@@ -245,4 +245,4 @@ The following examples are JSON representations of the complete input message.
 ```
 
 # Outputs
-Scheduled messages, i.e. for events which have set its output type to message property or full message, are sent to the output port(s) of this node. The structure and content of the messages can be defined through the [configuration](#output) or dynamically [programmed](#source) via context variables.
+Scheduled messages, i.e. for events which have set its output type to message property or full message, are sent to the output port(s) of this node. The structure and content of the messages can be defined through the configuration or dynamically programmed via context variables.
