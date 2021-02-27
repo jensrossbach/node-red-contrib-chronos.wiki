@@ -212,7 +212,7 @@ By default, the node has a single output port and all output messages, independe
 
 ![Multiple Output Ports](images/node_scheduler_multi_port.png)
 
-In this case, for each schedule event producing an output message, a dedicated output port is created and the event's output message is sent out through the corresponding output port.
+In this case, for each schedule event producing an output message, a dedicated output port is created and the event's output message is sent out through the corresponding output port. Be aware that the number of output ports does not necessarily match the number of configured schedule events because events that write their output to context variables do not have output ports.
 
 # Input
 The scheduler node can be programmatically controlled via specifically formed input messages. In this way it is possible to either disable or re-enable the schedule or parts of it. Enabling the schedule or a schedule event also reloads the configuration from context variables. The `msg.payload` must either be a boolean value or an array, see below for details.
