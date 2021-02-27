@@ -67,7 +67,7 @@ For operator _months_ each month of a year can be selected or cleared.
 ### Source
 ![Source](images/node_switchfilter_source.png)
 
-When selecting _context_ in the source group of the dropdown menu, a global or flow context variable can be specified from which the condition will be loaded at runtime. This allows dynamic configuration of one more conditions and is useful, if the data for the conditions should be retrieved from a runtime source like e.g. a Node-RED dashboard UI. The content of the context variables is loaded on message ingress and must be an object with the following properties:
+When selecting _context_ in the source group of the dropdown menu, a global or flow context variable can be specified from which the condition will be loaded at runtime. This allows dynamic configuration of one or more conditions and is useful, if the data for the conditions should be retrieved from a runtime source like e.g. a Node-RED dashboard UI. The content of the context variables is loaded on message ingress and must be an object with the following properties:
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
