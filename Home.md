@@ -43,4 +43,4 @@ The provided error information contains the following properties:
 
 The properties `alwaysUp` and `alwaysDown` are only present if `type` is equal to "moon". In case of custom sun positions, property `type` is set to "sun" and `value` contains the custom sun position name prefixed by "\_\_cust\_".
 
-There are also more simple errors emitted in case of invalid user input (e.g. not existing flow variable selected as base time).
+There are also more simple errors emitted in case of invalid user input (e.g., not existing flow variable selected as base time).

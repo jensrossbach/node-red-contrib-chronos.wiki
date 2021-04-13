@@ -49,7 +49,7 @@ The different possibilities for changing the target are described in below chapt
 #### Set
 ![Set](images/node_change_setpart.png)
 
-Modifies a part of the target timestamp. The part to be changed can be selected in the dropdown box. Days of a week range from 1 to 7 and the interpretation of the first day of the week is depending on the current locale of the Node-RED host (e.g. in Germany, 1 means Monday, in US, 1 means Sunday).
+Modifies a part of the target timestamp. The part to be changed can be selected in the dropdown box. Days of a week range from 1 to 7 and the interpretation of the first day of the week is depending on the current locale of the Node-RED host (e.g., in Germany, 1 means Monday, in US, 1 means Sunday).
 
 #### Add / Subtract
 ![Add/Subtract](images/node_change_addsub.png)
@@ -59,7 +59,7 @@ Adds time to or subtracts time from the target timestamp. The amount of time has
 #### Start Of / End Of
 ![Start of / end of](images/node_change_startendof.png)
 
-Sets the target timestamp to the start or end of a unit of time. The unit of time can be selected in the dropdown box. The start and end of a week is depending on the current locale of the Node-RED host (e.g. in Germany, start is Monday and end is Sunday, in US, start Sunday and end is Saturday).
+Sets the target timestamp to the start or end of a unit of time. The unit of time can be selected in the dropdown box. The start and end of a week is depending on the current locale of the Node-RED host (e.g., in Germany, start is Monday and end is Sunday, in US, start Sunday and end is Saturday).
 
 #### To String
 ![To String](images/node_change_tostring.png)

@@ -24,7 +24,7 @@ The first row defines the trigger for the event.
 
 The time can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). On the right to the time input is a numeric field where an offset can be specified which will be added to or substracted from the event time. The offset must be entered in minutes and can be in the range of -5h to +5h. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
-If _global_ or _flow_ is selected from the dropdown menu, the trigger configuration is loaded from the specified context variable. This allows to dynamically program a schedule and is useful, if the trigger configuration should be retrieved from a runtime source like e.g. a Node-RED dashboard UI.
+If _global_ or _flow_ is selected from the dropdown menu, the trigger configuration is loaded from the specified context variable. This allows to dynamically program a schedule and is useful, if the trigger configuration should be retrieved from a runtime source like e.g., a Node-RED dashboard UI.
 
 ![Dynamic Event Trigger](images/node_scheduler_dynamic_trigger.png)
 
@@ -33,7 +33,7 @@ The content of such global or flow variable must be an object with the following
 | Property | Type | Description |
 | -------- | ---- | ----------- |
 | `type` | String | The trigger type, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
-| `value` | String | The trigger value, whose content is depending on the trigger type, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
+| `value` | String, Number | The trigger value, whose content is depending on the trigger type, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds passed since midnight. |
 | `offset` | Number | The offset to the trigger time in minutes, must be between -300 und +300. |
 | `random` | Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
 
@@ -56,6 +56,16 @@ The following examples are JSON representations of context variables as they can
 {
     "type":   "time",
     "value":  "22:30",
+    "offset": 0,
+    "random": false
+}
+```
+
+```javascript
+// trigger at 16:25 (provided as number)
+{
+    "type":   "time",
+    "value":  59100000,
     "offset": 0,
     "random": false
 }
@@ -213,6 +223,8 @@ By default, the node has a single output port and all output messages, independe
 ![Multiple Output Ports](images/node_scheduler_multi_port.png)
 
 In this case, for each schedule event producing an output message, a dedicated output port is created and the event's output message is sent out through the corresponding output port. Be aware that the number of output ports does not necessarily match the number of configured schedule events because events that write their output to context variables do not have output ports.
+
+If the option _Start with disabled schedule_ is selected, the configured schedule will be disabled initially after the node starts (e.g., after a re-deploy of the flow or after Node-RED starts).
 
 # Input
 The scheduler node can be programmatically controlled via specifically formed input messages. In this way it is possible to either disable or re-enable the schedule or parts of it. Enabling the schedule or a schedule event also reloads the configuration from context variables. The `msg.payload` must either be a boolean value or an array, see below for details.

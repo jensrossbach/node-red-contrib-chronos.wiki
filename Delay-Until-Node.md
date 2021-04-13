@@ -42,12 +42,12 @@ If the control property `when` is present in the input message, the target time 
 
 The property must have the following content:
 
-| Property     | Type    | Description                                                                                                                                                                                   |
-|--------------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `msg.when.type`  | String  | The type of the target time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
-| `msg.when.value` | String  | The target time, whose content is depending on the type of the target time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).         |
-| `msg.when.offset`| Number  | The offset to the target time in minutes, must be between -300 und +300.                                                                                                                  |
-| `msg.when.random`| Boolean | If `true`, the offset will be randomized between 0 and the given offset value.                                                                                                            |
+| Property | Type | Description |
+|----------|------|-------------|
+| `msg.when.type` | String | The type of the target time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
+| `msg.when.value` | String, Number | The target time, whose content is depending on the type of the target time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds passed since midnight. |
+| `msg.when.offset`| Number | The offset to the target time in minutes, must be between -300 und +300. |
+| `msg.when.random`| Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
 
 Calculation of the target time (from sun/moon position and offset randomization) only happens upon reception of the first incoming message when the queue is empty or when a message with target time override is received. All subsequently enqueued messages do not alter the target time anymore.
 
