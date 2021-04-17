@@ -33,7 +33,7 @@ The content of such global or flow variable must be an object with the following
 | Property | Type | Description |
 | -------- | ---- | ----------- |
 | `type` | String | The trigger type, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
-| `value` | String, Number | The trigger value, whose content is depending on the trigger type, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds passed since midnight. |
+| `value` | String, Number | The trigger value, whose content is depending on the trigger type, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds elapsed since midnight. |
 | `offset` | Number | The offset to the trigger time in minutes, must be between -300 und +300. |
 | `random` | Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
 

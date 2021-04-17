@@ -45,7 +45,7 @@ The property must have the following content:
 | Property | Type | Description |
 |----------|------|-------------|
 | `msg.when.type` | String | The type of the target time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
-| `msg.when.value` | String, Number | The target time, whose content is depending on the type of the target time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds passed since midnight. |
+| `msg.when.value` | String, Number | The target time, whose content is depending on the type of the target time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds elapsed since midnight. |
 | `msg.when.offset`| Number | The offset to the target time in minutes, must be between -300 und +300. |
 | `msg.when.random`| Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
 
