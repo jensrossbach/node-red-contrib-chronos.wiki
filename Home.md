@@ -28,6 +28,28 @@ The provided possibilities are described in more detail in the following table.
 |![Moon Position](images/input_type_moon.png)|The moon position input is similar to the sun position input but calculates the time based on the selected position of the moon.<br>![Moon Position Selection](images/moon_pos_selection.png)|
 |![Custom Sun Position](images/input_type_custom.png)|This input type allows to specify one of the user-defined sun positions which can be defined in a [configuration node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node). The entered name must match the name of the sun position for either the rising or the setting sun.|
 
+The sun positions are described in the following table:
+
+| Sun Position | Description |
+|:------------:|-------------|
+|Nautical Dawn|The astronomical morning twilight ends and the nautical morning twilight starts.|
+|Dawn|The nautical morning twilight ends and the civil morning twilight starts.|
+|Sunrise (start)|The civil morning twilight ends and the top edge of the sun appears at the horizon.|
+|Sunrise (end)|The bottom edge of the sun touches the horizon and the morning golden hour starts.|
+|Golden Hour (end)|The morning golden hour ends.|
+|Solar Noon|The sun is at its highest position.|
+|Golden Hour (start)|The evening golden hour starts.|
+|Sunset (start)|The evening golden hour ends and the bottom edge of the sun touches the horizon.|
+|Sunset (end)|The sun disappears below the horizon and the civil evening twilight starts.|
+|Dusk|The civil evening twilight ends and the nautical evening twilight starts.|
+|Nautical Dusk|The nautical evening twilight ends and the astronomical evening twilight starts.|
+|Night (start)|The astronomical evening twilight ends and the night starts.|
+|Nadir|The darkest moment in the night when the sun is at its lowest position.|
+|Night (end)|The night ends and the astronomical morning twilight starts.|
+
+![Twilight Categories](images/twilight_categories.png)
+<sup><sub>Illustration based on "Twilight Subcategories" by TWCarlson - Own work, CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=21159109</sub></sup>
+
 ## Error Handling
 
 Any error that the user should be aware of is catchable using a catch node. Such errors include if the time for a given sun or moon positions cannot be calculated at the current date and the configured geographical location. This can happen for instance for sun position based times at very northern locations at specific seasons, when the sun is always above or below the horizon. Also if the moon never rises or sets, the moon position based time cannot be calculated. In this case, an error is emitted and when caught by a catch node, details of the error are available through a property with the name `errorDetails`. If the input message already contains a property called `errorDetails`, it is renamed to `_errorDetails`.
