@@ -32,6 +32,7 @@ The sun positions are described in the following table:
 
 | Sun Position | Description |
 |:------------:|-------------|
+|Night (end)|The night ends and the astronomical morning twilight starts.|
 |Nautical Dawn|The astronomical morning twilight ends and the nautical morning twilight starts.|
 |Dawn|The nautical morning twilight ends and the civil morning twilight starts.|
 |Sunrise (start)|The civil morning twilight ends and the top edge of the sun appears at the horizon.|
@@ -45,7 +46,6 @@ The sun positions are described in the following table:
 |Nautical Dusk|The nautical evening twilight ends and the astronomical evening twilight starts.|
 |Night (start)|The astronomical evening twilight ends and the night starts.|
 |Nadir|The darkest moment in the night when the sun is at its lowest position.|
-|Night (end)|The night ends and the astronomical morning twilight starts.|
 
 ![Twilight Categories](images/twilight_categories.png)
 <sup><sub>Illustration based on "Twilight Subcategories" by TWCarlson - Own work, CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=21159109</sub></sup>
