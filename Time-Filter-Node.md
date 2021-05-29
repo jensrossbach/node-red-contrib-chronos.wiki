@@ -42,6 +42,7 @@ The operator defines the type of operands which are used to evaluate the conditi
 |after|This operator checks if the base time is equal to or later than the specified time.|
 |between|This operator checks if the base time is equal to or later than the first and earlier than the second specified time.|
 |outside|This operator checks if the base time is earlier than the first or later than the second specified time.|
+|days|This operator checks if the base time matches special days of a month.|
 |week days|This operator checks if the base time matches one of the selected week days.|
 |months|This operator checks if the base time matches one of the selected months.|
 
@@ -55,6 +56,41 @@ When clicking on the double down arrow on the right side, an additional row appe
 ![Time Offset](images/node_switchfilter_operands_time_offset.png)
 
 The offset will be added to or substracted from the operand time and must be entered in minutes in the range of -5h to +5h. If _Randomized_ is selected, the offset will be randomized between 0 and the specified value.
+
+For operator _days_ the type of days can be selected from the dropdown box. The provided possibilities are described in more detail in the following table.
+
+| Selection | Description |
+|-----------|-------------|
+|first|Matches the first week day, day, workday or weekend day of the month.|
+|second|Matches the second week day of the month.|
+|third|Matches the third week day of the month.|
+|fourth|Matches the fourth week day of the month.|
+|fifth|Matches the fifth week day of the month.|
+|last|Matches the last week day, day, workday or weekend day of the month.|
+|even|Matches all even days of the month.|
+|specific|Matches a specific day of a specific month or of every month.|
+
+The conditions can be negated by selecting the _Exclude_ checkbox.
+
+For days types _first_, _second_, _third_, _fourth_, _fifth_ and _last_ the related day has to be selected:
+
+![Special Days](images/node_switchfilter_special_days.png)
+
+| Selection | Applicable to | Description |
+|-----------|------|-------------|
+|MO .. SU|all|Matches the selected day of the week.|
+|day|first, last|Matches any day.|
+|workday|first, last|Matches a day of the workweek (Monday to Friday).|
+|weekend day|first, last|Matches a day of the weekend (Saturday and Sunday).|
+
+For days type _specific_ the day of the month has to be entered and the month has to be selected:
+
+![Specific Days](images/node_switchfilter_specific_days.png)
+
+| Selection | Description |
+|-----------|-------------|
+|JAN .. DEC|Matches the selected month.|
+|any|Matches any month.|
 
 For operator _week days_ each day of a week can be selected or cleared.
 
@@ -86,6 +122,14 @@ The objects must each include the following properties:
 | `value` | String | The operand value, whose content is depending on the operand type, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
 | `offset` | Number | The offset to the operand time in minutes, must be between -300 und +300. |
 | `random` | Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
+
+If `operator` is "days", `operands` must be an object containing the following properties:
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `type` | String | The operand type, which can be one of "first", "second", "third", "fourth", "fifth", "last", "even" or "specific". |
+| `day` | String, Number | Depending on the operand type the name of a day ("monday", "tuesday", ..., "sunday", "day", "workday" or "weekend") or the day of the month as number. This property is not applicable for type "even". |
+| `month` | String | The name of the month ("january", "february", ...). This property is only applicable for type "specific". When omitted, condition matches for any month. |
 
 If `operator` is "weekdays", `operands` must be an object. It may contain boolean properties with names of days of the week. If `true`, the condition is fullfilled for base times on that day or not fulfilled if the property is `false` or not present.
 
@@ -128,6 +172,31 @@ The following examples are JSON representations of context variables as they can
             "random": false
         }
     ]
+}
+```
+
+```javascript
+// condition evaluates to true if base time is on the last working day of the month
+{
+    "operator": "days",
+    "operands":
+    {
+        "type": "last",
+        "day":  "workday"
+    }
+}
+```
+
+```javascript
+// condition evaluates to true if base time is on the 12th of October
+{
+    "operator": "days",
+    "operands":
+    {
+        "type":  "specific",
+        "day":   12,
+        "month": "october"
+    }
 }
 ```
 

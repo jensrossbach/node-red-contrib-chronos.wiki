@@ -32,9 +32,9 @@ The sun positions are described in the following table:
 
 | Sun Position | Description |
 |:------------:|-------------|
-|Night (end)|The night ends and the astronomical morning twilight starts.|
+|Astronomical Dawn|The night ends and the astronomical morning twilight starts.|
 |Nautical Dawn|The astronomical morning twilight ends and the nautical morning twilight starts.|
-|Dawn|The nautical morning twilight ends and the civil morning twilight starts.|
+|Civil Dawn|The nautical morning twilight ends and the civil morning twilight starts.|
 |Sunrise (start)|The civil morning twilight ends and the top edge of the sun appears at the horizon.|
 |Sunrise (end)|The bottom edge of the sun touches the horizon and the morning golden hour starts.|
 |Golden Hour (end)|The morning golden hour ends.|
@@ -42,9 +42,9 @@ The sun positions are described in the following table:
 |Golden Hour (start)|The evening golden hour starts.|
 |Sunset (start)|The evening golden hour ends and the bottom edge of the sun touches the horizon.|
 |Sunset (end)|The sun disappears below the horizon and the civil evening twilight starts.|
-|Dusk|The civil evening twilight ends and the nautical evening twilight starts.|
+|Civil Dusk|The civil evening twilight ends and the nautical evening twilight starts.|
 |Nautical Dusk|The nautical evening twilight ends and the astronomical evening twilight starts.|
-|Night (start)|The astronomical evening twilight ends and the night starts.|
+|Astronomical Dusk|The astronomical evening twilight ends and the night starts.|
 |Nadir|The darkest moment in the night when the sun is at its lowest position.|
 
 ![Twilight Categories](images/twilight_categories.png)

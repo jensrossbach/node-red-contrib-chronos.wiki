@@ -227,7 +227,10 @@ In this case, for each schedule event producing an output message, a dedicated o
 If the option _Start with disabled schedule_ is selected, the configured schedule will be disabled initially after the node starts (e.g., after a re-deploy of the flow or after Node-RED starts).
 
 # Input
-The scheduler node can be programmatically controlled via specifically formed input messages. In this way it is possible to either disable or re-enable the schedule or parts of it. Enabling the schedule or a schedule event also reloads the configuration from context variables. The `msg.payload` must either be a boolean value or an array, see below for details.
+The scheduler node can be programmatically controlled via specifically formed input messages.
+
+## Enable/disable Schedule
+It is possible to either disable or re-enable the schedule or parts of it. Enabling the schedule or a schedule event also reloads the configuration from context variables. The `msg.payload` must either be a boolean value or an array, see below for details.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -252,6 +255,47 @@ The following examples are JSON representations of the complete input message.
         false,  // disable second event
         false,  // disable third event
         true    // enable fourth event
+    ]
+}
+```
+
+## Control Scheduler Node
+The scheduler node can be dynamically controlled in various ways using an input message. The `msg.payload` must either be a string value or an array, see below for details.
+
+| Property | Type | Description |
+|----------|------|-------------|
+|`msg.payload`|String|Control commands affect the whole schedule.|
+|`msg.payload`|Array|Each element of the array must be a string value and corresponds to the event in the schedule at the same index. Control commands only affect the associated schedule event.|
+
+It is also possible to mix boolean values and string values in the array in order to enable/disable certain events and apply control commands to other events at the same time. In order to ignore schedule events, the corresponding elements in the array have to be set to <code>null</code>.
+
+The following commands are currently supported:
+
+| Command | Description |
+|---------|-------------|
+|`toggle`|Toggles the activation state (i.e., enabled events become disabled and vice versa).|
+|`reload`|Forces enabled events to be recalculated (also reloads programmed data from context variables).|
+|`trigger`|Triggers enabled events, i.e., the output is applied as if the scheduled time has been reached. This does not change the regular schedule time.|
+|`trigger:forced`|Same as above, but triggers all events, not just enabled ones.|
+
+### Examples
+
+The following examples are JSON representations of the complete input message.
+
+```javascript
+{
+    "payload": "trigger"  // triggers all enabled schedule events
+}
+```
+
+```javascript
+{
+    "payload":
+    [
+        "toggle",  // toggle activation state of first event
+        null,      // ignore second event (do nothing with it)
+        "reload",  // recalculate third event
+        true       // enable fourth event
     ]
 }
 ```
