@@ -141,10 +141,10 @@ The following examples are JSON representations of context variables as they can
 {
     "operator": "weekdays",
     "operands":
-    [
+    {
         "saturday": true,
         "sunday":   true
-    ]
+    }
 }
 ```
 
@@ -153,14 +153,14 @@ The following examples are JSON representations of context variables as they can
 {
     "operator": "months",
     "operands":
-    [
+    {
         "january":  true,
         "february": true,
         "march":    true,
         "october":  true,
         "november": true,
         "december": true
-    ]
+    }
 }
 ```
 
