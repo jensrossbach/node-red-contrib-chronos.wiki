@@ -30,22 +30,24 @@ The provided possibilities are described in more detail in the following table.
 
 The sun positions are described in the following table:
 
-| Sun Position | Description |
-|:------------:|-------------|
-|Astronomical Dawn|The night ends and the astronomical morning twilight starts.|
-|Nautical Dawn|The astronomical morning twilight ends and the nautical morning twilight starts.|
-|Civil Dawn|The nautical morning twilight ends and the civil morning twilight starts.|
-|Sunrise (start)|The civil morning twilight ends and the top edge of the sun appears at the horizon.|
-|Sunrise (end)|The bottom edge of the sun touches the horizon and the morning golden hour starts.|
-|Golden Hour (end)|The morning golden hour ends.|
-|Solar Noon|The sun is at its highest position.|
-|Golden Hour (start)|The evening golden hour starts.|
-|Sunset (start)|The evening golden hour ends and the bottom edge of the sun touches the horizon.|
-|Sunset (end)|The sun disappears below the horizon and the civil evening twilight starts.|
-|Civil Dusk|The civil evening twilight ends and the nautical evening twilight starts.|
-|Nautical Dusk|The nautical evening twilight ends and the astronomical evening twilight starts.|
-|Astronomical Dusk|The astronomical evening twilight ends and the night starts.|
-|Nadir|The darkest moment in the night when the sun is at its lowest position.|
+| Sun Position | Code Name<sup>1</sup> | Description |
+|:------------:|:---------------------:|-------------|
+|Astronomical Dawn|`nightEnd`|The night ends and the astronomical morning twilight starts.|
+|Nautical Dawn|`nauticalDawn`|The astronomical morning twilight ends and the nautical morning twilight starts.|
+|Civil Dawn|`dawn`|The nautical morning twilight ends and the civil morning twilight starts.|
+|Sunrise (start)|`sunrise`|The civil morning twilight ends and the top edge of the sun appears at the horizon.|
+|Sunrise (end)|`sunriseEnd`|The bottom edge of the sun touches the horizon and the morning golden hour starts.|
+|Golden Hour (end)|`goldenHourEnd`|The morning golden hour ends.|
+|Solar Noon|`solarNoon`|The sun is at its highest position.|
+|Golden Hour (start)|`goldenHour`|The evening golden hour starts.|
+|Sunset (start)|`sunsetStart`|The evening golden hour ends and the bottom edge of the sun touches the horizon.|
+|Sunset (end)|`sunset`|The sun disappears below the horizon and the civil evening twilight starts.|
+|Civil Dusk|`dusk`|The civil evening twilight ends and the nautical evening twilight starts.|
+|Nautical Dusk|`nauticalDusk`|The nautical evening twilight ends and the astronomical evening twilight starts.|
+|Astronomical Dusk|`night`|The astronomical evening twilight ends and the night starts.|
+|Nadir|`nadir`|The darkest moment in the night when the sun is at its lowest position.|
+
+<sup>1</sup> The code name has to be used when specifying programmatic sun position overrides (via context variable or input message, see flow nodes for details).
 
 ![Twilight Categories](images/twilight_categories.png)
 <sup><sub>Illustration based on "Twilight Subcategories" by TWCarlson - Own work, CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=21159109</sub></sup>
