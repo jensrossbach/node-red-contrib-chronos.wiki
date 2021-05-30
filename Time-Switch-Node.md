@@ -132,7 +132,8 @@ If `operator` is "days", `operands` must be an object containing the following p
 | -------- | ---- | ----------- |
 | `type` | String | The operand type, which can be one of "first", "second", "third", "fourth", "fifth", "last", "even" or "specific". |
 | `day` | String, Number | Depending on the operand type the name of a day ("monday", "tuesday", ..., "sunday", "day", "workday" or "weekend") or the day of the month as number. This property is not applicable for type "even". |
-| `month` | String | The name of the month ("january", "february", ...). This property is only applicable for type "specific". When omitted, condition matches for any month. |
+| `month` | String | The name of the month ("january", "february", ...). This property is only applicable for type "specific" and optional. When omitted, condition matches for any month. |
+| `exclude` | Boolean | When set to `true`, the result of the condition will be negated. |
 
 If `operator` is "weekdays", `operands` must be an object. It may contain boolean properties with names of days of the week. If `true`, the condition is fullfilled for base times on that day or not fulfilled if the property is `false` or not present.
 
