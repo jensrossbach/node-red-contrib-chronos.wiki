@@ -25,7 +25,7 @@ If the predefined sun positions are not sufficient, it is possible to define cus
 New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. Each entry in the list can be configured as follows:
 
 #### Angle
-The solar zenith angle denotes the position of the sun in degrees relative to the horizon and is expressed as floating point value between -90° and 90°. Positive values specify sun positons above the horizon while negative values mean sun positions below the horizon.
+The solar zenith angle denotes the position of the sun in degrees relative to the horizon and is expressed as floating point value between -90° and 90°. Positive values specify sun positions above the horizon while negative values mean sun positions below the horizon.
 
 #### Rise Name
 This field specifies the name of the position for rising sun (i.e. in the morning).

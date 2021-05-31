@@ -55,7 +55,7 @@ When clicking on the double down arrow on the right side, an additional row appe
 
 ![Time Offset](images/node_switchfilter_operands_time_offset.png)
 
-The offset will be added to or substracted from the operand time and must be entered in minutes in the range of -5h to +5h. If _Randomized_ is selected, the offset will be randomized between 0 and the specified value.
+The offset will be added to or substracted from the operand time and must be entered in minutes in the range of -300 to +300. If _Randomized_ is selected, the offset will be randomized between 0 and the specified value.
 
 For operator _days_ the type of days can be selected from the dropdown box. The provided possibilities are described in more detail in the following table.
 
@@ -107,7 +107,7 @@ When selecting _context_ in the source group of the dropdown menu, a global or f
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| `operator` | String | The operator for comparison, which can be one of "before", "after", "between", "outside", "weekdays", "months" or "otherwise". |
+| `operator` | String | The operator for comparison, which can be one of "before", "after", "between", "outside", "days", "weekdays", "months" or "otherwise". |
 | `operands` | Object, Array | The operand(s) for comparison, see below for content. |
 
 If `operator` is:
@@ -182,21 +182,23 @@ The following examples are JSON representations of context variables as they can
     "operator": "days",
     "operands":
     {
-        "type": "last",
-        "day":  "workday"
+        "type":    "last",
+        "day":     "workday",
+        "exclude": false
     }
 }
 ```
 
 ```javascript
-// condition evaluates to true if base time is on the 12th of October
+// condition evaluates to true if base time is not on the 12th of October
 {
     "operator": "days",
     "operands":
     {
-        "type":  "specific",
-        "day":   12,
-        "month": "october"
+        "type":    "specific",
+        "day":     12,
+        "month":   "october",
+        "exclude": true
     }
 }
 ```
