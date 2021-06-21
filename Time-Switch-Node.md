@@ -142,7 +142,6 @@ If `operator` is "months", `operands` must be an object. It may contain boolean 
 If `operator` is "otherwise", `operands` is not required.
 
 #### Examples
-
 The following examples are JSON representations of context variables as they can be loaded by the time switch node.
 
 ```javascript

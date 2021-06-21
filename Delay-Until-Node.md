@@ -9,13 +9,13 @@ On the configuration page, various settings of the node can be configured.
 ![General Configuration](images/node_general.png)
 
 ### Name
-The name is optional and can be used to better distinguish different delay until nodes. If omitted, the target time (or sun/moon position) and the offset (if not equal to 0) are display on the node instance. If offset randomization is configured, the offset is prefixed by "~".
+The name is optional and can be used to better distinguish different delay until nodes. If omitted, the target time (or sun/moon position) and the offset (if not equal to 0) are displayed on the node instance. If offset randomization is configured, the offset is prefixed by "~".
 
 ### Configuration
 The configuration node to be used must be selected here.
 
 ## Target Time
-![General Configuration](images/node_delay_target_time.png)
+![Target Time](images/node_delay_target_time.png)
 
 ### When
 The time when the message buffer shall be flushed and all queued messages shall be forwarded to the output port can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).
@@ -23,7 +23,7 @@ The time when the message buffer shall be flushed and all queued messages shall 
 ### Offset
 An offset can be specified which will be added to or substracted from the target time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
-### Options
+## Options
 If the option _Preserve control properties in messages_ is selected, control properties as described in chapter [Input](input) below are not deleted from enqueued input messages and hence still be present in the messages when they are sent to the output port.
 
 # Input
@@ -52,6 +52,7 @@ The property must have the following content:
 Calculation of the target time (from sun/moon position and offset randomization) only happens upon reception of the first incoming message when the queue is empty or when a message with target time override is received. All subsequently enqueued messages do not alter the target time anymore.
 
 ### Examples
+The following examples are JSON representations of the complete input message.
 
 ```javascript
 // drops all queued messages including this one

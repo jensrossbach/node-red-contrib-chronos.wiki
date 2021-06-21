@@ -28,6 +28,47 @@ The following tables explains the selection possibilities:
 |![Flow Variable](images/node_flow_variable.png)|Base time is a timestamp from a flow variable as number of milliseconds elapsed since the UNIX epoch.|
 |![Message Property](images/node_msg_property.png)|Base time is a timestamp from a message property as number of milliseconds elapsed since the UNIX epoch.|
 
+## Evaluation
+Specifies the evaluation method for forwarding messages based on the results of the [conditions](#conditions).
+
+![Evaluation](images/node_filter_evaluation.png)
+
+The following table describes the possible evaluation methods:
+
+| Selection | Description |
+|-----------|-------------|
+|logical OR|The message is forwarded if at least one of the conditions evaluates to `true`.|
+|logical AND|The message is forwarded only if all conditions evaluate to `true`.|
+|annotation|The message is annotated and always forwarded. Evaluation of the condition results must be performed outside of the node.|
+|expression|The message is forwarded if the specified JSONata expression evaluates to `true`.|
+
+### Annotation Mode
+If _annotation_ is selected, incoming messages are forwarded in any case and the evaluation result of each condition is stored as an array of boolean values in property `msg.evaluation`. If the message already contains a property with this name, it is renamed to `msg._evaluation`.
+
+The annotaton mode is useful in case that the evaluation of the condition results should be performed outside of the filter node. In this case, a function node can be connected downstream in order to handle the results of the configured conditions.
+
+![Annotation Mode](images/node_filter_annotation.png)
+
+### JSONata Expression
+
+If _expression_ is selected, a JSONata expression can be specified in order to perform enhanced evaluation of the condition results. The JSONata expression must result in a boolean value, otherwise an error is emitted. If the expression evaluates to `true`, the message is forwarded, in case of `false`, it is discarded.
+
+![JSONata Expression](images/node_filter_jsonata_expression.png)
+
+In the JSONata expression, the results of the conditions can be accessed through the property `condition` which is an array of boolean values. Additionally all properties from the input message can be queried for including them in the evaluation. If the input message contains a property with the name `condition`, it is renamed to `_condition` in context of the expression.
+
+The purpose of the JSONata expression is solely to evaluate the filter result, it can **not** be used to change properties of the input message.
+
+#### Examples
+
+```python
+(condition[0] or condition[1]) and condition[2]
+
+(condition[0] and $not(condition[1])) or condition[2]
+
+condition[3] and (topic = "lights")
+```
+
 ## Conditions
 The conditions are evaluated against the configured base time. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. Each entry in the list can be configured as follows:
 
@@ -137,7 +178,6 @@ If `operator` is "weekdays", `operands` must be an object. It may contain boolea
 If `operator` is "months", `operands` must be an object. It may contain boolean properties with names of months of the year. If `true`, the condition is fullfilled for base times in that month or not fulfilled if the property is `false` or not present.
 
 #### Examples
-
 The following examples are JSON representations of context variables as they can be loaded by the time filter node.
 
 ```javascript
@@ -231,18 +271,8 @@ The following examples are JSON representations of context variables as they can
 }
 ```
 
-## Options
-If the option _All conditions must match_ is selected, all conditions must evaluate to `true` in order to forward the message (logical AND combination). Otherwise only a single condition must match (logical OR combination).
-
-If the option _Annotate only, do not filter_ is selected, incoming messages are forwarded in any case and the evaluation result of each condition is stored as an array of boolean values in property `msg.evaluation`. If the message already contains a property with this name, it is renamed to `msg._evaluation`. In annotation only mode, the option _All conditions must match_ is ignored.
-
-The annotaton only mode is useful in case that the built-in expression possibilities (logical OR and logical AND combination of all conditions) are not sufficient. In this case, a function node can be connected downstream in order to form more complex expressions with the evaluation results of the configured conditions and filter accordingly.
-
-![Annotation Only Mode](images/node_filter_annotation.png)
-
-
 # Input
 Incoming messages are either forwarded to the output port or discarded.
 
 # Outputs
-If the logical expression consisting of the configured conditions evaluates to `true`, the incoming message is forwarded. Otherwise it is discarded.
+If one or multiple conditions match the configured base time according to the specified evaluation method, the message is sent out. Otherwise it is discarded.

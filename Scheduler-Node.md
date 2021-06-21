@@ -134,7 +134,6 @@ The following property can optionally be added and must be set to "date". In thi
 | `output.property.type` | String | Output property/variable will contain a timestamp of the message's egress time (same behavior as if selecting timestamp type in UI). |
 
 ##### Examples
-
 The following examples are JSON representations of context variables as they can be loaded by the scheduler node.
 
 ```javascript
@@ -238,7 +237,6 @@ It is possible to either disable or re-enable the schedule or parts of it. Enabl
 |`msg.payload`|Array|Each element of the array must be a boolean value and corresponds to the event in the schedule at the same index. If the value is `true`, the matching event is enabled, otherwise it is disabled.|
 
 ### Examples
-
 The following examples are JSON representations of the complete input message.
 
 ```javascript
