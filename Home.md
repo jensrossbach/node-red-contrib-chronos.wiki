@@ -54,7 +54,6 @@ The sun positions are described in the following table:
 <sup><sub>Illustration based on "Twilight Subcategories" by TWCarlson - Own work, CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=21159109</sub></sup>
 
 ## Error Handling
-
 Any error that the user should be aware of is catchable using a catch node. Such errors include if the time for a given sun or moon positions cannot be calculated at the current date and the configured geographical location. This can happen for instance for sun position based times at very northern locations at specific seasons, when the sun is always above or below the horizon. Also if the moon never rises or sets, the moon position based time cannot be calculated. In this case, an error is emitted and when caught by a catch node, details of the error are available through a property with the name `errorDetails`. If the input message already contains a property called `errorDetails`, it is renamed to `_errorDetails`.
 
 The provided error information contains the following properties:

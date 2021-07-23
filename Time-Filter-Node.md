@@ -55,18 +55,18 @@ If _expression_ is selected, a JSONata expression can be specified in order to p
 
 ![JSONata Expression](images/node_filter_jsonata_expression.png)
 
-In the JSONata expression, the results of the conditions can be accessed through the property `condition` which is an array of boolean values. Additionally all properties from the input message can be queried for including them in the evaluation. If the input message contains a property with the name `condition`, it is renamed to `_condition` in context of the expression.
+In the JSONata expression, the results of the conditions can be accessed through the variable `$condition` which is an array of boolean values. Additionally all properties from the input message can be queried for including them in the evaluation.
 
 The purpose of the JSONata expression is solely to evaluate the filter result, it can **not** be used to change properties of the input message.
 
 #### Examples
 
 ```python
-(condition[0] or condition[1]) and condition[2]
+($condition[0] or $condition[1]) and $condition[2]
 
-(condition[0] and $not(condition[1])) or condition[2]
+($condition[0] and $not($condition[1])) or $condition[2]
 
-condition[3] and (topic = "lights")
+$condition[3] and (topic = "lights")
 ```
 
 ## Conditions
@@ -143,6 +143,15 @@ For operator _months_ each month of a year can be selected or cleared.
 
 ### Source
 ![Source](images/node_switchfilter_source.png)
+
+The source group specifies the data source for the condition. The provided possibilities are described in more detail in the following table.
+
+| Selection | Description |
+|-----------|-------------|
+|expression|The condition result is taken from the provided JSONata expression.|
+|context|The condition is loaded from a global or flow context variable.|
+
+When selecting _expression_ in the source group of the dropdown menu, a JSONata expression must be specified which must result in a boolean value. All properties from the input message can be accessed and the base time is available through the variable `$baseTime`. Additionally there are some function extensions provided, see [JSONata Expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) for details.
 
 When selecting _context_ in the source group of the dropdown menu, a global or flow context variable can be specified from which the condition will be loaded at runtime. This allows dynamic configuration of one or more conditions and is useful, if the data for the conditions should be retrieved from a runtime source like e.g., a Node-RED dashboard UI. The content of the context variables is loaded on message ingress and must be an object with the following properties:
 

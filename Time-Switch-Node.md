@@ -106,6 +106,15 @@ For operator _months_ each month of a year can be selected or cleared.
 ### Source
 ![Source](images/node_switchfilter_source.png)
 
+The source group specifies the data source for the condition. The provided possibilities are described in more detail in the following table.
+
+| Selection | Description |
+|-----------|-------------|
+|expression|The condition result is taken from the provided JSONata expression.|
+|context|The condition is loaded from a global or flow context variable.|
+
+When selecting _expression_ in the source group of the dropdown menu, a JSONata expression must be specified which must result in a boolean value. All properties from the input message can be accessed and the base time is available through the variable `$baseTime`. Additionally there are some function extensions provided, see [JSONata Expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) for details.
+
 When selecting _context_ in the source group of the dropdown menu, a global or flow context variable can be specified from which the condition will be loaded at runtime. This allows dynamic configuration of one or more conditions and is useful, if the data for the conditions should be retrieved from a runtime source like e.g., a Node-RED dashboard UI. The content of the context variables is loaded on message ingress and must be an object with the following properties:
 
 | Property | Type | Description |
