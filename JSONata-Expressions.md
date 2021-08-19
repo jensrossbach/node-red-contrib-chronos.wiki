@@ -155,7 +155,7 @@ Returns the time according to the given time string or number at the date from t
 |Argument|Type|Optional|Description|
 |--------|----|--------|-----------|
 |`ts`|Number, String|no|Timestamp for the date part, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument.|
-|`time`|Number, String|no|Time as number or string. In case of a string, the format must be the same as described above in chapter [Time Input](#time-input). In case of a number, it must contain the number of milliseconds elapsed since midnight.|
+|`time`|Number, String|no|Time as number or string. In case of a string, the format must be the same as described in chapter [Time Input](#time-input). In case of a number, it must contain the number of milliseconds elapsed since midnight.|
 |`offset`|Number|yes|Offset to add to or subtract from the time, must be in minutes between -300 and +300.|
 |`random`|Boolean|yes|If `true`, offset will be randomized between 0 and the provided value.|
 

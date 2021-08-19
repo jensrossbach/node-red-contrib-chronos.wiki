@@ -105,6 +105,8 @@ For global and flow variables as well as message properties, the content is spec
 
 For full messages, the message structure must be described in the third row as JSON expression.
 
+**Hint:** You can send multiple messages at the same time by specifying an array of message objects.
+
 ![Full Message Output Value](images/node_scheduler_output_fullmsg_json.png)
 
 #### Dynamic Output Override
