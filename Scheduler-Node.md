@@ -22,7 +22,7 @@ The first row defines the trigger for the event.
 
 ![Event Trigger](images/node_scheduler_trigger.png)
 
-The time can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). On the right to the time input is a numeric field where an offset can be specified which will be added to or substracted from the event time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
+The time can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). On the right to the time input is a numeric field where an offset can be specified which will be added to or subtracted from the event time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
 If _global_ or _flow_ is selected from the dropdown menu, the trigger configuration is loaded from the specified context variable. This allows to dynamically program a schedule and is useful, if the trigger configuration should be retrieved from a runtime source like e.g., a Node-RED dashboard UI.
 

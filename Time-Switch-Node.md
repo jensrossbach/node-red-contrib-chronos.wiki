@@ -58,7 +58,7 @@ When clicking on the double down arrow on the right side, an additional row appe
 
 ![Time Offset](images/node_switchfilter_operands_time_offset.png)
 
-The offset will be added to or substracted from the operand time and must be entered in minutes in the range of -300 to +300. If _Randomized_ is selected, the offset will be randomized between 0 and the specified value.
+The offset will be added to or subtracted from the operand time and must be entered in minutes in the range of -300 to +300. If _Randomized_ is selected, the offset will be randomized between 0 and the specified value.
 
 For operator _days_ the type of days can be selected from the dropdown box. The provided possibilities are described in more detail in the following table.
 

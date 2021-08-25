@@ -26,7 +26,7 @@ The condition when periodic message sending should stop. A subsequently received
 ![Until Specific Time](images/node_repeat_until.png)
 
 ### Offset
-If a specific ending time is selected, an offset can be specified which will be added to or substracted from that time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
+If a specific ending time is selected, an offset can be specified which will be added to or subtracted from that time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
 ## Options
 If the option _Preserve control properties in messages_ is selected, control properties as described in chapter [Input](#input) below are not deleted from forwarded input messages and hence still be present in the messages when they are sent to the output port.

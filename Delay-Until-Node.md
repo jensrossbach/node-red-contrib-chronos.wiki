@@ -21,7 +21,7 @@ The configuration node to be used must be selected here.
 The time when the message buffer shall be flushed and all queued messages shall be forwarded to the output port can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).
 
 ### Offset
-An offset can be specified which will be added to or substracted from the target time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
+An offset can be specified which will be added to or subtracted from the target time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
 ## Options
 If the option _Preserve control properties in messages_ is selected, control properties as described in chapter [Input](#input) below are not deleted from enqueued input messages and hence still be present in the messages when they are sent to the output port.
