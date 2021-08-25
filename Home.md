@@ -48,7 +48,7 @@ The sun positions are described in the following table:
 |Astronomical Dusk|`night`|The astronomical evening twilight ends and the night starts.|
 |Nadir|`nadir`|The darkest moment in the night when the sun is at its lowest position.|
 
-<sup>1</sup> The code name has to be used when specifying programmatic sun position overrides (via context variable or input message, see flow nodes for details).
+<sup>1</sup> The code name has to be used when specifying programmatic sun position overrides (via context variable or input message, see flow nodes for details) and for corresponding function arguments in [JSONata expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions).
 
 ![Twilight Categories](images/twilight_categories.png)
 <sup><sub>Illustration based on "Twilight Subcategories" by TWCarlson - Own work, CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=21159109</sub></sup>
