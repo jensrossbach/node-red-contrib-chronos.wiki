@@ -24,6 +24,25 @@ The first row defines the trigger for the event.
 
 The time can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). On the right to the time input is a numeric field where an offset can be specified which will be added to or subtracted from the event time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
+#### Cron Table
+
+The scheduler node additionally supports the possibility to declare the trigger using a cron-like schedule specification.
+
+![Cron-based Trigger](images/node_scheduler_crontab_trigger.png)
+
+The cron-based trigger type is somewhat different to the other trigger types, see the following comparison:
+
+|      | Time, (Custom) Sun Position, Moon Position | Cron Table |
+| ---- | ------------------------------------------ | -----------|
+| Scheduler Resolution | Daily triggering only | Triggering in the range of years up to the range of seconds |
+| Special Times | Dynamically calculated times based on sun/moon position possible | Only static times supported |
+| Offset | Offset (static or random) can be specified | No offset supported |
+| Filtering | No filtering possible (must be done using a time switch or filter node) | Filtering possible (e.g., by days of the week) |
+
+The format of the cron table must be according to the [CronosJS expression syntax](https://github.com/jaclarke/cronosjs#supported-expression-syntax).
+
+#### Dynamic Trigger
+
 If _global_ or _flow_ is selected from the dropdown menu, the trigger configuration is loaded from the specified context variable. This allows to dynamically program a schedule and is useful, if the trigger configuration should be retrieved from a runtime source like e.g., a Node-RED dashboard UI.
 
 ![Dynamic Event Trigger](images/node_scheduler_dynamic_trigger.png)
@@ -32,12 +51,14 @@ The content of such global or flow variable must be an object with the following
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| `type` | String | The trigger type, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
+| `type` | String | The trigger type, which can be one of "time", "sun", "moon", "custom" or "crontab", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
 | `value` | String, Number | The trigger value, whose content is depending on the trigger type, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds elapsed since midnight. |
 | `offset` | Number | The offset to the trigger time in minutes, must be between -300 und +300. |
 | `random` | Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
 
-#### Examples
+Properties `offset` and `random` can be omitted in case of trigger type "crontab".
+
+##### Examples
 
 The following examples are JSON representations of context variables as they can be loaded by the scheduler node.
 
@@ -81,6 +102,14 @@ The following examples are JSON representations of context variables as they can
 }
 ```
 
+```javascript
+// trigger hourly
+{
+    "type":  "crontab",
+    "value": "0 * * * *"
+}
+```
+
 ### Output
 The next two rows define the output of the event. The scheduler node supports sending messages on its output ports as well as setting variables as a result of triggering events.
 
@@ -105,9 +134,9 @@ For global and flow variables as well as message properties, the content is spec
 
 For full messages, the message structure must be described in the third row as JSON expression.
 
-**Hint:** You can send multiple messages at the same time by specifying an array of message objects.
-
 ![Full Message Output Value](images/node_scheduler_output_fullmsg_json.png)
+
+**Hint:** You can send multiple messages at the same time by specifying an array of message objects.
 
 #### Dynamic Output Override
 The output can be dynamically overridden if the trigger has been configured to be retrieved from a context variable. To do so, the context variable must be defined using an extended format. In this extended format, the trigger data (see chapter [Trigger](#trigger) above) must be encapsulated in an object property called `trigger` and the following additional properties must be present:
@@ -231,7 +260,7 @@ If the option _Start with disabled schedule_ is selected, the configured schedul
 The scheduler node can be programmatically controlled via specifically formed input messages.
 
 ## Enable/disable Schedule
-It is possible to either disable or re-enable the schedule or parts of it. Enabling the schedule or a schedule event also reloads the configuration from context variables. The `msg.payload` must either be a boolean value or an array, see below for details.
+It is possible to either disable or re-enable the schedule or parts of it. Enabling the schedule or a schedule event also reloads the configuration from context variables. The `msg.payload` property must either be a boolean value or an array, see below for details.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -260,7 +289,7 @@ The following examples are JSON representations of the complete input message.
 ```
 
 ## Control Scheduler Node
-The scheduler node can be dynamically controlled in various ways using an input message. The `msg.payload` must either be a string value or an array, see below for details.
+The scheduler node can be dynamically controlled in various ways using an input message. The `msg.payload` property must either be a string value or an array, see below for details.
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -300,5 +329,58 @@ The following examples are JSON representations of the complete input message.
 }
 ```
 
+## Override Schedule Events
+A single or multiple schedule events can be temporarily overridden via an input message. The overridden configuration will be applied until one of the following situations occurs:
+
+- The overriden schedule event is disabled or reenabled.
+- The flow is redeployed or restarted.
+- The Node-RED runtime is stopped or restarted.
+
+The `msg.payload` property must be an array, see below for details.
+
+| Property | Type | Description |
+|----------|------|-------------|
+|`msg.payload`|Array|Each element of the array must be an object and corresponds to the event in the schedule at the same index. The trigger configuration and optionally the output of these events will be overridden.|
+
+The format of the array elements is the same as the one for context variables containing dynamic schedule configuration, see above for details.
+
+### Examples
+
+The following example is a JSON representation of the complete input message.
+
+```javascript
+{
+    "payload":
+    [
+        // override first schedule event to trigger at 22:30, output is taken from configuration
+        {
+            "type":   "time",
+            "value":  "22:30",
+            "offset": 0,
+            "random": false
+        },
+        // override second schedule event to trigger at sunset minus 15 minutes (randomized) and override output
+        {
+            "trigger":
+            {
+                "type":   "sun",
+                "value":  "sunset",
+                "offset": -15,
+                "random": true
+            },
+            "output":
+            {
+                "type":  "msg",
+                "property":
+                {
+                    "name":  "payload",
+                    "value": false
+                }
+            }
+        }
+    ]
+}
+```
+
 # Outputs
-Scheduled messages, i.e. for events which have set its output type to message property or full message, are sent to the output port(s) of this node. The structure and content of the messages can be defined through the configuration or dynamically programmed via context variables.
+Scheduled messages, i.e. for events which have set its output type to message property or full message, are sent to the output port(s) of this node. The structure and content of the messages can be defined through the configuration or dynamically programmed via input messages and context variables.
