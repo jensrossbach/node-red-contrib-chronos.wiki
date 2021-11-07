@@ -34,10 +34,10 @@ The cron-based trigger type is somewhat different to the other trigger types, se
 
 |      | Time, (Custom) Sun Position, Moon Position | Cron Table |
 | ---- | ------------------------------------------ | -----------|
-| Scheduler Resolution | Daily triggering only | Triggering in the range of years up to the range of seconds |
-| Special Times | Dynamically calculated times based on sun/moon position possible | Only static times supported |
-| Offset | Offset (static or random) can be specified | No offset supported |
-| Filtering | No filtering possible (must be done using a time switch or filter node) | Filtering possible (e.g., by days of the week) |
+| **Trigger Intervals** | Daily triggering only | Trigger intervals in the range of years up to the range of seconds |
+| **Special Times** | Dynamically calculated times based on sun/moon position possible | Only static times supported |
+| **Offset** | Offset (static or random) can be specified | No offset supported |
+| **Filtering** | No filtering possible (must be done using a time [switch](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node) or [filter](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node) node) | Filtering possible (e.g., by days of the week) |
 
 The format of the cron table must be according to the [CronosJS expression syntax](https://github.com/jaclarke/cronosjs#supported-expression-syntax).
 

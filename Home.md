@@ -31,7 +31,7 @@ The provided possibilities are described in more detail in the following table.
 
 The sun positions are described in the following table:
 
-| Sun Position | Code Name<sup>1</sup> | Description |
+| Sun Position | Override<sup>1</sup>  | Description |
 |:------------:|:---------------------:|-------------|
 |Astronomical Dawn|`nightEnd`|The night ends and the astronomical morning twilight starts.|
 |Nautical Dawn|`nauticalDawn`|The astronomical morning twilight ends and the nautical morning twilight starts.|
@@ -48,7 +48,7 @@ The sun positions are described in the following table:
 |Astronomical Dusk|`night`|The astronomical evening twilight ends and the night starts.|
 |Nadir|`nadir`|The darkest moment in the night when the sun is at its lowest position.|
 
-<sup>1</sup> The code name has to be used when specifying programmatic sun position overrides (via context variable or input message, see flow nodes for details) and for corresponding function arguments in [JSONata expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions).
+<sup>1</sup> The override name has to be used when specifying programmatic sun position overrides (via context variable or input message, see flow nodes for details) and for corresponding function arguments in [JSONata expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions).
 
 ![Twilight Categories](images/twilight_categories.png)
 <sup><sub>Illustration based on "Twilight Subcategories" by TWCarlson - Own work, CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=21159109</sub></sup>
