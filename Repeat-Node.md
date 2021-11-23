@@ -1,4 +1,4 @@
-The repeat node forwards an incoming message upon reception and then periodically sends out this messages according to the configured interval. The repetition ends when a new message is received and optionally at a specific time.
+The repeat node forwards an incoming message upon reception (optionally) and then periodically sends out this messages according to the configured interval/schedule. The repetition ends when a new message is received and optionally at a specific time.
 
 ![Repeat Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/master/images/repeat.png)
 
@@ -15,20 +15,42 @@ The name is optional and can be used to better distinguish different repeat node
 The configuration node to be used must be selected here.
 
 ## Repetition
-![Repetition](images/node_repeat_repetition.png)
+Repetition can be scheduled in either a simple or an advanced mode.
 
-### Interval
-The interval for message sending repetition which can be expressed in seconds, minutes or hours.
+### Simple Mode
+![Repetition](images/node_repeat_simple_mode.png)
+
+In simple mode, message sending repetition is defined through an interval time which can be expressed in seconds, minutes or hours.
+
+### Advanced Mode
+![Repetition](images/node_repeat_advanced_mode.png)
+
+In advanced mode, message sending repetition is defined through a cron-like schedule. The format of the cron table must be according to the [CronosJS expression syntax](https://github.com/jaclarke/cronosjs#supported-expression-syntax).
+
+Please note that the intervals are aligned to absolute time boundaries which means the first interval after scheduling is likely to be shorter than the consecutive intervals. **Example:** If you have a cron table of `*/5 * * * *`, which means "every 5 minutes", and a message is received at `09:03`, then the first repetition will be at `09:05`, then at `09:10`, then at `09:15` and so on. Hence the first interval has only 2 minutes instead of 5. If you don't want such behavior, you have to use the simple mode.
 
 ### Until
-The condition when periodic message sending should stop. A subsequently received message always stops the repetition of the previous message. If _next message_ is selected, this is the only stop condition. Otherwise a specific time can be configured as additional ending condition according to description in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).
+The condition when periodic message sending should stop. A subsequently received message always stops the repetition of the previous message. If _next message_ is selected, this will be the only stop condition. Otherwise a specific point in time can be configured as additional ending condition according to description in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).
 
 ![Until Specific Time](images/node_repeat_until.png)
 
-### Offset
-If a specific ending time is selected, an offset can be specified which will be added to or subtracted from that time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
+The following attributes are only available if a specific ending time has been selected.
+
+#### Date
+Any date entered or selected here is used as the date when the ending time applies. The entered value must be in the form `YYYY-MM-DD`. If no date is provided, the ending time is assumed to be at the same date at which the input message has been received.
+
+#### Offset
+An offset can be specified which will be added to or subtracted from the ending time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
 ## Options
+The option _When message arrives on input_ allows to fine-tune the behavior on message ingress. The override column specifies the value that has to be used in the `msg.ingress` property for overriding the configuration.
+
+| Option | Override | Description |
+| ------ | -------- | ----------- |
+| do nothing | `noop` | The message is not forwarded on reception, next sending of the message happens after the first interval has passed (provided that the end condition has not been reached at that time). |
+| forward message | `forward` |  The message is immediately forwarded on reception provided that the end time is not exceeded or no end time has been set. |
+| forced forward message | `forward:forced` |  The message is immediately forwarded on reception regardless if the end time has been exceeded or not. This means it is ensured that an incoming message is forwarded at least once in all circumstances. |
+
 If the option _Preserve control properties in messages_ is selected, control properties as described in chapter [Input](#input) below are not deleted from forwarded input messages and hence still be present in the messages when they are sent to the output port.
 
 # Input
@@ -39,6 +61,7 @@ The input message is forwarded as is but can also control the repetition behavio
 |`msg.stop`    | Any    | If present, message sending repetition is immediately stopped. The message containing this property is discarded. |
 |`msg.interval`| Object | Overrides the interval for message sending repetition.                                                            |
 |`msg.until`   | Object | Overrides the condition when message sending repetition should end.                                               |
+|`msg.ingress` | String | Overrides the behavior on message ingress. See chapter [Options](#options) for possible values.                   |
 
 If a property called `interval` is present in the input message, the interval for repetition is overridden. The property must have the following content:
 
@@ -47,14 +70,17 @@ If a property called `interval` is present in the input message, the interval fo
 |`msg.internal.value`| Number | The duration of the interval.                                                            |
 |`msg.internal.unit` | String | The unit for the interval duration, which can be one of "seconds", "minutes" or "hours". |
 
-If a property called `until` is present in the input message, the condition when message sending repetition should end is overridden. The property may be `null`, in this case the repetition ends only upon reception of the next message. Otherwise the property must have the following content:
+If a property called `until` is present in the input message, the condition when message sending repetition should end is overridden. The property may be `null`, in this case the repetition ends only upon reception of the next message. Otherwise the property must have the following content (property `date` is optional however):
 
 | Property | Type | Description |
 |----------|------|-------------|
 | `msg.until.type` | String | The type of the ending time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
 | `msg.until.value` | String, Number | The ending time, whose content is depending on the type of the ending time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds elapsed since midnight. |
+| `msg.until.date`| String | The date of the ending time in the form `YYYY-MM-DD`. |
 | `msg.until.offset`| Number | The offset to the ending time in minutes, must be between -300 und +300. |
 | `msg.until.random`| Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
+
+Please note that the above control properties only affect the behavior and repetition of the input message in which they are actually contained.
 
 ### Examples
 The following examples are JSON representations of the complete input message.
@@ -106,5 +132,13 @@ The following examples are JSON representations of the complete input message.
 }
 ```
 
+```javascript
+// forwards incoming message upon reception in all circumstances
+{
+    "payload": "May the Force be with you",
+    "ingress": "forward:forced"
+}
+```
+
 # Outputs
-Messages are sent to the output upon reception and periodically until the next message or a message with the property `stop` has been received. If configured, message sending repetition also ends when the ending time has been reached.
+Messages are sent to the output upon reception (optionally) and periodically until the next message or a message with the property `stop` has been received. If configured, message sending repetition also ends when the ending time has been reached.
