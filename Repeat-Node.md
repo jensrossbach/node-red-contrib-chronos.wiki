@@ -60,6 +60,7 @@ The input message is forwarded as is but can also control the repetition behavio
 |--------------|--------|-------------------------------------------------------------------------------------------------------------------|
 |`msg.stop`    | Any    | If present, message sending repetition is immediately stopped. The message containing this property is discarded. |
 |`msg.interval`| Object | Overrides the interval for message sending repetition.                                                            |
+|`msg.crontab` | String | Overrides the cron table for message sending repetition.                                                            |
 |`msg.until`   | Object | Overrides the condition when message sending repetition should end.                                               |
 |`msg.ingress` | String | Overrides the behavior on message ingress. See chapter [Options](#options) for possible values.                   |
 
@@ -69,6 +70,8 @@ If a property called `interval` is present in the input message, the interval fo
 |--------------------|--------|------------------------------------------------------------------------------------------|
 |`msg.internal.value`| Number | The duration of the interval.                                                            |
 |`msg.internal.unit` | String | The unit for the interval duration, which can be one of "seconds", "minutes" or "hours". |
+
+The presence of property `interval` in the input message switches the repeat node to simple mode. The presence of property `crontab` switches to advanced mode respectively. If both properties are present in the input message, property `crontab` takes precedence over property `interval`.
 
 If a property called `until` is present in the input message, the condition when message sending repetition should end is overridden. The property may be `null`, in this case the repetition ends only upon reception of the next message. Otherwise the property must have the following content (property `date` is optional however):
 
@@ -102,6 +105,15 @@ The following examples are JSON representations of the complete input message.
         "value": 5,
         "unit":  "minutes"
     }
+}
+```
+
+```javascript
+// repeats this message every half hour from Monday to Friday (independent from configuration)
+{
+    "topic":   "my/advanced/message",
+    "payload": "Hero",
+    "crontab": "*/30 * * * Mon-Fri"
 }
 ```
 
