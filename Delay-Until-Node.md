@@ -26,6 +26,8 @@ An offset can be specified which will be added to or subtracted from the target 
 ## Options
 If the option _Preserve control properties in messages_ is selected, control properties as described in chapter [Input](#input) below are not deleted from enqueued input messages and hence still be present in the messages when they are sent to the output port.
 
+If the option _Ignore control properties in messages_ is selected, control properties as described in chapter [Input](#input) below are ignored. This is useful if messages to be delayed contain properties with the same names as the control properties and hence prevents their misinterpretation.
+
 # Input
 Incoming input messages are passed through delayed but can also be used to control the queueing behavior of the node. For this purpose, the following so called control properties can be added to a message:
 

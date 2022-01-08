@@ -132,11 +132,20 @@ For global and flow variables as well as message properties, the content is spec
 
 ![Output Value Type Selection](images/node_scheduler_output_value_selection.png)
 
-For full messages, the message structure must be described in the third row as JSON expression.
+For full messages, the message structure must be described in the third row either as JSON or as JSONata expression. In both cases, the expressions must evaluate to an object representing the output message.
 
 ![Full Message Output Value](images/node_scheduler_output_fullmsg_json.png)
 
 **Hint:** You can send multiple messages at the same time by specifying an array of message objects.
+
+[JSONata expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) can additionally access the following properties:
+
+| Property           | Type   | Description                                                  |
+| ------------------ | ------ | ------------------------------------------------------------ |
+| `name`             | String | The configured name of the scheduler node.                   |
+| `config.name`      | String | The name of the assigned configuration node.                 |
+| `config.latitude`  | Number | The latitude configured in the assigned configuration node.  |
+| `config.longitude` | Number | The longitude configured in the assigned configuration node. |
 
 #### Dynamic Output Override
 The output can be dynamically overridden if the trigger has been configured to be retrieved from a context variable. To do so, the context variable must be defined using an extended format. In this extended format, the trigger data (see chapter [Trigger](#trigger) above) must be encapsulated in an object property called `trigger` and the following additional properties must be present:

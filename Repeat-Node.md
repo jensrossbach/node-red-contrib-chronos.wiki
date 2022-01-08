@@ -15,7 +15,7 @@ The name is optional and can be used to better distinguish different repeat node
 The configuration node to be used must be selected here.
 
 ## Repetition
-Repetition can be scheduled in either a simple or an advanced mode.
+Repetition can be scheduled in either a simple, an advanced or a custom mode.
 
 ### Simple Mode
 ![Repetition](images/node_repeat_simple_mode.png)
@@ -29,8 +29,23 @@ In advanced mode, message sending repetition is defined through a cron-like sche
 
 Please note that the intervals are aligned to absolute time boundaries which means the first interval after scheduling is likely to be shorter than the consecutive intervals. **Example:** If you have a cron table of `*/5 * * * *`, which means "every 5 minutes", and a message is received at `09:03`, then the first repetition will be at `09:05`, then at `09:10`, then at `09:15` and so on. Hence the first interval has only 2 minutes instead of 5. If you don't want such behavior, you have to use the simple mode.
 
+### Custom Mode
+![Repetition](images/node_repeat_custom_mode.png)
+
+In custom mode, message sending repetition is defined through a [JSONata expression](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions). The expressions are evaluated at every iteration and must result in a time value expressed by either a string or a number. Any property of the repeated input message can be accessed in the expressions.
+
+The following table describes how the expression result is interpreted.
+
+| Type | Range | Description |
+| ------ | -------- | ----------- |
+| String | n/a | The absolute date and time of the next repetition. The string must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string) and the point in time must not be more than one week in the future. |
+| Number | 1000&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;604800000 | The relative timespan in milliseconds until the next repetition. |
+| Number | now&nbsp;+&nbsp;1000&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;now&nbsp;+&nbsp;604800000 | The absolute date and time of the next repetition in milliseconds elapsed since the UNIX epoch. |
+
+Any number outside of the ranges given above lead to an error.
+
 ### Until
-The condition when periodic message sending should stop. A subsequently received message always stops the repetition of the previous message. If _next message_ is selected, this will be the only stop condition. Otherwise a specific point in time can be configured as additional ending condition according to description in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).
+The condition when periodic message sending should stop. A subsequently received message always stops the repetition of the previous message. If _next message_ is selected, this will be the only stop condition. Otherwise a specific point in time can be configured as additional ending condition according to description in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input) or a JSONata expression can be specified which must result in either `true` (stop condition is reached) or `false` (stop condition is not yet reached). Within the JSONata expression, the time of the next repetition can be accessed through expression variable `$next`.
 
 ![Until Specific Time](images/node_repeat_until.png)
 
@@ -53,16 +68,19 @@ The option _When message arrives on input_ allows to fine-tune the behavior on m
 
 If the option _Preserve control properties in messages_ is selected, control properties as described in chapter [Input](#input) below are not deleted from forwarded input messages and hence still be present in the messages when they are sent to the output port.
 
+If the option _Ignore control properties in messages_ is selected, control properties as described in chapter [Input](#input) below are ignored. This is useful if messages to be repeated contain properties with the same names as the control properties and hence prevents their misinterpretation.
+
 # Input
 The input message is forwarded as is but can also control the repetition behavior of the node. For this purpose, the following so called control properties can be added to a message:
 
-| Property     | Type   | Description                                                                                                       |
-|--------------|--------|-------------------------------------------------------------------------------------------------------------------|
-|`msg.stop`    | Any    | If present, message sending repetition is immediately stopped. The message containing this property is discarded. |
-|`msg.interval`| Object | Overrides the interval for message sending repetition.                                                            |
-|`msg.crontab` | String | Overrides the cron table for message sending repetition.                                                            |
-|`msg.until`   | Object | Overrides the condition when message sending repetition should end.                                               |
-|`msg.ingress` | String | Overrides the behavior on message ingress. See chapter [Options](#options) for possible values.                   |
+| Property       | Type   | Description                                                                                                       |
+|----------------|--------|-------------------------------------------------------------------------------------------------------------------|
+|`msg.stop`      | Any    | If present, message sending repetition is immediately stopped. The message containing this property is discarded. |
+|`msg.interval`  | Object | Overrides the interval for message sending repetition.                                                            |
+|`msg.crontab`   | String | Overrides the cron table for message sending repetition.                                                          |
+|`msg.expression`| String | Overrides the JSONata expression for message sending repetition.                                                  |
+|`msg.until`     | Object | Overrides the condition when message sending repetition should end.                                               |
+|`msg.ingress`   | String | Overrides the behavior on message ingress. See chapter [Options](#options) for possible values.                   |
 
 If a property called `interval` is present in the input message, the interval for repetition is overridden. The property must have the following content:
 
@@ -71,13 +89,13 @@ If a property called `interval` is present in the input message, the interval fo
 |`msg.internal.value`| Number | The duration of the interval.                                                            |
 |`msg.internal.unit` | String | The unit for the interval duration, which can be one of "seconds", "minutes" or "hours". |
 
-The presence of property `interval` in the input message switches the repeat node to simple mode. The presence of property `crontab` switches to advanced mode respectively. If both properties are present in the input message, property `crontab` takes precedence over property `interval`.
+The presence of property `interval` in the input message switches the repeat node to simple mode. The presence of property `crontab` switches to advanced mode and the presence of property `expression` to custom mode respectively. If multiple of these properties are present in the input message, property `crontab` takes precedence over property `interval` and property `expression` takes precedence over property `crontab`.
 
 If a property called `until` is present in the input message, the condition when message sending repetition should end is overridden. The property may be `null`, in this case the repetition ends only upon reception of the next message. Otherwise the property must have the following content (property `date` is optional however):
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `msg.until.type` | String | The type of the ending time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
+| `msg.until.type` | String | The type of the ending time, which can be one of "time", "sun", "moon", "custom" or "jsonata", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
 | `msg.until.value` | String, Number | The ending time, whose content is depending on the type of the ending time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds elapsed since midnight. |
 | `msg.until.date`| String | The date of the ending time in the form `YYYY-MM-DD`. |
 | `msg.until.offset`| Number | The offset to the ending time in minutes, must be between -300 und +300. |
