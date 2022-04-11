@@ -263,6 +263,13 @@ By default, the node has a single output port and all output messages, independe
 
 In this case, for each schedule event producing an output message, a dedicated output port is created and the event's output message is sent out through the corresponding output port. Be aware that the number of output ports does not necessarily match the number of configured schedule events because events that write their output to context variables do not have output ports.
 
+If the option _Output port for event times_ is selected, yet another output port will be added (always the last port on the node). This output port emits a message whenever the scheduled date and time of any of the schedule events is updated. The message has the following format:
+
+| Property | Type | Description |
+|----------|------|-------------|
+|`msg.payload`|Number|The timestamp of the scheduled time for the next/upcoming schedule event.|
+|`msg.events`|Array|Timestamps of the scheduled times of all configured schedule events. The index in the array matches the position of the event in the configuration.|
+
 If the option _Start with disabled schedule_ is selected, the configured schedule will be disabled initially after the node starts (e.g., after a re-deploy of the flow or after Node-RED starts).
 
 # Input
@@ -274,7 +281,7 @@ It is possible to either disable or re-enable the schedule or parts of it. Enabl
 | Property | Type | Description |
 |----------|------|-------------|
 |`msg.payload`|Boolean|Enable entire schedule if `true` and disable otherwise.|
-|`msg.payload`|Array|Each element of the array must be a boolean value and corresponds to the event in the schedule at the same index. If the value is `true`, the matching event is enabled, otherwise it is disabled.|
+|`msg.payload`|Array|Each element of the array must be a boolean value and corresponds to the event in the schedule at the same position. If the value is `true`, the matching event is enabled, otherwise it is disabled.|
 
 ### Examples
 The following examples are JSON representations of the complete input message.
@@ -303,7 +310,7 @@ The scheduler node can be dynamically controlled in various ways using an input 
 | Property | Type | Description |
 |----------|------|-------------|
 |`msg.payload`|String|Control commands affect the whole schedule.|
-|`msg.payload`|Array|Each element of the array must be a string value and corresponds to the event in the schedule at the same index. Control commands only affect the associated schedule event.|
+|`msg.payload`|Array|Each element of the array must be a string value and corresponds to the event in the schedule at the same position. Control commands only affect the associated schedule event.|
 
 It is also possible to mix boolean values and string values in the array in order to enable/disable certain events and apply control commands to other events at the same time. In order to ignore schedule events, the corresponding elements in the array have to be set to <code>null</code>.
 
@@ -349,7 +356,7 @@ The `msg.payload` property must be an array, see below for details.
 
 | Property | Type | Description |
 |----------|------|-------------|
-|`msg.payload`|Array|Each element of the array must be an object and corresponds to the event in the schedule at the same index. The trigger configuration and optionally the output of these events will be overridden.|
+|`msg.payload`|Array|Each element of the array must be an object and corresponds to the event in the schedule at the same position. The trigger configuration and optionally the output of these events will be overridden.|
 
 The format of the array elements is the same as the one for context variables containing dynamic schedule configuration, see above for details.
 

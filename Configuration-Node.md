@@ -1,4 +1,4 @@
-The configuration node holds the geographical location in form of latitude and longitude coordinates. That is required for the calculation of times based on sun and moon position. For privacy protection reasons, the coordinates are stored as credentials and therefore are not exported with the flows. Additionally custom sun positions can be defined in this node. They can be used in the other nodes in a similar way as the predefined sun positions.
+The configuration node holds the geographical location in form of latitude and longitude coordinates. That is required for the calculation of times based on sun and moon position. For privacy protection reasons, the coordinates are stored as credentials and therefore are not exported with the flows. If a time zone that differs from the time zone of the Node-RED host is required, this can also be specified. Additionally custom sun positions can be defined in this node. They can be used in the other nodes in a similar way as the predefined sun positions.
 
 ### General & Location Configuration
 
@@ -15,6 +15,11 @@ The longitude denotes the western or eastern distance to the prime meridian near
 
 #### Map
 The entered coordinates are visualized on a map provided by [OpenStreetMap](https://www.openstreetmap.org). This helps verifying that the entered latitude and longitude values are correct.
+
+#### Time Zone
+The name of a valid [time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). If omitted, the time zone configured on the host which runs Node-RED is used.
+
+**Note:** A programmatic calculation of the time zone from the geographical coordinates is not performed! The reason is that this would require a large database to be included in the Node-RED contribution package.
 
 ### Custom Sun Positons
 
