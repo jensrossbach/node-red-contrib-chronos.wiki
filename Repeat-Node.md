@@ -38,11 +38,11 @@ The following table describes how the expression result is interpreted.
 
 | Type | Range | Description |
 | ------ | -------- | ----------- |
-| String | n/a | The absolute date and time of the next repetition. The string must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string) and the point in time must not be more than one week in the future. |
+| String | Point in time must be at least one second from now and must not be more than one week in the future. | String representation of the absolute date and time of the next repetition. The string must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string). |
 | Number | 1000&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;604800000 | The relative timespan in milliseconds until the next repetition. |
 | Number | now&nbsp;+&nbsp;1000&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;now&nbsp;+&nbsp;604800000 | The absolute date and time of the next repetition in milliseconds elapsed since the UNIX epoch. |
 
-Any number outside of the ranges given above lead to an error.
+Any value outside of the ranges given above leads to an error.
 
 ### Until
 The condition when periodic message sending should stop. A subsequently received message always stops the repetition of the previous message. If _next message_ is selected, this will be the only stop condition. Otherwise a specific point in time can be configured as additional ending condition according to description in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input) or a JSONata expression can be specified which must result in either `true` (stop condition is reached) or `false` (stop condition is not yet reached). Within the JSONata expression, the time of the next repetition can be accessed through expression variable `$next`.
