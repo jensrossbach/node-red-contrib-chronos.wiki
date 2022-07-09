@@ -32,14 +32,14 @@ Please note that the intervals are aligned to absolute time boundaries which mea
 ### Custom Mode
 ![Repetition](images/node_repeat_custom_mode.png)
 
-In custom mode, message sending repetition is defined through a [JSONata expression](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions). The expressions are evaluated at every iteration and must result in a time value expressed by either a string or a number. Any property of the repeated input message can be accessed in the expressions.
+In custom mode, message sending repetition is defined through a [JSONata expression](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions). The expressions are evaluated at every iteration and must result in a time value expressed as either a string or a number. Any property of the repeated input message can be accessed in the expressions.
 
 The following table describes how the expression result is interpreted.
 
 | Type | Range | Description |
 | ------ | -------- | ----------- |
 | String | Point in time must be at least one second from now and must not be more than one week in the future. | String representation of the absolute date and time of the next repetition. The string must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string). |
-| Number | 1000&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;604800000 | The relative timespan in milliseconds until the next repetition. |
+| Number | 1000&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;604800000 | The relative time span in milliseconds until the next repetition. |
 | Number | now&nbsp;+&nbsp;1000&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;now&nbsp;+&nbsp;604800000 | The absolute date and time of the next repetition in milliseconds elapsed since the UNIX epoch. |
 
 Any value outside of the ranges given above leads to an error.
@@ -91,15 +91,15 @@ If a property called `interval` is present in the input message, the interval fo
 
 The presence of property `interval` in the input message switches the repeat node to simple mode. The presence of property `crontab` switches to advanced mode and the presence of property `expression` to custom mode respectively. If multiple of these properties are present in the input message, property `crontab` takes precedence over property `interval` and property `expression` takes precedence over property `crontab`.
 
-If a property called `until` is present in the input message, the condition when message sending repetition should end is overridden. The property may be `null`, in this case the repetition ends only upon reception of the next message. Otherwise the property must have the following content (property `date` is optional however):
+If a property called `until` is present in the input message, the condition when message sending repetition should end is overridden. The property may be `null`, in this case the repetition ends only upon reception of the next message. Otherwise the property must have the following content:
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `msg.until.type` | String | The type of the ending time, which can be one of "time", "sun", "moon", "custom" or "jsonata", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
-| `msg.until.value` | String, Number | The ending time, whose content is depending on the type of the ending time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds elapsed since midnight. |
-| `msg.until.date`| String | The date of the ending time in the form `YYYY-MM-DD`. |
-| `msg.until.offset`| Number | The offset to the ending time in minutes, must be between -300 und +300. |
-| `msg.until.random`| Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
+| Property | Type | Mandatory | Description |
+|----------|------|-----------|-------------|
+| `msg.until.type` | String | yes | The type of the ending time, which can be one of "time", "sun", "moon", "custom" or "jsonata", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
+| `msg.until.value` | String, Number | yes | The ending time, whose content is depending on the type of the ending time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds elapsed since midnight. |
+| `msg.until.date`| String | no | The date of the ending time in the form `YYYY-MM-DD`. |
+| `msg.until.offset`| Number | no | The offset to the ending time in minutes, must be between -300 und +300. |
+| `msg.until.random`| Boolean | no | If `true`, the offset will be randomized between 0 and the given offset value. |
 
 Please note that the above control properties only affect the behavior and repetition of the input message in which they are actually contained.
 

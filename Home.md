@@ -7,7 +7,7 @@ The following nodes are available, please click on the link to get further help.
 * [Configuration Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node)
 * [Scheduler Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Scheduler-Node)
 * [Repeat Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Repeat-Node)
-* [Delay Until Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Delay-Until-Node)
+* [Delay Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Delay-Node)
 * [Time Switch Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node)
 * [Time Filter Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node)
 * [Time Change Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Change-Node)
