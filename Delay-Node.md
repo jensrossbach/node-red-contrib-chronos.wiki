@@ -162,4 +162,4 @@ The following examples are JSON representations of the complete input message.
 ```
 
 # Outputs
-The output port forwards the queued messages either when the target time has been reached or if a message with the property `flush` was received.
+The output port forwards the queued messages - depending on the delay type - either when the duration has passed or when the target time has been reached and additionally if a message with the property `flush` was received.
