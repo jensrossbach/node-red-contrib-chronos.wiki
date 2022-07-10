@@ -76,6 +76,11 @@ The input message is forwarded as is but can also control the repetition behavio
 | Property       | Type   | Description                                                                                                       |
 |----------------|--------|-------------------------------------------------------------------------------------------------------------------|
 |`msg.stop`      | Any    | If present, message sending repetition is immediately stopped. The message containing this property is discarded. |
+
+Additionally some configuration of the node can be overridden by specifying one of the following properties in the input message:
+
+| Property       | Type   | Description                                                                                                       |
+|----------------|--------|-------------------------------------------------------------------------------------------------------------------|
 |`msg.interval`  | Object | Overrides the interval for message sending repetition.                                                            |
 |`msg.crontab`   | String | Overrides the cron table for message sending repetition.                                                          |
 |`msg.expression`| String | Overrides the JSONata expression for message sending repetition.                                                  |
@@ -91,7 +96,7 @@ If a property called `interval` is present in the input message, the interval fo
 
 The presence of property `interval` in the input message switches the repeat node to simple mode. The presence of property `crontab` switches to advanced mode and the presence of property `expression` to custom mode respectively. If multiple of these properties are present in the input message, property `crontab` takes precedence over property `interval` and property `expression` takes precedence over property `crontab`.
 
-If a property called `until` is present in the input message, the condition when message sending repetition should end is overridden. The property may be `null`, in this case the repetition ends only upon reception of the next message. Otherwise the property must have the following content:
+If a property called `until` is present in the input message, the condition when message sending repetition should end is overridden. The property may be `null`, in this case the repetition ends only upon reception of the next message (this is equal to selecting _next message_ as condition in the configuration UI). Otherwise the property must have the following content:
 
 | Property | Type | Mandatory | Description |
 |----------|------|-----------|-------------|
@@ -101,7 +106,7 @@ If a property called `until` is present in the input message, the condition when
 | `msg.until.offset`| Number | no | The offset to the ending time in minutes, must be between -300 und +300. |
 | `msg.until.random`| Boolean | no | If `true`, the offset will be randomized between 0 and the given offset value. |
 
-Please note that the above control properties only affect the behavior and repetition of the input message in which they are actually contained.
+Please note that the above control and override properties only affect the behavior and repetition of the input message in which they are actually contained.
 
 ### Examples
 The following examples are JSON representations of the complete input message.
