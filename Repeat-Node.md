@@ -27,7 +27,7 @@ In simple mode, message sending repetition is defined through an interval time w
 
 In advanced mode, message sending repetition is defined through a cron-like schedule. The format of the cron table must be according to the [CronosJS expression syntax](https://github.com/jaclarke/cronosjs#supported-expression-syntax).
 
-Please note that the intervals are aligned to absolute time boundaries which means the first interval after scheduling is likely to be shorter than the consecutive intervals. **Example:** If you have a cron table of `*/5 * * * *`, which means "every 5 minutes", and a message is received at `09:03`, then the first repetition will be at `09:05`, then at `09:10`, then at `09:15` and so on. Hence the first interval has only 2 minutes instead of 5. If you don't want such behavior, you have to use the simple mode.
+Please note that the intervals are aligned to absolute time boundaries which means the first interval after scheduling is likely to be shorter than the consecutive intervals. **Example:** If you have a cron table of `*/5 * * * *`, which means "every 5 minutes", and a message is received at `09:03`, then the first repetition will be at `09:05`, then at `09:10`, then at `09:15` and so on. Hence the first interval has only 2 minutes instead of 5. If you don't want such behavior, you have to use the simple or custom mode.
 
 ### Custom Mode
 ![Repetition](images/node_repeat_custom_mode.png)
