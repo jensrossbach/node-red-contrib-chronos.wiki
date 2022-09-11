@@ -39,7 +39,7 @@ An offset can be specified which will be added to or subtracted from the target 
 ### Custom
 ![Custom](images/node_delay_custom.png)
 
-When the delay type is set to _Custom_, the delay is specified via a user-defined JSONata expression that must result in a time value expressed as either a string or a number. Any property of the first queued input message (i.e., the input message that starts the delay) or an input message containing an override property (see chapter [Input](#input) below) can be accessed in the expressions as they are only evaluated in such situations.
+When the delay type is set to _Custom_, the delay is specified via a user-defined JSONata expression that must result in a time value expressed as either a string or a number. Any property of the first queued input message (i.e., the input message that starts the delay) or an input message containing an override property (see chapter [Input](#input) below) can be accessed in the expressions. For an explanation why only the first message or a message with an override property can be inspected, see chapter [Input](#input) further down.
 
 The following table describes how the expression result is interpreted.
 
