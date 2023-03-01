@@ -18,21 +18,21 @@ The configuration node to be used must be selected here.
 Repetition can be scheduled in either a simple, an advanced or a custom mode.
 
 ### Simple Mode
-![Repetition](images/node_repeat_simple_mode.png)
+![Simple Mode](images/node_repeat_simple_mode.png)
 
 In simple mode, message sending repetition is defined through an interval time which can be expressed in seconds, minutes or hours.
 
 ### Advanced Mode
-![Repetition](images/node_repeat_advanced_mode.png)
+![Advanced Mode](images/node_repeat_advanced_mode.png)
 
 In advanced mode, message sending repetition is defined through a cron-like schedule. The format of the cron table must be according to the [CronosJS expression syntax](https://github.com/jaclarke/cronosjs#supported-expression-syntax).
 
 Please note that the intervals are aligned to absolute time boundaries which means the first interval after scheduling is likely to be shorter than the consecutive intervals. **Example:** If you have a cron table of `*/5 * * * *`, which means "every 5 minutes", and a message is received at `09:03`, then the first repetition will be at `09:05`, then at `09:10`, then at `09:15` and so on. Hence the first interval has only 2 minutes instead of 5. If you don't want such behavior, you have to use the simple or custom mode.
 
 ### Custom Mode
-![Repetition](images/node_repeat_custom_mode.png)
+![Custom Mode JSONata](images/node_repeat_custom_mode_jsonata.png)
 
-In custom mode, message sending repetition is defined through a [JSONata expression](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions). The expressions are evaluated at every iteration and must result in a time value expressed as either a string or a number. Any property of the repeated input message can be accessed in the expressions.
+In custom mode, message sending repetition can be defined through a [JSONata expression](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions). The expressions are evaluated at every iteration and must result in a time value expressed as either a string or a number. Any property of the repeated input message can be accessed in the expressions.
 
 The following table describes how the expression result is interpreted.
 
@@ -44,10 +44,20 @@ The following table describes how the expression result is interpreted.
 
 Any value outside of the ranges given above leads to an error.
 
+Alternatively, the repetition can be taken from a global or flow context variable. The format of the variables is the same as for the override properties `interval` and `crontab` from the input message, see chapter [Input](#input) for more information. The node detects the repeat mode (simple or advanced) automatically based on the variable format.
+
+![Custom Mode Context](images/node_repeat_custom_mode_context.png)
+
 ### Until
-The condition when periodic message sending should stop. A subsequently received message always stops the repetition of the previous message. If _next message_ is selected, this will be the only stop condition. Otherwise a specific point in time can be configured as additional ending condition according to description in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input) or a JSONata expression can be specified which must result in either `true` (stop condition is reached) or `false` (stop condition is not yet reached). Within the JSONata expression, the time of the next repetition can be accessed through expression variable `$next`.
+The condition when periodic message sending should stop. A subsequently received message always stops the repetition of the previous message.
 
 ![Until Specific Time](images/node_repeat_until.png)
+
+If _next message_ is selected, this will be the only stop condition.
+
+Otherwise a specific point in time can be configured as additional ending condition according to description in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input) or a JSONata expression can be specified which must result in either `true` (stop condition is reached) or `false` (stop condition is not yet reached). Within the JSONata expression, the time of the next repetition can be accessed through expression variable `$next`.
+
+Alternatively, the repetition stop condition can be taken from a global or flow context variable. The format of the variables is the same as for the override property `until` from the input message, see chapter [Input](#input) for more information.
 
 The following attributes are only available if a specific ending time has been selected.
 
@@ -83,7 +93,6 @@ Additionally some configuration of the node can be overridden by specifying one 
 |----------------|--------|-------------------------------------------------------------------------------------------------------------------|
 |`msg.interval`  | Object | Overrides the interval for message sending repetition.                                                            |
 |`msg.crontab`   | String | Overrides the cron table for message sending repetition.                                                          |
-|`msg.expression`| String | Overrides the JSONata expression for message sending repetition.                                                  |
 |`msg.until`     | Object | Overrides the condition when message sending repetition should end.                                               |
 |`msg.ingress`   | String | Overrides the behavior on message ingress. See chapter [Options](#options) for possible values.                   |
 
@@ -94,13 +103,13 @@ If a property called `interval` is present in the input message, the interval fo
 |`msg.internal.value`| Number | The duration of the interval.                                                            |
 |`msg.internal.unit` | String | The unit for the interval duration, which can be one of "seconds", "minutes" or "hours". |
 
-The presence of property `interval` in the input message switches the repeat node to simple mode. The presence of property `crontab` switches to advanced mode and the presence of property `expression` to custom mode respectively. If multiple of these properties are present in the input message, property `crontab` takes precedence over property `interval` and property `expression` takes precedence over property `crontab`.
+The presence of property `interval` in the input message switches the repeat node to simple mode. The presence of property `crontab` switches to advanced mode respectively. If multiple of these properties are present in the input message, property `crontab` takes precedence over property `interval`.
 
 If a property called `until` is present in the input message, the condition when message sending repetition should end is overridden. The property may be `null`, in this case the repetition ends only upon reception of the next message (this is equal to selecting _next message_ as condition in the configuration UI). Otherwise the property must have the following content:
 
 | Property | Type | Mandatory | Description |
 |----------|------|-----------|-------------|
-| `msg.until.type` | String | yes | The type of the ending time, which can be one of "time", "sun", "moon", "custom" or "jsonata", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
+| `msg.until.type` | String | yes | The type of the ending time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
 | `msg.until.value` | String, Number | yes | The ending time, whose content is depending on the type of the ending time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds elapsed since midnight. |
 | `msg.until.date`| String | no | The date of the ending time in the form `YYYY-MM-DD`. |
 | `msg.until.offset`| Number | no | The offset to the ending time in minutes, must be between -300 und +300. |

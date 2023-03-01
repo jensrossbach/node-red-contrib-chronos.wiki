@@ -37,9 +37,9 @@ When the delay type is set to _Point in Time_, the delay is configured via an ab
 An offset can be specified which will be added to or subtracted from the target time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
 ### Custom
-![Custom](images/node_delay_custom.png)
+![Custom JSONata](images/node_delay_custom_jsonata.png)
 
-When the delay type is set to _Custom_, the delay is specified via a user-defined JSONata expression that must result in a time value expressed as either a string or a number. Any property of the first queued input message (i.e., the input message that starts the delay) or an input message containing an override property (see chapter [Input](#input) below) can be accessed in the expressions. For an explanation why only the first message or a message with an override property can be inspected, see chapter [Input](#input) further down.
+When the delay type is set to _Custom_, the delay can be specified via a user-defined JSONata expression that must result in a time value expressed as either a string or a number. Any property of the first queued input message (i.e., the input message that starts the delay) or an input message containing an override property (see chapter [Input](#input) below) can be accessed in the expressions. For an explanation why only the first message or a message with an override property can be inspected, see chapter [Input](#input) further down.
 
 The following table describes how the expression result is interpreted.
 
@@ -50,6 +50,10 @@ The following table describes how the expression result is interpreted.
 | Number | now&nbsp;+&nbsp;1&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;now&nbsp;+&nbsp;604800000 | The absolute date and time in milliseconds elapsed since the UNIX epoch at which queued messages should be forwarded. |
 
 Any value outside of the ranges given above leads to an error.
+
+Alternatively, the delay can be taken from a global or flow context variable. The format of the variables is the same as for the override properties `fixedDuration`, `randomDuration` and `when` from the input message, see chapter [Input](#input) for more information. The node detects the delay type (_Fixed Duration_, _Random Duration_ or _Point in Time_) automatically based on the variable format.
+
+![Custom Context](images/node_delay_custom_context.png)
 
 ## Options
 If the option _Preserve control properties in messages_ is selected, control properties as described in chapter [Input](#input) below are not deleted from enqueued input messages and hence still be present in the messages when they are sent to the output port.
@@ -74,7 +78,6 @@ Additionally some configuration of the node can be overridden by specifying one 
 |`msg.fixedDuration` | Object | Overrides the fixed duration after which queued messages should be forwarded.              |
 |`msg.randomDuration`| Object | Overrides the random duration after which queued messages should be forwarded.             |
 |`msg.when`          | Object | Overrides the target time at which queued messages should be forwarded.                        |
-|`msg.expression`    | String | Overrides the JSONata expression which evaluates when queued messages should be forwarded. |
 
 If a property called `fixedDuration` is present in the input message, the delay type is set to fixed duration and the duration until forwarding all currently and later enqueued messages is overridden.
 
@@ -107,11 +110,9 @@ The property must have the following content:
 | `msg.when.offset`| Number | no | The offset to the target time in minutes, must be between -300 und +300. |
 | `msg.when.random`| Boolean | no | If `true`, the offset will be randomized between 0 and the given offset value. |
 
-If a property called `expression` is present in the input message, the delay type is set to custom and the expression resulting in the duration or target time for forwarding all currently and later enqueued messages is overridden.
+If multiple of these overriding properties are present in the input message, property `randomDuration` takes precedence over property `fixedDuration` and property `when` takes precedence over property `randomDuration`.
 
-If multiple of these overriding properties are present in the input message, property `randomDuration` takes precedence over property `fixedDuration`, property `when` takes precedence over property `randomDuration` and property `expression` takes precedence over property `when`.
-
-As there is only one queue per node existing, all currently and later enqueued messages are affected by overrides via `fixedDuration`, `randomDuration`, `when` or `expression`. Unlike `drop` and `flush`, these properties do not prevent a message from being enqueued and hence there is no need to add an extra `enqueue` property.
+As there is only one queue per node existing, all currently and later enqueued messages are affected by overrides via `fixedDuration`, `randomDuration` or `when`. Unlike `drop` and `flush`, these properties do not prevent a message from being enqueued and hence there is no need to add an extra `enqueue` property.
 
 Calculation of some dynamic values (random duration, target time from sun/moon position and offset randomization) as well as evaluation of JSONata expressions only happens upon reception of the first incoming message when the queue is empty or when a message with an appropriate override is received. All subsequently enqueued messages (without overrides) do not alter the queue configuration anymore.
 
