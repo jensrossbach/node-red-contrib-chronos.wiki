@@ -171,7 +171,7 @@ The following property can optionally be added and must be set to "date". In thi
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| `output.property.type` | String | Output property/variable will contain a timestamp of the message's egress time (same behavior as if selecting timestamp type in UI). |
+| `output.property.type` | String | Output property/variable will contain a timestamp of the message's egress time / the time when the context variable is written (same behavior as if selecting timestamp type in UI). |
 
 ##### Examples
 The following examples are JSON representations of context variables as they can be loaded by the scheduler node.
