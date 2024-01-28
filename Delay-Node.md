@@ -1,6 +1,6 @@
 The delay node is similar to the Node-RED delay node but additionally to delaying messages for a certain (optionally random) amount of time, it can also queue incoming messages until a specific point in time is reached. The time can be either manually entered or based on sun or moon position. Upon reaching the target time, all messages in the queue are forwarded to the output port of the node.
 
-![Delay Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/master/images/delay.png)
+![Delay Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/delay.png)
 
 # Configuration
 On the configuration page, various settings of the node can be configured.

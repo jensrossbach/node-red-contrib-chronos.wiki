@@ -1,6 +1,6 @@
 The time change node is similar to the Node-RED change node, but all set and change operations are based on date and time values. The node sets message properties, flow variables or global variables to specific times or manipulates and converts timestamps from these input fields. Multiple actions can be configured per node which will be executed in the specified order. It is also possible to chain different actions for the same property or variable.
 
-![Time Change Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/master/images/change.png)
+![Time Change Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/change.png)
 
 Time calculation and conversion is locale aware. Please note that the current locale of the Node-RED host is applied, the language selected in the Node-RED editor has no effect on this.
 
@@ -37,10 +37,10 @@ Sets/overwrites the target value with a date and time value, which can be one of
 The provided possibilities are described in more detail in the following table.
 
 | Selection | Description |
-|:---------:|-------------|
-|![Current Time](images/node_change_current_time.png)|Sets the target value to the current time|.
-|![Date and Time](images/input_type_date.png)|Sets the target value to a specific date and time. The date has to be entered in the form `YYYY-MM-DD` and the time has to be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
-|![JSONata Expression](images/input_type_expression.png)|Sets the target value to the result of the provided JSONata expression. All properties from the input message can be accessed and the selected target value is available through the variable `$target`. Additionally there are some function extensions provided, see [JSONata Expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) for details. The expression must result in a time value (i.e., either a number or a string parsable by momentjs).|
+|-----------|-------------|
+|current&nbsp;time|Sets the target value to the current time.|
+|date&nbsp;&amp;&nbsp;time|Sets the target value to a specific date and time. The date has to be entered in the form `YYYY-MM-DD` and the time has to be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
+|expression|Sets the target value to the result of the provided JSONata expression. All properties from the input message can be accessed and the selected target value is available through the variable `$target`. Additionally there are some function extensions provided, see [JSONata Expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) for details. The expression must result in a time value (i.e., either a number or a string parsable by momentjs).|
 
 ### Change Action
 Modifies the timestamp value of the selected target according to the configured manipulation and conversion rules. The original target value can be either a number containing the milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string). In the latter case, the modified value will be a numerical timestamp unless the change action _To String_ (see below) is configured as last rule for the target.
@@ -50,7 +50,7 @@ The different possibilities for changing the target are described in below chapt
 #### Set
 ![Set](images/node_change_setpart.png)
 
-Modifies a part of the target timestamp. The part to be changed can be selected in the dropdown box. Days of a week range from 1 to 7 and the interpretation of the first day of the week is depending on the current locale of the Node-RED host (e.g., in Germany, 1 means Monday, in US, 1 means Sunday).
+Modifies a part of the target timestamp. The part to be changed can be selected in the dropdown box. Days of a week range from 1 to 7 and the interpretation of the first day of the week is depending on the current locale of the Node-RED host (e.g., in Germany, 1 means Monday, in the US, 1 means Sunday).
 
 #### Add / Subtract
 ![Add/Subtract](images/node_change_addsub.png)
@@ -62,10 +62,22 @@ Adds time to or subtracts time from the target timestamp. The amount of time has
 
 Sets the target timestamp to the start or end of a unit of time. The unit of time can be selected in the dropdown box. The start and end of a week is depending on the current locale of the Node-RED host (e.g., in Germany, start is Monday and end is Sunday, in US, start Sunday and end is Saturday).
 
-#### To String
-![To String](images/node_change_tostring.png)
+#### Convert
+![Convert](images/node_change_convert.png)
 
-Converts the target timestamp to a string representation. The format of the string is specified via the text box and must follow the rules from the [Moment.js documentation](https://momentjs.com/docs/#/displaying/format). Locale depending formats and the language for names of days, months etc. are depending on the current locale of the Node-RED host.
+Converts the target timestamp to a string representation in multiple ways.
+
+![Convert Selection](images/node_change_convert_selection.png)
+
+The provided possibilities are described in more detail in the following table.
+
+| Selection | Description |
+|-----------|-------------|
+|custom format|Any format according to [Moment.js string formats](https://momentjs.com/docs/#/displaying/format) can be specified in the text box on the right.|
+|ISO-8601 string|Creates an ISO-8601 string in local time (including time zone information).|
+|ISO-8601 string (UTC)|Creates an ISO-8601 string in UTC time.|
+
+Locale depending formats, the language for names of days, months etc. and the time zone are depending on the current locale of the Node-RED host and the configured time zone.
 
 
 # Input

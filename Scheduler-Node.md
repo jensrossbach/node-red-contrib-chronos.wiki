@@ -1,6 +1,6 @@
 The scheduler node can send messages or set global or flow variables at specific times which are either manually entered or based on sun or moon position. Multiple events can be planned and each can have a different trigger time and produce a different kind of output.
 
-![Scheduler Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/master/images/scheduler.png)
+![Scheduler Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/scheduler.png)
 
 # Configuration
 On the configuration page, various settings of the node can be configured.
@@ -20,6 +20,8 @@ The schedule contains the list of scheduled events that will be triggered at the
 ### Trigger
 The first row defines the trigger for the event.
 
+#### Daily Trigger
+
 ![Event Trigger](images/node_scheduler_trigger.png)
 
 The time can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). On the right to the time input is a numeric field where an offset can be specified which will be added to or subtracted from the event time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
@@ -32,9 +34,9 @@ The scheduler node additionally supports the possibility to declare the trigger 
 
 The cron-based trigger type is somewhat different to the other trigger types, see the following comparison:
 
-|      | Time, (Custom) Sun Position, Moon Position | Cron Table |
-| ---- | ------------------------------------------ | -----------|
-| **Trigger Intervals** | Daily triggering only | Trigger intervals in the range of years up to the range of seconds |
+|      | Daily Trigger | Cron Table |
+| ---- | ------------- | -----------|
+| **Trigger Intervals** | Once per day | Trigger intervals in the range of years up to the range of seconds |
 | **Special Times** | Dynamically calculated times based on sun/moon position possible | Only static times supported |
 | **Offset** | Offset (static or random) can be specified | No offset supported |
 | **Filtering** | No filtering possible (must be done using a time [switch](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node) or [filter](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node) node) | Filtering possible (e.g., by days of the week) |
@@ -122,11 +124,11 @@ Different kind of outputs are supported, depending on the selection when clickin
 The provided possibilities are described in more detail in the following table.
 
 | Selection | Description |
-|:---------:|-------------|
-|![Global Variable](images/node_global_variable.png)|The output is written to a global variable. The name of the variable has to be entered in the text field on the right to the selection button.|
-|![Flow Variable](images/node_flow_variable.png)|The output is written to a flow variable. The name of the variable has to be entered in the text field on the right to the selection button.|
-|![Message Property](images/node_msg_property.png)|The output is sent as a message with a single property. The name of the property has to be entered in the text field on the right to the selection button.|
-|![Full Message](images/node_scheduler_output_fullmsg.png)|The output is sent as a completely defined custom message.|
+|-----------|-------------|
+|global.|The output is written to a global variable. The name of the variable has to be entered in the text field on the right to the selection button.|
+|flow.|The output is written to a flow variable. The name of the variable has to be entered in the text field on the right to the selection button.|
+|msg.|The output is sent as a message with a single property. The name of the property has to be entered in the text field on the right to the selection button.|
+|full&nbsp;message|The output is sent as a completely defined custom message.|
 
 For global and flow variables as well as message properties, the content is specified on the third row and can be of various types (the types are not described in more detail as they are provided by Node-RED and should be well known):
 
@@ -140,15 +142,18 @@ For full messages, the message structure must be described in the third row eith
 
 [JSONata expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) can additionally access the following properties:
 
-| Property           | Type   | Description                                                  |
-| ------------------ | ------ | ------------------------------------------------------------ |
-| `name`             | String | The configured name of the scheduler node.                   |
-| `config.name`      | String | The name of the assigned configuration node.                 |
-| `config.latitude`  | Number | The latitude configured in the assigned configuration node.  |
+| Property | Type | Description |
+| ---------| ---- | ----------- |
+| `name` | String | The configured name of the scheduler node. |
+| `config.name` | String | The name of the assigned configuration node. |
+| `config.latitude` | Number | The latitude configured in the assigned configuration node. |
 | `config.longitude` | Number | The longitude configured in the assigned configuration node. |
+| `config.timezone` | String | The time zone configured in the assigned configuration node. |
+| `schedule.id` | Number | The identifer of the schedule (sequential number starting with 1). |
+| `schedule.trigger` | Object | The trigger configuration of the schedule (see chapter [Dynamic Trigger](#dynamic-trigger) above for object structure). |
 
 #### Dynamic Output Override
-The output can be dynamically overridden if the trigger has been configured to be retrieved from a context variable. To do so, the context variable must be defined using an extended format. In this extended format, the trigger data (see chapter [Trigger](#trigger) above) must be encapsulated in an object property called `trigger` and the following additional properties must be present:
+The output can be dynamically overridden if the trigger has been configured to be retrieved from a context variable. To do so, the context variable must be defined using an extended format. In this extended format, the trigger data (see chapter [Dynamic Trigger](#dynamic-trigger) above) must be encapsulated in an object property called `trigger` and the following additional properties must be present:
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |

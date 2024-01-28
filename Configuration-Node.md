@@ -8,10 +8,10 @@ The configuration node holds the geographical location in form of latitude and l
 The name is optional and can be used to better distinguish different configurations. If omitted, the location coordinates are used as name instead.
 
 #### Latitude
-The latitude denotes the northern or southern distance to the Equator in degrees and is expressed as floating point value between -90° and 90°.
+The latitude denotes the northern or southern distance to the Equator in degrees and is expressed as floating point value between -90° and 90°. When selecting the environment input, it is also possible to specify the name of an environment variable containing the latitude.
 
 #### Longitude
-The longitude denotes the western or eastern distance to the prime meridian near Greenwich, England in degrees and is expressed as floating point value between -180° and 180°.
+The longitude denotes the western or eastern distance to the prime meridian near Greenwich, England in degrees and is expressed as floating point value between -180° and 180°. When selecting the environment input, it is also possible to specify the name of an environment variable containing the longitude.
 
 #### Location Detection
 The button on the right side of the coordinate input can be used to automatically detect your position and fill the latitude and longitude fields. It is only visible if your browser supports the geolocation feature. When pressing the button for the first time, you will be asked for allowance of locality determination. If you deny, location cannot be detected. Depending on the browser, your choice might be cached and you won't be asked in future again. If the button does not work, it is likely that you denied the location detection in the past.
@@ -19,7 +19,7 @@ The button on the right side of the coordinate input can be used to automaticall
 Please note that some browsers (e.g., Google Chrome) do not allow locality determination for non secured websites (no HTTPS). So if your connection to the Node-RED editor is not secured, you might not be able to use the button.
 
 #### Map
-The entered coordinates are visualized on a map provided by [OpenStreetMap](https://www.openstreetmap.org). This helps verifying that the entered latitude and longitude values are correct.
+The entered coordinates (if specified directly, not applicable to coordinates from environment variables) are visualized on a map provided by [OpenStreetMap](https://www.openstreetmap.org). This helps verifying that the entered latitude and longitude values are correct.
 
 #### Time Zone
 The name of a valid [time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). If omitted, the time zone configured on the host which runs Node-RED is used.

@@ -1,6 +1,6 @@
 The time switch node is similar to the Node-RED switch node, but this node routes incoming messages to output ports based on specific times. These times are derived either from incoming message's ingress time, a timestamp from a message property, a timestamp from a global variable or a timestamp from a flow variable.
 
-![Time Switch Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/master/images/switch.png)
+![Time Switch Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/switch.png)
 
 # Configuration
 On the configuration page, various settings of the node can be configured.
@@ -22,11 +22,11 @@ The base time specifies the time that is compared with the operands of the condi
 The following tables explains the selection possibilities:
 
 | Selection | Description |
-|:---------:|-------------|
-|![Message Ingress](images/node_switchfilter_basetime_msgingress.png)|Base time is the ingress time of the input message.|
-|![Global Variable](images/node_global_variable.png)|Base time is a timestamp from a global variable as number of milliseconds elapsed since the UNIX epoch.|
-|![Flow Variable](images/node_flow_variable.png)|Base time is a timestamp from a flow variable as number of milliseconds elapsed since the UNIX epoch.|
-|![Message Property](images/node_msg_property.png)|Base time is a timestamp from a message property as number of milliseconds elapsed since the UNIX epoch.|
+|-----------|-------------|
+|message&nbsp;ingress|Base time is the ingress time of the input message.|
+|global.|Base time is a timestamp from a global variable as number of milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string/).|
+|flow.|Base time is a timestamp from a flow variable as number of milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string/).|
+|msg.|Base time is a timestamp from a message property as number of milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string/).|
 
 ## Conditions
 The conditions are evaluated against the configured base time. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. Each entry in the list is assigned to a dedicated output port indicated by the number on the right side and can be configured as follows:
@@ -43,7 +43,7 @@ The operator defines the type of operands which are used to evaluate the conditi
 |between|This operator checks if the base time is equal to or later than the first and earlier than the second specified time.|
 |outside|This operator checks if the base time is earlier than the first or later than the second specified time.|
 |days|This operator checks if the base time matches special days of a month.|
-|week days|This operator checks if the base time matches one of the selected week days.|
+|week&nbsp;days|This operator checks if the base time matches one of the selected week days.|
 |months|This operator checks if the base time matches one of the selected months.|
 |otherwise|This operator evaluates to true if all other conditions do not match.|
 
@@ -81,10 +81,10 @@ For days types _first_, _second_, _third_, _fourth_, _fifth_ and _last_ the rela
 
 | Selection | Applicable to | Description |
 |-----------|------|-------------|
-|MO .. SU|all|Matches the selected day of the week.|
+|MO&nbsp;..&nbsp;SU|all|Matches the selected day of the week.|
 |day|first, last|Matches any day.|
 |workday|first, last|Matches a day of the workweek (Monday to Friday).|
-|weekend day|first, last|Matches a day of the weekend (Saturday and Sunday).|
+|weekend&nbsp;day|first, last|Matches a day of the weekend (Saturday and Sunday).|
 
 For days type _specific_ the day of the month has to be entered and the month has to be selected:
 
@@ -92,7 +92,7 @@ For days type _specific_ the day of the month has to be entered and the month ha
 
 | Selection | Description |
 |-----------|-------------|
-|JAN .. DEC|Matches the selected month.|
+|JAN&nbsp;..&nbsp;DEC|Matches the selected month.|
 |any|Matches any month.|
 
 For operator _week days_ each day of a week can be selected or cleared.

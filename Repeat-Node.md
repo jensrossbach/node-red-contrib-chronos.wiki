@@ -1,6 +1,6 @@
 The repeat node forwards an incoming message upon reception (optionally) and then periodically sends out this messages according to the configured interval/schedule. The repetition ends when a new message is received and optionally at a specific time.
 
-![Repeat Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/master/images/repeat.png)
+![Repeat Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/repeat.png)
 
 # Configuration
 On the configuration page, various settings of the node can be configured.
