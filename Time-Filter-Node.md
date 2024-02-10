@@ -24,9 +24,9 @@ The following tables explains the selection possibilities:
 | Selection | Description |
 |-----------|-------------|
 |message&nbsp;ingress|Base time is the ingress time of the input message.|
-|global.|Base time is a timestamp from a global variable as number of milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string/).|
-|flow.|Base time is a timestamp from a flow variable as number of milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string/).|
-|msg.|Base time is a timestamp from a message property as number of milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string/).|
+|global.|Base time is taken from a global variable and must be a timestamp as number of milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string/).|
+|flow.|Base time is taken from a flow variable and must be a timestamp as number of milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string/).|
+|msg.|Base time is taken from a message property and must be a timestamp as number of milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string/).|
 
 ## Evaluation
 Specifies the evaluation method for forwarding messages based on the results of the [conditions](#conditions).
@@ -111,7 +111,7 @@ For operator _days_ the type of days can be selected from the dropdown box. The 
 |even|Matches all even days of the month.|
 |specific|Matches a specific day of a specific month or of every month.|
 
-The conditions can be negated by selecting the _Exclude_ checkbox.
+The conditions can be negated by selecting the _Exclude_ (⊘) checkbox.
 
 For days types _first_, _second_, _third_, _fourth_, _fifth_ and _last_ the related day has to be selected:
 

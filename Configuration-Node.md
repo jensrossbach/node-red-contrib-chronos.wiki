@@ -19,7 +19,7 @@ The button on the right side of the coordinate input can be used to automaticall
 Please note that some browsers (e.g., Google Chrome) do not allow locality determination for non secured websites (no HTTPS). So if your connection to the Node-RED editor is not secured, you might not be able to use the button.
 
 #### Map
-The entered coordinates (if specified directly, not applicable to coordinates from environment variables) are visualized on a map provided by [OpenStreetMap](https://www.openstreetmap.org). This helps verifying that the entered latitude and longitude values are correct.
+The entered coordinates or the coordinates retrieved from environment variables are visualized on a map provided by [OpenStreetMap](https://www.openstreetmap.org). This helps verifying that the latitude and longitude values are correct.
 
 #### Time Zone
 The name of a valid [time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). If omitted, the time zone configured on the host which runs Node-RED is used.
@@ -37,10 +37,10 @@ New entries can be added to the list using the button at the bottom. Existing en
 #### Angle
 The solar zenith angle denotes the position of the sun in degrees relative to the horizon and is expressed as floating point value between -90° and 90°. Positive values specify sun positions above the horizon while negative values mean sun positions below the horizon.
 
-#### Rise Name
+#### Rise Name (🡩)
 This field specifies the name of the position for rising sun (i.e., in the morning).
 
-#### Set Name
+#### Set Name (🡫)
 This field specifies the name of the position for setting sun (i.e., in the evening).
 
 **Note:** Names can be composed of letters, digits and underscores and must be unique.
