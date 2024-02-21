@@ -72,9 +72,9 @@ The option _When message arrives on input_ allows to fine-tune the behavior on m
 
 | Option | Override | Description |
 | ------ | -------- | ----------- |
-| do nothing | `noop` | The message is not forwarded on reception, next sending of the message happens after the first interval has passed (provided that the end condition has not been reached at that time). |
-| forward message | `forward` |  The message is immediately forwarded on reception provided that the end time is not exceeded or no end time has been set. |
-| forced forward message | `forward:forced` |  The message is immediately forwarded on reception regardless if the end time has been exceeded or not. This means it is ensured that an incoming message is forwarded at least once in all circumstances. |
+| do&nbsp;nothing | `noop` | The message is not forwarded on reception, next sending of the message happens after the first interval has passed (provided that the end condition has not been reached at that time). |
+| forward&nbsp;message | `forward` |  The message is immediately forwarded on reception provided that the end time is not exceeded or no end time has been set. |
+| forced&nbsp;forward&nbsp;message | `forward:forced` |  The message is immediately forwarded on reception regardless if the end time has been exceeded or not. This means it is ensured that an incoming message is forwarded at least once in all circumstances. |
 
 If the option _Preserve control properties in messages_ is selected, control properties as described in chapter [Input](#input) below are not deleted from forwarded input messages and hence still be present in the messages when they are sent to the output port.
 
