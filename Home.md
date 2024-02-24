@@ -2,15 +2,25 @@ Welcome to the documentation of the Node-RED package **node-red-contrib-chronos*
 
 # Nodes
 
+The fundamental design of this package is that each node has a specific, limited scope for which it is responsible and there is as few as possible overlap or combination. So in node-red-contrib-chronos, you won't find this "Swiss army knife node" that is capable of everything, providing all functionality in a single entity. Instead, the guiding principle is to connect multiple nodes together - for instance, a scheduler node and a time filter node - in order to realize a certain use case.
+
 The following nodes are available, please click on the link to get further help.
 
-* [Configuration Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node)
-* [Scheduler Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Scheduler-Node)
-* [Repeat Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Repeat-Node)
-* [Delay Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Delay-Node)
-* [Time Switch Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node)
-* [Time Filter Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node)
-* [Time Change Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Change-Node)
+[**Configuration Node**](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node)
+
+**Flow Nodes**
+* [Scheduler Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Scheduler-Node)<br>
+  Schedules the transmission of messages or setting of global/flow variables at specific times.
+* [Repeat Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Repeat-Node)<br>
+  Repeats each message passing through the node based on a configurable interval.
+* [Delay Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Delay-Node)<br>
+  Delays each message passing through the node for a configurable amount of time or until a specific point in time is reached.
+* [Time Switch Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node)<br>
+  Routes messages based on a specific time.
+* [Time Filter Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node)<br>
+  Filters messages based on a specific time.
+* [Time Change Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Change-Node)<br>
+  Modifies time values in messages or context stores.
 
 # Common Functions
 Functionality which is common to all nodes is explained in the following chapters.
@@ -31,7 +41,7 @@ The provided possibilities are described in more detail in the following table.
 
 The sun positions are described in the following table:
 
-| Sun Position | Override<sup>1</sup>  | Description |
+| Sun Position | Override <sup>1</sup> | Description |
 |--------------|-----------------------|-------------|
 |Astronomical Dawn|`nightEnd`|The night ends and the astronomical morning twilight starts.|
 |Nautical Dawn|`nauticalDawn`|The astronomical morning twilight ends and the nautical morning twilight starts.|
