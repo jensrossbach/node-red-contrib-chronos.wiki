@@ -65,20 +65,73 @@ Sets the target timestamp to the start or end of a unit of time. The unit of tim
 #### Convert
 ![Convert](images/node_change_convert.png)
 
-Converts the target timestamp to a string representation in multiple ways.
-
-![Convert Selection](images/node_change_convert_selection.png)
-
-The provided possibilities are described in more detail in the following table.
+Converts the target timestamp to a string representation in various ways. The provided possibilities are described in more detail in the following table.
 
 | Selection | Description |
-|-----------|-------------|
-|custom format|Any format according to [Moment.js string formats](https://momentjs.com/docs/#/displaying/format) can be specified in the text box on the right.|
-|ISO-8601 string|Creates an ISO-8601 string in local time (including time zone information).|
-|ISO-8601 string (UTC)|Creates an ISO-8601 string in UTC time.|
+| --------- | ----------- |
+| custom&nbsp;format | Any format according to [Moment.js string formats](https://momentjs.com/docs/#/displaying/format) can be specified in the text box on the right. |
+| relative&nbsp;time | Creates a string representing the time relative to the current time, being less precise the farer away it is. |
+| calendar&nbsp;time | Creates a string containing the absolute time (if not farer away than one week) and the date relative to today (or absolute if farer away than one week). |
+| ISO&#8209;8601 | Creates an ISO-8601 string in local time (according to configured time zone). |
+| ISO&#8209;8601&nbsp;(UTC) | Creates an ISO-8601 string in UTC time. |
 
 Locale depending formats, the language for names of days, months etc. and the time zone are depending on the current locale of the Node-RED host and the configured time zone.
 
+##### Examples
+
+A custom string with format `dddd, MMMM Do YYYY, h:mm:ss a` can look like the following:
+
+```javascript
+"Sunday, March 24th 2024, 4:20:57 pm"
+```
+
+Relative time strings can look like the following:
+
+```javascript
+// past
+"a few seconds ago"
+"a minute ago"
+"5 minutes ago"
+"an hour ago"
+"10 hours ago"
+"a day ago"
+"6 days ago"
+"a month ago"
+"3 months ago"
+"a year ago"
+"8 years ago"
+
+// future
+"in a few seconds"
+"in a minute"
+"in 5 minutes"
+"in an hour"
+"in 10 hours"
+"in a day"
+"in 6 days"
+"in a month"
+"in 3 months"
+"in a year"
+"in 8 years"
+```
+
+Calendar time strings can look like the following:
+
+```javascript
+"Last Monday at 2:30 AM"  // last week
+"Yesterday at 2:30 AM"    // the day before
+"Today at 2:30 AM"        // the same day
+"Tomorrow at 2:30 AM"     // the next day
+"Sunday at 2:30 AM"       // the next week
+"7/10/2011"               // far away
+```
+
+ISO-8601 strings can look like the following:
+
+```javascript
+"2024-03-24T16:20:57.684+01:00"  // local time
+"2024-03-24T15:20:57.684Z"       // UTC time
+```
 
 # Input
 Incoming messages are modified if there are change rules containing message property based targets.

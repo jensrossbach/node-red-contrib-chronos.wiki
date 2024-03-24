@@ -22,7 +22,7 @@ The first row defines the trigger for the event.
 
 #### Daily Trigger
 
-![Event Trigger](images/node_scheduler_trigger.png)
+![Event Trigger](images/node_statescheduler_trigger.png)
 
 The time can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). On the right to the time input is a numeric field where an offset can be specified which will be added to or subtracted from the event time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
@@ -45,9 +45,9 @@ The format of the cron table must be according to the [CronosJS expression synta
 
 #### Dynamic Trigger
 
-If _global_ or _flow_ is selected from the dropdown menu, the trigger configuration is loaded from the specified context variable. This allows to dynamically program a schedule and is useful, if the trigger configuration should be retrieved from a runtime source like e.g., a Node-RED dashboard UI.
+If _env variable_, _global_ or _flow_ is selected from the dropdown menu, the trigger configuration is loaded from the specified environment or context variable. This allows to dynamically program a schedule and is useful when using the node in a sub flow or if the trigger configuration should be retrieved from a runtime source like e.g., a Node-RED dashboard UI.
 
-![Dynamic Event Trigger](images/node_scheduler_dynamic_trigger.png)
+![Dynamic Event Trigger](images/node_statescheduler_dynamic_trigger.png)
 
 The content of such global or flow variable must be an object with the following properties:
 
@@ -317,16 +317,15 @@ The scheduler node can be dynamically controlled in various ways using an input 
 |`msg.payload`|String|Control commands affect the whole schedule.|
 |`msg.payload`|Array|Each element of the array must be a string value and corresponds to the event in the schedule at the same position. Control commands only affect the associated schedule event.|
 
-It is also possible to mix boolean values and string values in the array in order to enable/disable certain events and apply control commands to other events at the same time. In order to ignore schedule events, the corresponding elements in the array have to be set to <code>null</code>.
-
 The following commands are currently supported:
 
 | Command | Description |
 |---------|-------------|
 |`toggle`|Toggles the activation state (i.e., enabled events become disabled and vice versa).|
-|`reload`|Forces enabled events to be recalculated (also reloads programmed data from context variables).|
+|`reload`|Forces enabled events to be recalculated (also reloads programmed data from environment and context variables).|
 |`trigger`|Triggers enabled events, i.e., the output is applied as if the scheduled time has been reached. This does not change the regular schedule time.|
-|`trigger:forced`|Same as above, but triggers all events, not just enabled ones.|
+|`trigger:forced`|Same as above, but also triggers disabled events, not just enabled ones.|
+|`trigger:next`|Triggers the nearest upcoming event. Not supported in array elements, only for `msg.payload` strings.|
 
 ### Examples
 
@@ -342,10 +341,9 @@ The following examples are JSON representations of the complete input message.
 {
     "payload":
     [
-        "toggle",  // toggle activation state of first event
-        null,      // ignore second event (do nothing with it)
-        "reload",  // recalculate third event
-        true       // enable fourth event
+        "toggle",          // toggle activation state of first event
+        "trigger:forced",  // trigger second event (regardless if disabled or not)
+        "reload"           // recalculate third event
     ]
 }
 ```
@@ -399,6 +397,49 @@ The following example is a JSON representation of the complete input message.
                 }
             }
         }
+    ]
+}
+```
+
+## Combined Input
+It is possible to mix boolean, string and object values in the `msg.payload` array in order to enable/disable, apply control commands to and override certain events with a single input message. To ignore specific schedule events, the corresponding elements in the array have to be set to `null`. If all events to be ignored are at the end of the configuration, the corresponding array elements can simply be omitted.
+
+### Examples
+
+The following examples are JSON representations of the complete input message.
+
+```javascript
+{
+    "payload":
+    [
+        true,                     // enable first event
+        {
+            "type":   "sun",
+            "value":  "sunrise",
+            "offset": 30,
+            "random": true
+        },                        // override second event to trigger at sunrise with random offset
+        null,                     // ignore third event (do nothing with it)
+        "trigger",                // trigger fourth event
+        "reload",                 // recalculate fifth event
+        false                     // disable last event
+    ]
+}
+```
+
+```javascript
+{
+    "payload":
+    [
+        null,       // elements for ignored events at the beginning must explicitly be set to null
+        true,
+        null,       // elements for ignored events in the middle must be set to null as well
+        "trigger",
+        "trigger"
+        // elements for ignored events at the end can simply be omitted
+        // null,
+        // null,
+        // null
     ]
 }
 ```

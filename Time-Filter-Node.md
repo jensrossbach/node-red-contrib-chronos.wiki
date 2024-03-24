@@ -108,14 +108,14 @@ For operator _days_ the type of days can be selected from the dropdown box. The 
 |fourth|Matches the fourth week day of the month.|
 |fifth|Matches the fifth week day of the month.|
 |last|Matches the last week day, day, workday or weekend day of the month.|
-|even|Matches all even days of the month.|
-|specific|Matches a specific day of a specific month or of every month.|
+|even days|Matches all even days of the month.|
+|specific day|Matches a specific day of a specific month or of every month.|
 
 The conditions can be negated by selecting the _Exclude_ (⊘) checkbox.
 
 For days types _first_, _second_, _third_, _fourth_, _fifth_ and _last_ the related day has to be selected:
 
-![Special Days](images/node_switchfilter_special_days.png)
+![Special Days](images/node_stateswitchfilter_special_days.png)
 
 | Selection | Applicable to | Description |
 |-----------|------|-------------|
@@ -135,7 +135,7 @@ For days type _specific_ the day of the month has to be entered and the month ha
 
 For operator _week days_ each day of a week can be selected or cleared.
 
-![Week Days](images/node_switchfilter_operands_week_days.png)
+![Week Days](images/node_stateswitchfilter_operands_week_days.png)
 
 For operator _months_ each month of a year can be selected or cleared.
 
@@ -153,11 +153,11 @@ The source group specifies the data source for the condition. The provided possi
 
 When selecting _expression_ in the source group of the dropdown menu, a JSONata expression must be specified which must result in a boolean value. All properties from the input message can be accessed and the base time is available through the variable `$baseTime`. Additionally there are some function extensions provided, see [JSONata Expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) for details.
 
-When selecting _context_ in the source group of the dropdown menu, a global or flow context variable can be specified from which the condition will be loaded at runtime. This allows dynamic configuration of one or more conditions and is useful, if the data for the conditions should be retrieved from a runtime source like e.g., a Node-RED dashboard UI. The content of the context variables is loaded on message ingress and must be an object with the following properties:
+When selecting _context_ in the source group of the dropdown menu, an environment variable or a global or flow context variable can be specified from which the condition will be loaded at runtime. This allows dynamic configuration of one or more conditions and is useful when using the node in a sub flow or if the data for the conditions should be retrieved from a runtime source like e.g., a Node-RED dashboard UI. The content of the variables is loaded on message ingress and must be an object with the following properties:
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| `operator` | String | The operator for comparison, which can be one of "before", "after", "between", "outside", "days", "weekdays", "months" or "otherwise". |
+| `operator` | String | The operator for comparison, which can be one of "before", "after", "between", "outside", "days", "weekdays" or "months". |
 | `operands` | Object, Array | The operand(s) for comparison, see below for content. |
 
 If `operator` is:

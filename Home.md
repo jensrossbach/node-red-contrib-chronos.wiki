@@ -1,4 +1,4 @@
-Welcome to the documentation of the Node-RED package **node-red-contrib-chronos**. This package comes with time-based scheduling, queueing, routing, filtering and manipulating nodes. Times can be expressed as user specified times or calculated based on the sun or moon position. There are predefined sun and moon positions but it is also possible to specify own custom sun positions based on the solar zenith angle.
+Welcome to the documentation of the Node-RED package **node-red-contrib-chronos**. This package comes with time-based scheduling, repeating, queueing, routing, filtering and manipulating nodes. Times can be expressed as user specified times or calculated based on the sun or moon position. There are predefined sun and moon positions but it is also possible to specify own custom sun positions based on the solar zenith angle.
 
 # Nodes
 
@@ -11,6 +11,8 @@ The following nodes are available, please click on the link to get further help.
 **Flow Nodes**
 * [Scheduler Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Scheduler-Node)<br>
   Schedules the transmission of messages or setting of global/flow variables at specific times.
+* [State Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/State-Node)<br>
+  Maintains a state whose value is changed at specific times under consideration of specific conditions.
 * [Repeat Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Repeat-Node)<br>
   Repeats each message passing through the node based on a configurable interval.
 * [Delay Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Delay-Node)<br>
@@ -43,19 +45,19 @@ The sun positions are described in the following table:
 
 | Sun Position | Override <sup>1</sup> | Description |
 |--------------|-----------------------|-------------|
-|Astronomical Dawn|`nightEnd`|The night ends and the astronomical morning twilight starts.|
-|Nautical Dawn|`nauticalDawn`|The astronomical morning twilight ends and the nautical morning twilight starts.|
-|Civil Dawn|`dawn`|The nautical morning twilight ends and the civil morning twilight starts.|
-|Sunrise (start)|`sunrise`|The civil morning twilight ends and the top edge of the sun appears at the horizon.|
-|Sunrise (end)|`sunriseEnd`|The bottom edge of the sun touches the horizon and the morning golden hour starts.|
-|Golden Hour (end)|`goldenHourEnd`|The morning golden hour ends.|
-|Solar Noon|`solarNoon`|The sun is at its highest position.|
-|Golden Hour (start)|`goldenHour`|The evening golden hour starts.|
-|Sunset (start)|`sunsetStart`|The evening golden hour ends and the bottom edge of the sun touches the horizon.|
-|Sunset (end)|`sunset`|The sun disappears below the horizon and the civil evening twilight starts.|
-|Civil Dusk|`dusk`|The civil evening twilight ends and the nautical evening twilight starts.|
-|Nautical Dusk|`nauticalDusk`|The nautical evening twilight ends and the astronomical evening twilight starts.|
-|Astronomical Dusk|`night`|The astronomical evening twilight ends and the night starts.|
+|Astronomical&nbsp;Dawn|`nightEnd`|The night ends and the astronomical morning twilight starts.|
+|Nautical&nbsp;Dawn|`nauticalDawn`|The astronomical morning twilight ends and the nautical morning twilight starts.|
+|Civil&nbsp;Dawn|`dawn`|The nautical morning twilight ends and the civil morning twilight starts.|
+|Sunrise&nbsp;(start)|`sunrise`|The civil morning twilight ends and the top edge of the sun appears at the horizon.|
+|Sunrise&nbsp;(end)|`sunriseEnd`|The bottom edge of the sun touches the horizon and the morning golden hour starts.|
+|Golden&nbsp;Hour&nbsp;(end)|`goldenHourEnd`|The morning golden hour ends.|
+|Solar&nbsp;Noon|`solarNoon`|The sun is at its highest position.|
+|Golden&nbsp;Hour&nbsp;(start)|`goldenHour`|The evening golden hour starts.|
+|Sunset&nbsp;(start)|`sunsetStart`|The evening golden hour ends and the bottom edge of the sun touches the horizon.|
+|Sunset&nbsp;(end)|`sunset`|The sun disappears below the horizon and the civil evening twilight starts.|
+|Civil&nbsp;Dusk|`dusk`|The civil evening twilight ends and the nautical evening twilight starts.|
+|Nautical&nbsp;Dusk|`nauticalDusk`|The nautical evening twilight ends and the astronomical evening twilight starts.|
+|Astronomical&nbsp;Dusk|`night`|The astronomical evening twilight ends and the night starts.|
 |Nadir|`nadir`|The darkest moment in the night when the sun is at its lowest position.|
 
 <sup>1</sup> The override name has to be used when specifying programmatic sun position overrides (via context variable or input message, see flow nodes for details) and with processing in context of [JSONata expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions).

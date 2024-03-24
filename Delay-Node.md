@@ -51,7 +51,7 @@ The following table describes how the expression result is interpreted.
 
 Any value outside of the ranges given above leads to an error.
 
-Alternatively, the delay can be taken from a global or flow context variable. The format of the variables is the same as for the override properties `fixedDuration`, `randomDuration` and `when` from the input message, see chapter [Input](#input) for more information. The node detects the delay type (_Fixed Duration_, _Random Duration_ or _Point in Time_) automatically based on the variable format.
+Alternatively, the delay can be taken from an environment variable or a global or flow context variable. The format of the variables is the same as for the override properties `fixedDuration`, `randomDuration` and `when` from the input message, see chapter [Input](#input) for more information. The node detects the delay type (_Fixed Duration_, _Random Duration_ or _Point in Time_) automatically based on the variable format.
 
 ![Custom Context](images/node_delay_custom_context.png)
 

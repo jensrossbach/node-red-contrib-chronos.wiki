@@ -44,7 +44,7 @@ The following table describes how the expression result is interpreted.
 
 Any value outside of the ranges given above leads to an error.
 
-Alternatively, the repetition can be taken from a global or flow context variable. The format of the variables is the same as for the override properties `interval` and `crontab` from the input message, see chapter [Input](#input) for more information. The node detects the repeat mode (simple or advanced) automatically based on the variable format.
+Alternatively, the repetition can be taken from an environment variable or a global or flow context variable. The format of the variables is the same as for the override properties `interval` and `crontab` from the input message, see chapter [Input](#input) for more information. The node detects the repeat mode (simple or advanced) automatically based on the variable format.
 
 ![Custom Mode Context](images/node_repeat_custom_mode_context.png)
 
@@ -57,7 +57,7 @@ If _next message_ is selected, this will be the only stop condition.
 
 Otherwise a specific point in time can be configured as additional ending condition according to description in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input) or a JSONata expression can be specified which must result in either `true` (stop condition is reached) or `false` (stop condition is not yet reached). Within the JSONata expression, the time of the next repetition can be accessed through expression variable `$next`.
 
-Alternatively, the repetition stop condition can be taken from a global or flow context variable. The format of the variables is the same as for the override property `until` from the input message, see chapter [Input](#input) for more information.
+Alternatively, the repetition stop condition can be taken from an environment variable or a global or flow context variable. The format of the variables is the same as for the override property `until` from the input message, see chapter [Input](#input) for more information.
 
 The following attributes are only available if a specific ending time has been selected.
 
