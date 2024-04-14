@@ -36,7 +36,7 @@ The provided possibilities are described in more detail in the following table.
 
 | Selection | Description |
 |-----------|-------------|
-|time&nbsp;of&nbsp;day|This input type provides the possibility to directly enter the time in the form `hh:mm[:ss] [am\|pm]` with the seconds part being optional. The time can be entered in either 24h or 12h format, in case of the latter, a suffix of `am` or `pm` has to be appended.|
+|time&nbsp;of&nbsp;day|This input type provides the possibility to directly enter the time in either 12 or 24 hour format with or without seconds.|
 |sun&nbsp;position|The sun position input allows the selection of a solar zenith position from a list of predefined definitions. The time is calculated based on the selected sun position.<br>![Sun Position Selection](images/sun_pos_selection.png)|
 |moon&nbsp;position|The moon position input is similar to the sun position input but calculates the time based on the selected position of the moon.<br>![Moon Position Selection](images/moon_pos_selection.png)|
 |custom&nbsp;sun&nbsp;position|This input type allows to specify one of the user-defined sun positions which can be defined in a [configuration node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node). The entered name must match the name of the sun position for either the rising or the setting sun.|
@@ -60,7 +60,14 @@ The sun positions are described in the following table:
 |Astronomical&nbsp;Dusk|`night`|The astronomical evening twilight ends and the night starts.|
 |Nadir|`nadir`|The darkest moment in the night when the sun is at its lowest position.|
 
-<sup>1</sup> The override name has to be used when specifying programmatic sun position overrides (via context variable or input message, see flow nodes for details) and with processing in context of [JSONata expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions).
+The moon positions are described in the following table:
+
+| Sun Position | Override <sup>1</sup> | Description |
+|--------------|-----------------------|-------------|
+|Moonrise|`rise`|The moon rises.|
+|Moonset|`set`|The moon sets.|
+
+<sup>1</sup> The override name has to be used when specifying programmatic sun or moon position overrides (via context variable or input message, see flow nodes for details) and with processing in context of [JSONata expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions).
 
 ![Twilight Categories](images/twilight_categories.png)
 <sup><sub>Illustration based on "Twilight Subcategories" by TWCarlson - Own work, CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=21159109</sub></sup>

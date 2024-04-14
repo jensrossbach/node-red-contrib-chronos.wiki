@@ -24,9 +24,34 @@ The following tables explains the selection possibilities:
 | Selection | Description |
 |-----------|-------------|
 |message&nbsp;ingress|Base time is the ingress time of the input message.|
-|global.|Base time is taken from a global variable and must be a timestamp as number of milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string/).|
-|flow.|Base time is taken from a flow variable and must be a timestamp as number of milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string/).|
-|msg.|Base time is taken from a message property and must be a timestamp as number of milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string/).|
+|global.|Base time is taken from a global context variable.|
+|flow.|Base time is taken from a flow context variable.|
+|msg.|Base time is taken from a message property.|
+
+The format for the context variables or message properties containing the base time must be like described below:
+
+| Type | Range | Description |
+|------|-------|-------------|
+|Number|0&nbsp;&le;&nbsp;_n_&nbsp;&lt;&nbsp;86.400.000|Number of milliseconds elapsed since midnight.|
+|Number|_n_&nbsp;&ge;&nbsp;86.400.000|Number of milliseconds elapsed since the UNIX epoch.|
+|String|n/a|Either a stand-alone time in 12 or 24 hour format, a region-specific date and time or an ISO 8601 date and time.|
+
+If no date is specified explicitly (i.e., either a number of milliseconds since midnight or a string containing a stand-alone time only), the date of the current day is used.
+
+#### Examples
+Example base times from the input message for the 7th of April 2024 at 15:20 (UTC):
+```javascript
+{
+    "unixEpoch":     1712503200000         // timestamp as milliseconds since the UNIX epoch (UTC-only)
+    "sinceMidnight": 55200000              // timestamp as milliseconds since midnight (time-only)
+    "time12":        "3:20 pm"             // string containing time only in 12 hour format
+    "time24":        "15:20"               // string containing time only in 24 hour format
+    "regionalDE":    "07.04.2024 15:20"    // string containing region-specific date and time (Germany)
+    "regionalUS":    "04/07/2024 3:20 pm"  // string containing region-specific date and time (US)
+    "iso8601":       "2024-04-07 15:20"    // string containing ISO 8601 format (space-separated)
+    "iso8601T":      "2024-04-07T15:20"    // string containing ISO 8601 format ('T'-separated)
+}
+```
 
 ## Conditions
 The conditions are evaluated against the configured base time. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. Each entry in the list is assigned to a dedicated output port indicated by the number on the right side and can be configured as follows:
@@ -50,13 +75,30 @@ The operator defines the type of operands which are used to evaluate the conditi
 **Note:** Operator _otherwise_ is only allowed once per node instance and must not be the only condition.
 
 ### Operands
-For operators _before_ and _after_ a single comparison time and for operators _between_ and _outside_ two comparison times have to be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). If the second time is equal to or before the first time, one day is added to the second time, so that you can specify a maximum range of 24 hours.
+For operators _before_ and _after_ a single comparison time and for operators _between_ and _outside_ two comparison times have to be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). Additionally to what is described there, time switch node supports to enter a time at a specific date if _time of day_ is selected. This can be specified either in region-specific or in ISO 8601 format (see above for examples).
+
+If the second time is equal to or before the first time and both times have no explicitly provided date (and hence, the date of the base time is applied), one day is added to the second time, forming a range of a maximum of 24 hours from the first to the second time. If the first and the second time have different dates and the second time is before the first time, the two times are flipped to form a valid range.
 
 ![Time Operands](images/node_switchfilter_operands_time.png)
 
-When clicking on the double down arrow on the right side, an additional row appears, where an offset and optional randomization corresponding to the operand can be configured.
+When selecting _env variable_, _global_, _flow_ or _msg_, the time is retrieved from the specified environment variable, context variable or property of the input message. The time can be provided in the same way as for the base time, see above for more information and examples. Additionally, it is possible to provide a sun time, a moon time or a custom sun time via a string, optionally in combination with a date. The date can be specified in either regional or ISO 8601 format. Predefined sun and moon times have to be specified with their override name (see chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input)), custom sun times have to be prefixed with `custom:` followed by a configured custom sun time rise or set name.
 
-![Time Offset](images/node_switchfilter_operands_time_offset.png)
+#### Examples
+Example sun/moon times from the input message:
+```javascript
+{
+    "sun":             "sunrise"                         // sun time without date (-> date of base time is used)
+    "sunWithDate":     "13.04.2024 sunset"               // sun time with date
+    "moon":            "rise"                            // moon time without date (-> date of base time is used)
+    "moonWithDate":    "04/13/2024 set"                  // moon time with date
+    "custom":          "custom:blueHourDawn"             // custom sun time without date (-> date of base time is used)
+    "customWithDate":  "2024-04-13 custom:blueHourDusk"  // custom sun time with date
+}
+```
+
+When clicking on the expand/collapse arrow on the right side, an additional row appears, where an offset and optional randomization corresponding to the operand can be configured.
+
+![Time Offset](images/node_switchfilter_operands_time_expanded.png)
 
 The offset will be added to or subtracted from the operand time and must be entered in minutes in the range of -300 to +300. If _Randomized_ is selected, the offset will be randomized between 0 and the specified value.
 
@@ -111,11 +153,11 @@ The source group specifies the data source for the condition. The provided possi
 | Selection | Description |
 |-----------|-------------|
 |expression|The condition result is taken from the provided JSONata expression.|
-|context|The condition is loaded from a global or flow context variable.|
+|context|The condition is loaded from an enviroment or a context variable.|
 
 When selecting _expression_ in the source group of the dropdown menu, a JSONata expression must be specified which must result in a boolean value. All properties from the input message can be accessed and the base time is available through the variable `$baseTime`. Additionally there are some function extensions provided, see [JSONata Expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) for details.
 
-When selecting _context_ in the source group of the dropdown menu, an environment variable or a global or flow context variable can be specified from which the condition will be loaded at runtime. This allows dynamic configuration of one or more conditions and is useful when using the node in a sub flow or if the data for the conditions should be retrieved from a runtime source like e.g., a Node-RED dashboard UI. The content of the variables is loaded on message ingress and must be an object with the following properties:
+When selecting _context_ in the source group of the dropdown menu, an environment variable or a global or flow context variable can be specified from which the condition as a whole will be loaded at runtime. This allows dynamic configuration of one or more conditions and is useful when using the node in a sub flow or if the data for the conditions should be retrieved from a runtime source like e.g., a Node-RED dashboard UI. In contrast to the functionality described in chapter [Operands](#operands) above to retrieve single times from environment or context variables, here you can specify whole conditions including offsets for time-based operators as well as _days_, _week days_, _months_ and _otherwise_ operators in such variables. The content of the variables is loaded on message ingress and must be an object with the following properties:
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |

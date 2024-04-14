@@ -40,10 +40,37 @@ The provided possibilities are described in more detail in the following table.
 |-----------|-------------|
 |current&nbsp;time|Sets the target value to the current time.|
 |date&nbsp;&amp;&nbsp;time|Sets the target value to a specific date and time. The date has to be entered in the form `YYYY-MM-DD` and the time has to be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
-|expression|Sets the target value to the result of the provided JSONata expression. All properties from the input message can be accessed and the selected target value is available through the variable `$target`. Additionally there are some function extensions provided, see [JSONata Expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) for details. The expression must result in a time value (i.e., either a number or a string parsable by momentjs).|
+|expression|Sets the target value to the result of the provided JSONata expression. All properties from the input message can be accessed and the selected target value is available through the variable `$target`. Additionally there are some function extensions provided, see [JSONata Expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) for details. The expression must result in a time value (i.e., either a number or a string, see below for supported formats).|
 
 ### Change Action
-Modifies the timestamp value of the selected target according to the configured manipulation and conversion rules. The original target value can be either a number containing the milliseconds elapsed since the UNIX epoch or a string containing a date and time which must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string). In the latter case, the modified value will be a numerical timestamp unless the change action _To String_ (see below) is configured as last rule for the target.
+Modifies the selected target according to the configured manipulation and conversion rules. The original target value must represent a time value and can be in the following format:
+
+| Type | Range | Description |
+|------|-------|-------------|
+|Number|_n_&nbsp;&ge;&nbsp;86.400.000|Number of milliseconds elapsed since the UNIX epoch.|
+|Number|0&nbsp;&le;&nbsp;_n_&nbsp;&lt;&nbsp;86.400.000|Number of milliseconds elapsed since midnight.|
+|String|n/a|Either a stand-alone time in 12 or 24 hour format, a region-specific date and time or an ISO 8601 date and time.|
+
+If no date is specified explicitly (i.e., either a number of milliseconds since midnight or a string containing a stand-alone time only), the date of the current day is applied.
+
+#### Examples
+Example target times for the 7th of April 2024 at 15:20 (UTC):
+```javascript
+{
+    "unixEpoch":     1712503200000         // timestamp as milliseconds since the UNIX epoch (UTC-only)
+    "sinceMidnight": 55200000              // timestamp as milliseconds since midnight (time-only)
+    "time12":        "3:20 pm"             // string containing time only in 12 hour format
+    "time24":        "15:20"               // string containing time only in 24 hour format
+    "regionalDE":    "07.04.2024 15:20"    // string containing region-specific date and time (Germany)
+    "regionalUS":    "04/07/2024 3:20 pm"  // string containing region-specific date and time (US)
+    "iso8601":       "2024-04-07 15:20"    // string containing ISO 8601 format (space-separated)
+    "iso8601T":      "2024-04-07T15:20"    // string containing ISO 8601 format ('T'-separated)
+}
+```
+
+The resulting value will be a numerical UTC timestamp represented as number of milliseconds elapsed since the UNIX epoch unless the change action _Convert_ (see below) is configured as last rule for the target.
+
+**Note:** If the target value is a global or flow context variable, intermediate results of rules for the same target will be stored in the variable during rule processing before the final rule applies its result.
 
 The different possibilities for changing the target are described in below chapters.
 
@@ -69,9 +96,18 @@ Converts the target timestamp to a string representation in various ways. The pr
 
 | Selection | Description |
 | --------- | ----------- |
+| predefined&nbsp;format | The format can be selected from the dropdown box, see below. |
 | custom&nbsp;format | Any format according to [Moment.js string formats](https://momentjs.com/docs/#/displaying/format) can be specified in the text box on the right. |
+
+When selecting _predefined format_, one of the following formats can be chosen:
+
+| Selection | Description |
+| --------- | ----------- |
+| regional | Creates a string containing the date and the time in a region-specific format. |
+| regional&nbsp;(date&nbsp;only) | Creates a string containing the date in a region-specific format. |
+| regional&nbsp;(time&nbsp;only) | Creates a string containing the time in a region-specific format. |
 | relative&nbsp;time | Creates a string representing the time relative to the current time, being less precise the farer away it is. |
-| calendar&nbsp;time | Creates a string containing the absolute time (if not farer away than one week) and the date relative to today (or absolute if farer away than one week). |
+| calendar | Creates a string containing the absolute time (if not farer away than one week) and the date relative to today (or absolute if farer away than one week). |
 | ISO&#8209;8601 | Creates an ISO-8601 string in local time (according to configured time zone). |
 | ISO&#8209;8601&nbsp;(UTC) | Creates an ISO-8601 string in UTC time. |
 
@@ -79,10 +115,11 @@ Locale depending formats, the language for names of days, months etc. and the ti
 
 ##### Examples
 
-A custom string with format `dddd, MMMM Do YYYY, h:mm:ss a` can look like the following:
+Regional date/time strings can look like the following
 
 ```javascript
-"Sunday, March 24th 2024, 4:20:57 pm"
+"24.03.2024 16:20:57"    // German format
+"03/24/2024 4:20:57 PM"  // US format
 ```
 
 Relative time strings can look like the following:
@@ -115,7 +152,7 @@ Relative time strings can look like the following:
 "in 8 years"
 ```
 
-Calendar time strings can look like the following:
+Calendar strings can look like the following:
 
 ```javascript
 "Last Monday at 2:30 AM"  // last week
@@ -131,6 +168,12 @@ ISO-8601 strings can look like the following:
 ```javascript
 "2024-03-24T16:20:57.684+01:00"  // local time
 "2024-03-24T15:20:57.684Z"       // UTC time
+```
+
+A custom string with format `dddd, MMMM Do YYYY, h:mm:ss a` can look like the following:
+
+```javascript
+"Sunday, March 24th 2024, 4:20:57 pm"
 ```
 
 # Input
