@@ -1,5 +1,24 @@
 All flow nodes support JSONata expressions for advanced control over the output, repetition, delay, conditions and rules. These expressions support the JSONata built-in functions, the Node-RED function extensions and a couple of additional functions related to date and time calculation. There are some functions common to all nodes and other functions specific to certain nodes only. Some of below described functions overlap with functionality already provided by the `$moment` function from the Node-RED extensions but the Chronos provided functions have the advantage that they match the functionality as known from the node's user interface and they respect the time zone setting from the node's assigned configuration as far as applicable.
 
+There are also some common expression variables as described below available in all JSONata expressions. Additional node specific variables are documented on the corresponding pages of the nodes.
+
+# Common Variables
+The common variables are described below.
+
+### `$node`
+Contains the configured name of the node or an empty string in case no name has been set.
+
+### `$config`
+Contains information about the associated configuration node. The variable is an object and has the following proerties:
+
+| Property | Type | Description |
+| ---------| ---- | ----------- |
+| `name` | String | The name of the assigned configuration node. |
+| `latitude` | Number | The latitude configured in the assigned configuration node. |
+| `longitude` | Number | The longitude configured in the assigned configuration node. |
+| `timezone` | String | The time zone configured in the assigned configuration node. |
+| `locale` | String | The locale configured in the Node-RED instance or - if not specified - the locale of the OS running Node-RED. |
+
 # Common Functions
 The common functions are described below.
 
@@ -155,7 +174,7 @@ Returns the time according to the given time string or number at the date from t
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
 |`ts`|Number, String|yes|Timestamp for the date part, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument.|
-|`time`|Number, String|yes|Time as number or string. In case of a string, the format must be the same as described in chapter [Time Input](#time-input). In case of a number, it must contain the number of milliseconds elapsed since midnight.|
+|`time`|Number, String|yes|Time as number or string. In case of a string, the format must be the same as described in section [Time Input](#time-input). In case of a number, it must contain the number of milliseconds elapsed since midnight.|
 |`offset`|Number|no|Offset to add to or subtract from the time, must be in minutes between -300 and +300.|
 |`random`|Boolean|no|If `true`, offset will be randomized between 0 and the provided value.|
 

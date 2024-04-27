@@ -18,24 +18,19 @@ The configuration node to be used must be selected here.
 ### Output
 ![Output](images/node_state_output.png)
 
-Whenever the state changes, an output is produced. That output can either be a message being sent to the output port of the node or a context variable being written. The state value will be set in the specified message property, flow variable or global variable. It is also possible to specify the full output message via a JSONata expression which must return an object representing the complete message that will be sent. In context of the expression, the following properties can be accessed and used to form the message:
+Whenever the state changes, an output is produced. That output can either be a message being sent to the output port of the node or a context variable being written. The state value will be set in the specified message property, flow variable or global variable. It is also possible to specify the full output message via a JSONata expression which must return an object representing the complete message that will be sent. In context of the expression, some [common expression variables](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) as well as the node-specific variable `$state` can be accessed and used to form the message. The latter is an object and has the following properties:
 
 | Property | Type | Description |
 | ---------| ---- | ----------- |
-| `name` | String | The configured name of the state node. |
-| `config.name` | String | The name of the assigned configuration node. |
-| `config.latitude` | Number | The latitude configured in the assigned configuration node. |
-| `config.longitude` | Number | The longitude configured in the assigned configuration node. |
-| `config.timezone` | String | The time zone configured in the assigned configuration node. |
-| `state.id` | Number | The identifer of the state (sequential number starting with 1). |
-| `state.trigger` | Object | The trigger configuration of the state (see chapter [Trigger](#trigger) below for object structure). <sup>1</sup> |
-| `state.value` | Any | The value configured for the state. |
-| `state.since` | Number | Timestamp representing the date and time since when the state is active. <sup>2</sup> |
-| `state.until` | Number | Timestamp representing the date and time until when the state will be active. |
+| `id` | Number | The identifer of the state (sequential number starting with 1). |
+| `trigger` | Object | The trigger configuration of the state (see section [Trigger](#trigger) below for object structure). <sup>1</sup> |
+| `value` | Any | The value configured for the state. |
+| `since` | Number | Timestamp representing the date and time since when the state is active. <sup>2</sup> |
+| `until` | Number | Timestamp representing the date and time until when the state will be active. |
 
-<sup>1</sup> If the trigger refers to an environment or context variable, `state.trigger` will contain the content loaded from that variable. If the trigger has a random offset, `state.trigger.offset` will contain the already randomized offset value and not the originally configured offset.
+<sup>1</sup> If the trigger refers to an environment or context variable, `$state.trigger` will contain the content loaded from that variable. If the trigger has a random offset, `$state.trigger.offset` will contain the already randomized offset value and not the originally configured offset.
 
-<sup>2</sup> The value of `state.since` might deviate from the actual trigger time in case the trigger has a random offset and the state has been restored. State restoration takes place when the node starts, when a state is reset after a timeout due to an explicit state change, when the state is explicitly reset and when the configuration is overridden (see chapter [Input](#input) below for more information about the latter three cases). In such case, an offset of 0 is assumed in order to prevent the state from possibly switching forth and back if the state restoration takes place during the random offset time span of the state change.
+<sup>2</sup> The value of `$state.since` might deviate from the actual trigger time in case the trigger has a random offset and the state has been restored. State restoration takes place when the node starts, when a state is reset after a timeout due to an explicit state change, when the state is explicitly reset and when the configuration is overridden (see section [Input](#input) below for more information about the latter three cases). In such case, an offset of 0 is assumed in order to prevent the state from possibly switching forth and back if the state restoration takes place during the random offset time span of the state change.
 
 **Hint:** You can send multiple messages at the same time by specifying an array of message objects.
 
@@ -45,9 +40,10 @@ Example JSONata expression to build the output message:
 
 ```python
 {
-    "payload": state.value,
-    "since":   $moment(state.since, config.timezone).calendar(),
-    "until":   $moment(state.until, config.timezone).calendar()
+    "id":      $state.id,
+    "payload": $state.value,
+    "since":   $moment($state.since, $config.timezone).calendar(),
+    "until":   $moment($state.until, $config.timezone).calendar()
 }
 ```
 
@@ -55,6 +51,7 @@ Depending on the trigger and state configuration, configured conditions and time
 
 ```javascript
 {
+    "id":      3,
     "payload": false,
     "since":   "Yesterday at 6:00 PM",
     "until":   "Sunday at 3:45 PM"
@@ -62,73 +59,37 @@ Depending on the trigger and state configuration, configured conditions and time
 ```
 
 ### States
-The states tab contains the list of defined state values that will be activated at the configured times. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. The number displayed to the left of each state is the identifier which can be used in input messages to explicitly activate specific states (see chapter [Input](#input) below). Each entry in the list can be configured as described in the following chapters.
+The states tab contains the list of defined state values that will be activated at the configured times. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. The number displayed to the left of each state is the identifier which can be used in input messages to explicitly activate specific states (see section [Input](#input) below). Each entry in the list can be configured as described in the following chapters.
 
 **Note:** Do not specify multiple states with the same trigger time. This is not meaningful and in such case, only one of the states would be activated at the specified time.
 
 #### Trigger
-The first row defines the trigger for the state, i.e. the time when the state will be activated (provided that the [conditions](#conditions) match).
+The first row defines the trigger for the state, i.e. the time when the state will be activated (provided that the [conditions](#conditions) match) or a manual trigger.
 
 ![Event Trigger](images/node_statescheduler_trigger.png)
 
-The time can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). On the right to the time input is a numeric field where an offset can be specified which will be added to or subtracted from the event time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
+The time can be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). On the right to the time input is a numeric field where an offset can be specified which will be added to or subtracted from the event time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
+
+If _manual trigger_ is selected from the dropdown menu, the state will not be automatically activated based on time. Instead, the state can only be activated manually via an input message with a "set" command (see section [Input](#input) below for more information about supported input messages).
 
 If _env variable_, _global_ or _flow_ is selected from the dropdown menu, the trigger configuration is loaded from the specified environment or context variable. This allows to dynamically program the states and is useful when using the node in a sub flow or if the trigger configuration should be retrieved from a runtime source like e.g., a Node-RED dashboard UI.
 
 ![Dynamic Trigger](images/node_statescheduler_dynamic_trigger.png)
 
-The content of such environment or context variable must be an object with the following properties:
-
-| Property | Type | Description |
-| -------- | ---- | ----------- |
-| `type` | String | The trigger type, which can be one of "time", "sun", "moon", or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
-| `value` | String, Number | The trigger value, whose content is depending on the trigger type, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds elapsed since midnight. |
-| `offset` | Number | The offset to the trigger time in minutes, must be between -300 und +300. |
-| `random` | Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
+The content of such global or flow variable must follow the structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). The state node additionally supports the type "manual", corresponding to the manual trigger type. For this type, properties `value`, `offset` and `random` can be omitted.
 
 ##### Examples
 
-The following examples are JSON representations of environment or context variables as they can be loaded by the state node.
+The following example is a JSON representation of environment or context variables as they can be loaded by the state node.
 
 ```javascript
-// trigger at sunset minus 15 minutes (randomized)
+// state is not activated automatically based on time, only manually via input message
 {
-    "type":   "sun",
-    "value":  "sunset",
-    "offset": -15,
-    "random": true
+    "type": "manual"
 }
 ```
 
-```javascript
-// trigger at 22:30
-{
-    "type":   "time",
-    "value":  "22:30",
-    "offset": 0,
-    "random": false
-}
-```
-
-```javascript
-// trigger at 16:25 (provided as number)
-{
-    "type":   "time",
-    "value":  59100000,
-    "offset": 0,
-    "random": false
-}
-```
-
-```javascript
-// trigger at custom sun position "blueHourDawn" plus 20 minutes
-{
-    "type":   "custom",
-    "value":  "blueHourDawn",
-    "offset": 20,
-    "random": false
-}
-```
+See also examples from section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
 
 #### State Value
 The second row defines the value of the state. Different types of values are supported (the types are not described in more detail as they are provided by Node-RED and should be well known):
@@ -222,6 +183,10 @@ For operator _months_ each month of a year can be selected or cleared.
 
 If option _Output current state on start after X second(s)_ is selected, the current state will be output when the node starts in the same way as if a state change happened. Optionally you can choose a delay after which the output is produced (defaults to 0.1 seconds).
 
+If option _Passive trigger mode_ is selected, the state node will not actively change states upon reaching their trigger times. Instead, state changes must be triggered by an external trigger source via input message (see "trigger" command in section [Input](#input) below). This allows for instance to operate a state node and a scheduler node in tandem processing having the scheduler node acting as external timer for the state node.
+
+![Passive Trigger Mode](images/node_state_passive_trigger_mode.png)
+
 # Input
 The state node can be programmatically controlled via specifically formed input messages.
 
@@ -230,20 +195,28 @@ The state node can be dynamically controlled in various ways using an input mess
 
 | Property | Type | Mandatory |Description |
 |----------|------|-----------|------------|
-| `msg.topic` | String | yes | Control command to be executed.|
-| `msg.payload` | Number | yes for "set", no otherwise | Identifier of the state to activate. |
+| `msg.topic` | String | yes | Control command to be executed, one of "trigger", "get", "getid", "set", "reset" or "reload".|
+| `msg.payload` | Number | yes for "set", no otherwise | Identifier of the state to trigger or activate. |
 | `msg.timeout` | Number, Object | no | Timeout after which the original state is restored. |
 
 The following commands are currently supported:
 
 | Command | Description |
 |---------|-------------|
-| `get` | Explicitly applies the output of the current state (i.e., sends a message or writes a context variable). |
+| `trigger` | Triggers a state change, see below for details. Only supported in passive trigger mode. |
+| `get` | Explicitly sends or stores the output of the current state. |
+| `getid` | Sends a message with the identifier of the currently active state in `msg.payload` to the output port. |
 | `set` | Sets the current state to a specific one from configuration, see below for details. |
 | `reset` | Sets the state back to its original value according to the configured trigger time and conditions. |
 | `reload` | Reloads programmed data from environment and context variables. |
 
-The command "set" activates a configured state identified by the number passed in `msg.payload`. The state identifiers are displayed in the state list next to each entry. Optionally, a timeout can be specified in `msg.timeout`. After the timeout has elapsed, the state is restored in the same way as the "reset" command does.
+The command "trigger" can be used in two ways:
+1. Set `msg.payload` to a valid identifier of a configured state. If the configured conditions are fulfilled, the state is immediately changed to the target state upon receiving the input message. Use this way if the external trigger source sends the messages at the exact trigger times of the states.
+2. Leave `msg.payload` undefined. Upon receiving the input message, the node checks if one of the configured states has reached its trigger time and if the conditions are fulfilled. If both is the case, the state is changed accordingly. Use this way if the external trigger source sends messages in a regular interval (e.g., every minute).
+
+**Hint:** If using the second way (without `msg.payload` being set), it is recommended to have the external trigger source sending the messages as near as possible to time boundaries so that the messages arrive at the state node shortly after those time boundaries (e.g., you can use a scheduler node with a cron table). This way you have the highest precision for the state changes.
+
+The command "set" unconditionally activates a configured state identified by the number passed in `msg.payload`. Optionally, a timeout can be specified in `msg.timeout`. After the timeout has elapsed, the state is restored in the same way as the "reset" command does.
 
 If `msg.timeout` is a number, the value is interpreted as minutes. Alternatively, the timeout can be specified as an object containing the following properties:
 
@@ -255,21 +228,39 @@ If `msg.timeout` is a number, the value is interpreted as minutes. Alternatively
 
 <sup>1</sup> At least one of `hours`, `minutes` or `seconds` must be supplied.
 
-If no timeout is specified, the state remains active until the chronologically next state according to the configured trigger time and conditions is activated. If the state actually changed by the "set" or "reset" command, the output of the activated state is applied (i.e. a message is sent or a context variable is written).
+If no timeout is specified, the state remains active until the chronologically next state according to the configured trigger time and conditions is activated (either actively by the state node itself or by an external trigger source in passive trigger mode). If the state actually changed by the "trigger", "set" or "reset" command, the output of the activated state is sent or stored.
+
+**Hint:** State identifiers to be used with commands "trigger" and "set" are displayed in the state list next to each entry.
 
 ### Examples
-
 The following examples are JSON representations of the complete input message.
 
+Triggers a change to state #3 if conditions are fulfilled:
 ```javascript
 {
-    "topic": "get"  // causes the output to be produced for the current state
+    "topic":   "trigger",
+    "payload": 3
 }
 ```
 
+Triggers a change to the state whose trigger time is now if conditions are fulfilled:
 ```javascript
 {
-    "topic": "set"  // activates the state with identifier 2 for one and a half hours
+    "topic": "trigger"  // triggers a change to the state whose trigger time is now if conditions are fulfilled
+}
+```
+
+Causes the output for the current state to be sent or stored:
+```javascript
+{
+    "topic": "get"
+}
+```
+
+Activates the state #2 for one and a half hours:
+```javascript
+{
+    "topic":   "set"
     "payload": 2,
     "timeout":
     {
@@ -299,7 +290,7 @@ Each element of the `states` array corresponds to an entry in the state configur
 | `trigger` | Object | Trigger of the state. |
 | `state` | Object | Value of the state. |
 
-The structure of the object `trigger` is the same as described above in chapter [Trigger](#trigger). The `state` property has the following structure:
+The structure of the object `trigger` is the same as described above in section [Trigger](#trigger). The `state` property has the following structure:
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -332,7 +323,6 @@ If `operator` is "weekdays", `operands` must be an object. It may contain boolea
 If `operator` is "months", `operands` must be an object. It may contain boolean properties with names of months of the year. If `true`, the condition is fullfilled for trigger times in that month or not fulfilled if the property is `false` or not present.
 
 ### Examples
-
 The following example is a JSON representation of the complete input message. In this example, two states and two conditions are overridden by a single message.
 
 ```javascript
@@ -400,4 +390,4 @@ The following example is a JSON representation of the complete input message. In
 ```
 
 # Outputs
-Whenever the state changes and the output is configured to be a message property or a full message, a message is sent to the output port of this node.
+Whenever the state changes and the output is configured to be a message property or a full message, a message containing the state value is sent to the output port of this node. Additionally, a response to the "getid" command may be sent to the output port. In order to distinguish these two kind of messages, the response message to the "getid" command contains the original `msg.topic` property with "getid".

@@ -28,7 +28,10 @@ The following nodes are available, please click on the link to get further help.
 Functionality which is common to all nodes is explained in the following chapters.
 
 ## Time Input
-Each of the nodes somehow deals with times or time ranges. These times can be specified in different ways depending on what is selected with the button on the left side of the time input fields. When clicking on the button, a popup menu appears and the type of input can be selected.
+Each of the nodes somehow deals with times or time ranges. These times can either be specified in the configuration UI of the nodes or provided by an external input like a input message, environment variable or context variable.
+
+### UI Configuration
+The times can be specified in different ways depending on what is selected with the button on the left side of the time input fields. When clicking on the button, a popup menu appears and the type of input can be selected.
 
 ![Input Type Selection](images/input_type_selection.png)
 
@@ -43,7 +46,7 @@ The provided possibilities are described in more detail in the following table.
 
 The sun positions are described in the following table:
 
-| Sun Position | Override <sup>1</sup> | Description |
+| Sun Position | Keyword <sup>1</sup> | Description |
 |--------------|-----------------------|-------------|
 |Astronomical&nbsp;Dawn|`nightEnd`|The night ends and the astronomical morning twilight starts.|
 |Nautical&nbsp;Dawn|`nauticalDawn`|The astronomical morning twilight ends and the nautical morning twilight starts.|
@@ -62,15 +65,154 @@ The sun positions are described in the following table:
 
 The moon positions are described in the following table:
 
-| Sun Position | Override <sup>1</sup> | Description |
+| Sun Position | Keyword <sup>1</sup> | Description |
 |--------------|-----------------------|-------------|
 |Moonrise|`rise`|The moon rises.|
 |Moonset|`set`|The moon sets.|
 
-<sup>1</sup> The override name has to be used when specifying programmatic sun or moon position overrides (via context variable or input message, see flow nodes for details) and with processing in context of [JSONata expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions).
+<sup>1</sup> The keywords have to be used for external input via environment variables, context variables or message properties (see section [External Input](#external-input) below for examples) and inside [JSONata expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions).
 
 ![Twilight Categories](images/twilight_categories.png)
 <sup><sub>Illustration based on "Twilight Subcategories" by TWCarlson - Own work, CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=21159109</sub></sup>
+
+### External Input
+When providing the times via an external input, there is a _**basic**_, an _**extended**_ and a _**structured**_ format supported. Which format is supported where depends on the node and the area where the external input is used.
+
+The _**basic**_ format provides the following possibilities:
+
+| Type | Range | Description |
+|------|-------|-------------|
+|Number|0&nbsp;&le;&nbsp;_n_&nbsp;&lt;&nbsp;86.400.000|Number of milliseconds elapsed since midnight.|
+|Number|_n_&nbsp;&ge;&nbsp;86.400.000|Number of milliseconds elapsed since the UNIX epoch.|
+|String|n/a|Either a stand-alone time in 12 or 24 hour format, a region-specific date and time or an ISO 8601 date and time.|
+
+#### Examples
+Timestamp as milliseconds since the UNIX epoch (UTC-only):
+```javascript
+1712503200000
+```
+
+Timestamp as milliseconds since midnight (time-only):
+```javascript
+55200000
+```
+
+String containing time only in 12 hour format:
+```javascript
+"3:20 pm"
+```
+
+String containing time only in 24 hour format:
+```javascript
+"15:20"
+```
+
+String containing region-specific date and time (Germany):
+```javascript
+"07.04.2024 15:20"
+```
+
+String containing region-specific date and time (US):
+```javascript
+"04/07/2024 3:20 pm"
+```
+
+String containing ISO 8601 format (space-separated):
+```javascript
+"2024-04-07 15:20"
+```
+
+String containing ISO 8601 format ('T'-separated):
+```javascript
+"2024-04-07T15:20"
+```
+
+The _**extended**_ format adds further possibilities to the string-based time input. You can additionally provide a sun time, a moon time or a custom sun time, optionally combined with a date. The date can be specified in either regional or ISO 8601 format. Predefined sun and moon times have to be specified with their keywords (see section [UI Configuration](#ui-configuration) above), custom sun times have to be prefixed with `custom:` followed by a configured custom sun time rise or set name (see section [Custom Sun Positions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node#custom-sun-positions) for more information).
+
+#### Examples
+Sun time without date:
+```javascript
+"sunrise"
+```
+
+Sun time with date:
+```javascript
+"13.04.2024 sunset"
+```
+
+Moon time without date:
+```javascript
+"rise"
+```
+
+Moon time with date:
+```javascript
+"04/13/2024 set"
+```
+
+Custom sun time without date:
+```javascript
+"custom:blueHourDawn"
+```
+
+Custom sun time with date:
+```javascript
+"2024-04-13 custom:blueHourDusk"
+```
+
+For both basic and extended format, if no date is specified explicitly (i.e., either a number of milliseconds since midnight or a string containing a stand-alone time only), a date is automatically applied. Which date exactly depends on the node and could be for instance the date of the current day.
+
+The _**structured**_ format describes a stand-alone time without date (some nodes add a date part, however) and must be in form of an object containing the following properties:
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `type` | String | The time type, which can be one of "time", "sun", "moon" or "custom", see also section [UI Configuration](#ui-configuration) above. |
+| `value` | String, Number | The time value, whose content is depending on the time type. In case of type "time", the value may be provided as 12 or 24 hour time string or as number of milliseconds elapsed since midnight. Predefined sun and moon times have to be specified with their keywords (see section [UI Configuration](#ui-configuration) above), custom sun times have to be specified by their configured custom sun time rise or set name (see section [Custom Sun Positions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node#custom-sun-positions) for more information). |
+| `offset` | Number | The offset to the time in minutes, must be between -300 und +300. |
+| `random` | Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
+
+Some nodes support additional time types and/or additional properties, these are described on the corresponding pages.
+
+#### Examples
+Sunset minus 15 minutes (randomized):
+```javascript
+{
+    "type":   "sun",
+    "value":  "sunset",
+    "offset": -15,
+    "random": true
+}
+```
+
+Half past ten in the evening:
+```javascript
+{
+    "type":   "time",
+    "value":  "22:30",
+    "offset": 0,
+    "random": false
+}
+```
+
+16:25 (provided as milliseconds elapsed since midnight):
+```javascript
+{
+    "type":   "time",
+    "value":  59100000,
+    "offset": 0,
+    "random": false
+}
+```
+
+Custom sun position "blueHourDawn" plus 20 minutes:
+```javascript
+{
+    "type":   "custom",
+    "value":  "blueHourDawn",
+    "offset": 20,
+    "random": false
+}
+```
 
 ## Error Handling
 Any error that the user should be aware of is catchable using a catch node. Such errors include if the time for a given sun or moon positions cannot be calculated at the current date and the configured geographical location. This can happen for instance for sun position based times at very northern locations at specific seasons, when the sun is always above or below the horizon. Also if the moon never rises or sets, the moon position based time cannot be calculated. In this case, an error is emitted and when caught by a catch node, details of the error are available through a property with the name `errorDetails`. If the input message already contains a property called `errorDetails`, it is renamed to `_errorDetails`.

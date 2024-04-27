@@ -24,7 +24,7 @@ The first row defines the trigger for the event.
 
 ![Event Trigger](images/node_statescheduler_trigger.png)
 
-The time can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). On the right to the time input is a numeric field where an offset can be specified which will be added to or subtracted from the event time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
+The time can be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). On the right to the time input is a numeric field where an offset can be specified which will be added to or subtracted from the event time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
 #### Cron Table
 
@@ -49,68 +49,21 @@ If _env variable_, _global_ or _flow_ is selected from the dropdown menu, the tr
 
 ![Dynamic Event Trigger](images/node_statescheduler_dynamic_trigger.png)
 
-The content of such global or flow variable must be an object with the following properties:
-
-| Property | Type | Description |
-| -------- | ---- | ----------- |
-| `type` | String | The trigger type, which can be one of "time", "sun", "moon", "custom" or "crontab", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
-| `value` | String, Number | The trigger value, whose content is depending on the trigger type, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds elapsed since midnight. |
-| `offset` | Number | The offset to the trigger time in minutes, must be between -300 und +300. |
-| `random` | Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
-
-Properties `offset` and `random` can be omitted in case of trigger type "crontab".
+The content of such global or flow variable must follow the structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). The scheduler node additionally supports the type "crontab", corresponding to the cron table trigger type. For this type, properties `offset` and `random` can be omitted.
 
 ##### Examples
 
-The following examples are JSON representations of context variables as they can be loaded by the scheduler node.
+The following example is a JSON representation of environment or context variables as they can be loaded by the scheduler node.
 
+Trigger hourly:
 ```javascript
-// trigger at sunset minus 15 minutes (randomized)
-{
-    "type":   "sun",
-    "value":  "sunset",
-    "offset": -15,
-    "random": true
-}
-```
-
-```javascript
-// trigger at 22:30
-{
-    "type":   "time",
-    "value":  "22:30",
-    "offset": 0,
-    "random": false
-}
-```
-
-```javascript
-// trigger at 16:25 (provided as number)
-{
-    "type":   "time",
-    "value":  59100000,
-    "offset": 0,
-    "random": false
-}
-```
-
-```javascript
-// trigger at custom sun position "blueHourDawn" plus 20 minutes
-{
-    "type":   "custom",
-    "value":  "blueHourDawn",
-    "offset": 20,
-    "random": false
-}
-```
-
-```javascript
-// trigger hourly
 {
     "type":  "crontab",
     "value": "0 * * * *"
 }
 ```
+
+See also examples from section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
 
 ### Output
 The next two rows define the output of the event. The scheduler node supports sending messages on its output ports as well as setting variables as a result of triggering events.
@@ -140,20 +93,15 @@ For full messages, the message structure must be described in the third row eith
 
 **Hint:** You can send multiple messages at the same time by specifying an array of message objects.
 
-[JSONata expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) can additionally access the following properties:
+JSONata expressions can additionally access some [common expression variables and functions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) as well as the variable `$event`. The latter is an object and has the following properties:
 
 | Property | Type | Description |
 | ---------| ---- | ----------- |
-| `name` | String | The configured name of the scheduler node. |
-| `config.name` | String | The name of the assigned configuration node. |
-| `config.latitude` | Number | The latitude configured in the assigned configuration node. |
-| `config.longitude` | Number | The longitude configured in the assigned configuration node. |
-| `config.timezone` | String | The time zone configured in the assigned configuration node. |
-| `schedule.id` | Number | The identifer of the schedule (sequential number starting with 1). |
-| `schedule.trigger` | Object | The trigger configuration of the schedule (see chapter [Dynamic Trigger](#dynamic-trigger) above for object structure). |
+| `id` | Number | The identifer of the schedule (sequential number starting with 1). |
+| `trigger` | Object | The trigger configuration of the schedule (see section [Dynamic Trigger](#dynamic-trigger) above for object structure). |
 
 #### Dynamic Output Override
-The output can be dynamically overridden if the trigger has been configured to be retrieved from a context variable. To do so, the context variable must be defined using an extended format. In this extended format, the trigger data (see chapter [Dynamic Trigger](#dynamic-trigger) above) must be encapsulated in an object property called `trigger` and the following additional properties must be present:
+The output can be dynamically overridden if the trigger has been configured to be retrieved from a context variable. To do so, the context variable must be defined using an extended format. In this extended format, the trigger data (see section [Dynamic Trigger](#dynamic-trigger) above) must be encapsulated in an object property called `trigger` and the following additional properties must be present:
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
@@ -181,8 +129,8 @@ The following property can optionally be added and must be set to "date". In thi
 ##### Examples
 The following examples are JSON representations of context variables as they can be loaded by the scheduler node.
 
+Send a full message, i.e. all properties must be specified:
 ```javascript
-// send a full message, i.e. all properties must be specified
 {
     "trigger":
     {
@@ -203,8 +151,8 @@ The following examples are JSON representations of context variables as they can
 }
 ```
 
+Send a message with payload set to `false`:
 ```javascript
-// send a message with payload set to false
 {
     "trigger":
     {
@@ -222,8 +170,8 @@ The following examples are JSON representations of context variables as they can
 }
 ```
 
+Set the flow variable "foo" from default context store to current time:
 ```javascript
-// set the flow variable "foo" from default context store to current time
 {
     "trigger":
     {
@@ -241,8 +189,8 @@ The following examples are JSON representations of context variables as they can
 }
 ```
 
+Set the global variable "bar" from disk context store to `42`
 ```javascript
-// set the global variable "bar" from disk context store to 42
 {
     "trigger":
     {

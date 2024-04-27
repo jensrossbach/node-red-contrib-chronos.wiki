@@ -32,42 +32,42 @@ If _Random value always in milliseconds granularity_ is activated, the random va
 ### Point in Time
 ![Point in Time](images/node_delay_point_in_time.png)
 
-When the delay type is set to _Point in Time_, the delay is configured via an absolute point in time at which it ends. The time when the message buffer shall be flushed and all queued messages shall be forwarded to the output port can be specified as described in chapter [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).
+When the delay type is set to _Point in Time_, the delay is configured via an absolute point in time at which it ends. The time when the message buffer shall be flushed and all queued messages shall be forwarded to the output port can be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration).
 
 An offset can be specified which will be added to or subtracted from the target time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
 
 ### Custom
 ![Custom JSONata](images/node_delay_custom_jsonata.png)
 
-When the delay type is set to _Custom_, the delay can be specified via a user-defined JSONata expression that must result in a time value expressed as either a string or a number. Any property of the first queued input message (i.e., the input message that starts the delay) or an input message containing an override property (see chapter [Input](#input) below) can be accessed in the expressions. For an explanation why only the first message or a message with an override property can be inspected, see chapter [Input](#input) further down.
+When the delay type is set to _Custom_, the delay can be specified via a user-defined [JSONata expression](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) that must result in a time value expressed as either a string or a number. Any property of the first queued input message (i.e., the input message that starts the delay) or an input message containing an override property (see section [Input](#input) below) can be accessed in the expressions. For an explanation why only the first message or a message with an override property can be inspected, see section [Input](#input) further down. Additionally there are some common expression variables provided.
 
 The following table describes how the expression result is interpreted.
 
 | Type | Range | Description |
 | ------ | -------- | ----------- |
-| String | Point in time must be at least one millisecond from now and must not be more than one week in the future. | String representation of the absolute date and time at which queued messages should be forwarded. The string must be parsable according to [Moment.js documentation](https://momentjs.com/docs/#/parsing/string). |
+| String | Point in time must be at least one millisecond from now and must not be more than one week in the future. | String representation of the absolute date and time at which queued messages should be forwarded. The string must follow the basic format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For stand-alone times the date of the current day is applied. |
 | Number | 1&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;604800000 | The relative time span in milliseconds after which queued messages should be forwarded. |
 | Number | now&nbsp;+&nbsp;1&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;now&nbsp;+&nbsp;604800000 | The absolute date and time in milliseconds elapsed since the UNIX epoch at which queued messages should be forwarded. |
 
 Any value outside of the ranges given above leads to an error.
 
-Alternatively, the delay can be taken from an environment variable or a global or flow context variable. The format of the variables is the same as for the override properties `fixedDuration`, `randomDuration` and `when` from the input message, see chapter [Input](#input) for more information. The node detects the delay type (_Fixed Duration_, _Random Duration_ or _Point in Time_) automatically based on the variable format.
+Alternatively, the delay can be taken from an environment variable or a global or flow context variable. The format of the variables is the same as for the override properties `fixedDuration`, `randomDuration` and `when` from the input message, see section [Input](#input) for more information. The node detects the delay type (_Fixed Duration_, _Random Duration_ or _Point in Time_) automatically based on the variable format.
 
 ![Custom Context](images/node_delay_custom_context.png)
 
 ## Options
-If the option _Preserve control properties in messages_ is selected, control properties as described in chapter [Input](#input) below are not deleted from enqueued input messages and hence still be present in the messages when they are sent to the output port.
+If the option _Preserve control properties in messages_ is selected, control properties as described in section [Input](#input) below are not deleted from enqueued input messages and hence still be present in the messages when they are sent to the output port.
 
-If the option _Ignore control properties in messages_ is selected, control properties as described in chapter [Input](#input) below are ignored. This is useful if messages to be delayed contain properties with the same names as the control properties and hence prevents their misinterpretation.
+If the option _Ignore control properties in messages_ is selected, control properties as described in section [Input](#input) below are ignored. This is useful if messages to be delayed contain properties with the same names as the control properties and hence prevents their misinterpretation.
 
 # Input
 Incoming input messages are passed through delayed but can also be used to control the queueing behavior of the node. For this purpose, the following so called control properties can be added to a message:
 
-| Property           | Type   | Description                                                                                |
-|--------------------|--------|--------------------------------------------------------------------------------------------|
-|`msg.drop`          | Any    | Drops all queued messages if present.                                                      |
-|`msg.flush`         | Any    | Sends out all queued messages immediately if present.                                      |
-|`msg.enqueue`       | Any    | Enqueues control message.                                                                  |
+| Property       | Type   | Description                                                                                |
+|----------------|--------|--------------------------------------------------------------------------------------------|
+|`drop`          | Any    | Drops all queued messages if present.                                                      |
+|`flush`         | Any    | Sends out all queued messages immediately if present.                                      |
+|`enqueue`       | Any    | Enqueues control message.                                                                  |
 
 The control properties `drop` and `flush` are mutually exclusive but can both be combined with the property `enqueue` if needed. The latter only has a meaning when being paired with one of the other two. By default, a message containing either `drop` or `flush` is treated a control message and thereby is discarded and not enqueued. But sometimes it is required that a normal message which shall pass through the node, must control the queueing at the same time. This can be achieved by adding the property `enqueue`, which changes the default behavior and the control message is treated like any other message, i.e. it will be enqueued and forwarded after the delay. As all previous messages in the queue are either dropped or sent out, the control message will then be the first new message in the queue.
 
@@ -75,9 +75,9 @@ Additionally some configuration of the node can be overridden by specifying one 
 
 | Property           | Type   | Description                                                                                |
 |--------------------|--------|--------------------------------------------------------------------------------------------|
-|`msg.fixedDuration` | Object | Overrides the fixed duration after which queued messages should be forwarded.              |
-|`msg.randomDuration`| Object | Overrides the random duration after which queued messages should be forwarded.             |
-|`msg.when`          | Object | Overrides the target time at which queued messages should be forwarded.                        |
+|`fixedDuration` | Object | Overrides the fixed duration after which queued messages should be forwarded.              |
+|`randomDuration`| Object | Overrides the random duration after which queued messages should be forwarded.             |
+|`when`          | Object | Overrides the target time at which queued messages should be forwarded.                        |
 
 If a property called `fixedDuration` is present in the input message, the delay type is set to fixed duration and the duration until forwarding all currently and later enqueued messages is overridden.
 
@@ -85,8 +85,8 @@ The property must have the following content:
 
 | Property | Type | Mandatory | Description |
 |----------|------|-----------|-------------|
-| `msg.fixedDuration.value` | Number | yes | The duration of the delay. |
-| `msg.fixedDuration.unit`| String | yes | The unit for the duration, one of "milliseconds", "seconds", "minutes", "hours" or "days". |
+| `value` | Number | yes | The duration of the delay. |
+| `unit`| String | yes | The unit for the duration, one of "milliseconds", "seconds", "minutes", "hours" or "days". |
 
 If a property called `randomDuration` is present in the input message, the delay type is set to random duration and the duration range for calculating a random duration until forwarding all currently and later enqueued messages is overridden.
 
@@ -94,21 +94,12 @@ The property must have the following content:
 
 | Property | Type | Mandatory | Description |
 |----------|------|-----------|-------------|
-| `msg.randomDuration.value1` | Number | yes | The lower bound of the duration range. |
-| `msg.randomDuration.value2` | Number | yes | The upper bound of the duration range. |
-| `msg.randomDuration.unit`| String | yes | The unit for the duration range, one of "milliseconds", "seconds", "minutes", "hours" or "days". |
-| `msg.randomDuration.randomizerMillis`| Boolean | no | If `true`, the random value will always be in milliseconds granularity. |
+| `value1` | Number | yes | The lower bound of the duration range. |
+| `value2` | Number | yes | The upper bound of the duration range. |
+| `unit`| String | yes | The unit for the duration range, one of "milliseconds", "seconds", "minutes", "hours" or "days". |
+| `randomizerMillis`| Boolean | no | If `true`, the random value will always be in milliseconds granularity. |
 
-If a property called `when` is present in the input message, the delay type is set to point in time and the target time for forwarding all currently and later enqueued messages is overridden.
-
-The property must have the following content:
-
-| Property | Type | Mandatory | Description |
-|----------|------|-----------|-------------|
-| `msg.when.type` | String | yes | The type of the target time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). |
-| `msg.when.value` | String, Number | yes | The target time, whose content is depending on the type of the target time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input). In case of type "time", the value may also be provided as number of milliseconds elapsed since midnight. |
-| `msg.when.offset`| Number | no | The offset to the target time in minutes, must be between -300 und +300. |
-| `msg.when.random`| Boolean | no | If `true`, the offset will be randomized between 0 and the given offset value. |
+If a property called `when` is present in the input message, the delay type is set to point in time and the target time for forwarding all currently and later enqueued messages is overridden. The format of the property `when` must follow the structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
 
 If multiple of these overriding properties are present in the input message, property `randomDuration` takes precedence over property `fixedDuration` and property `when` takes precedence over property `randomDuration`.
 
@@ -119,15 +110,15 @@ Calculation of some dynamic values (random duration, target time from sun/moon p
 ### Examples
 The following examples are JSON representations of the complete input message.
 
+Drops all queued messages including this one:
 ```javascript
-// drops all queued messages including this one
 {
     "drop": true
 }
 ```
 
+Sends out all queued messages immediately and enqueues this one:
 ```javascript
-// sends out all queued messages immediately and enqueues this one
 {
     "topic":   "my/holy/message",
     "payload": 42,
@@ -136,8 +127,8 @@ The following examples are JSON representations of the complete input message.
 }
 ```
 
+Delays message for 2 seconds:
 ```javascript
-// delays message for 2 seconds
 {
     "payload": true,
     "fixedDuration":
@@ -148,8 +139,8 @@ The following examples are JSON representations of the complete input message.
 }
 ```
 
+Changes target time to sunset minus 15 minutes (randomized):
 ```javascript
-// changes target time to sunset minus 15 minutes (randomized)
 {
     "payload": "My overriding message",
     "when":
