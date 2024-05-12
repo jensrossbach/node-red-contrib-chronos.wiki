@@ -76,7 +76,7 @@ If _env variable_, _global_ or _flow_ is selected from the dropdown menu, the tr
 
 ![Dynamic Trigger](images/node_statescheduler_dynamic_trigger.png)
 
-The content of such global or flow variable must follow the structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). The state node additionally supports the type "manual", corresponding to the manual trigger type. For this type, properties `value`, `offset` and `random` can be omitted.
+The content of such an environment, global or flow variable must follow the basic, extended or structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). The support for basic and extended formats is limited to stand-alone time values, however. For the structured format, the state node additionally supports the type "manual", corresponding to the manual trigger type. For this type, properties `value`, `offset` and `random` can be omitted.
 
 ##### Examples
 
@@ -195,7 +195,7 @@ The state node can be dynamically controlled in various ways using an input mess
 
 | Property | Type | Mandatory |Description |
 |----------|------|-----------|------------|
-| `msg.topic` | String | yes | Control command to be executed, one of "trigger", "get", "getid", "set", "reset" or "reload".|
+| `msg.topic` | String | yes | The control command to be executed, which can be one of "trigger", "get", "getid", "set", "reset", "reload", "pause" or "resume". |
 | `msg.payload` | Number | yes for "set", no otherwise | Identifier of the state to trigger or activate. |
 | `msg.timeout` | Number, Object | no | Timeout after which the original state is restored. |
 
@@ -209,6 +209,8 @@ The following commands are currently supported:
 | `set` | Sets the current state to a specific one from configuration, see below for details. |
 | `reset` | Sets the state back to its original value according to the configured trigger time and conditions. |
 | `reload` | Reloads programmed data from environment and context variables. |
+| `pause` | Suppresses automatic state changes when trigger times have been reached. Does nothing if passive trigger mode is enabled. |
+| `reload` | Resumes automatic state changes. Does nothing if passive trigger mode is enabled. |
 
 The command "trigger" can be used in two ways:
 1. Set `msg.payload` to a valid identifier of a configured state. If the configured conditions are fulfilled, the state is immediately changed to the target state upon receiving the input message. Use this way if the external trigger source sends the messages at the exact trigger times of the states.
@@ -231,6 +233,8 @@ If `msg.timeout` is a number, the value is interpreted as minutes. Alternatively
 If no timeout is specified, the state remains active until the chronologically next state according to the configured trigger time and conditions is activated (either actively by the state node itself or by an external trigger source in passive trigger mode). If the state actually changed by the "trigger", "set" or "reset" command, the output of the activated state is sent or stored.
 
 **Hint:** State identifiers to be used with commands "trigger" and "set" are displayed in the state list next to each entry.
+
+**Note:** Resuming automatic state changes with the command "resume" does not reset the current state to the last state that would have normally been activated during paused period. If you also want to have the state reset, additionally send a message with the "reset" command.
 
 ### Examples
 The following examples are JSON representations of the complete input message.

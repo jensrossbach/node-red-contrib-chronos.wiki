@@ -49,7 +49,7 @@ If _env variable_, _global_ or _flow_ is selected from the dropdown menu, the tr
 
 ![Dynamic Event Trigger](images/node_statescheduler_dynamic_trigger.png)
 
-The content of such global or flow variable must follow the structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). The scheduler node additionally supports the type "crontab", corresponding to the cron table trigger type. For this type, properties `offset` and `random` can be omitted.
+The content of such an environment, global or flow variable must follow the basic, extended or structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). The support for basic and extended formats is limited to stand-alone time values, however. For the structured format, the scheduler node additionally supports the type "crontab", corresponding to the cron table trigger type. For this type, properties `offset` and `random` can be omitted.
 
 ##### Examples
 
