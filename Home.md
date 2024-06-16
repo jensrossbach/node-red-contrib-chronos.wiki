@@ -74,7 +74,7 @@ The moon positions are described in the following table:
 <sup><sub>Illustration based on "Twilight Subcategories" by TWCarlson - Own work, CC BY-SA 3.0, https://commons.wikimedia.org/w/index.php?curid=21159109</sub></sup>
 
 ### External Input
-When providing the times via an external input, there is a _**basic**_, an _**extended**_ and a _**structured**_ format supported. Which format is supported where depends on the node and the area where the external input is used.
+When providing the times via an external input, there is a _**basic**_, an _**extended**_, a _**structured**_ and a _**duration**_ format supported. Which format is supported where depends on the node and the area where the external input is used.
 
 The _**basic**_ format provides the following possibilities:
 
@@ -82,7 +82,7 @@ The _**basic**_ format provides the following possibilities:
 |------|-------|-------------|
 |Number|0&nbsp;&le;&nbsp;_n_&nbsp;&lt;&nbsp;86.400.000|Number of milliseconds elapsed since midnight (local time).|
 |Number|_n_&nbsp;&ge;&nbsp;86.400.000|Number of milliseconds elapsed since the UNIX epoch (universal time).|
-|String|n/a|Either a stand-alone local time in 12 or 24 hour format, a region-specific <sup>[\[2\]](#footnote-2)</sup> local date and time or an ISO 8601 date and time.|
+|String|n/a|Either a local time in 12 or 24 hour format without date, a region-specific <sup>[\[2\]](#footnote-2)</sup> local date and time or an ISO 8601 date and time.|
 
 #### Examples
 Timestamp as milliseconds since the UNIX epoch (UTC-only):
@@ -163,9 +163,9 @@ Custom sun time with date:
 "2024-04-13 custom:blueHourDusk"
 ```
 
-For both basic and extended format, if no date is specified explicitly (i.e., either a number of milliseconds since midnight or a string containing a stand-alone time only), a date is automatically applied. Which date exactly depends on the node and could be for instance the date of the current day.
+For both basic and extended format, if no date is specified explicitly (i.e., either a number of milliseconds since midnight or a string containing a time without a date), a date is automatically applied. Which date exactly depends on the node and could be for instance the date of the current day.
 
-The _**structured**_ format describes a stand-alone time without date <sup>[\[3\]](#footnote-3)</sup> but with an offset definition. This format comes in form of an object containing the following properties:
+The _**structured**_ format describes a time without date <sup>[\[3\]](#footnote-3)</sup> but with an offset definition. This format comes in form of an object containing the following properties:
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
@@ -217,17 +217,54 @@ Custom sun position "blueHourDawn" plus 20 minutes:
 }
 ```
 
+The _**duration**_ format describes a duration/timespan which can be expressed in the following ways:
+
+| Type   | Description                                                                      |
+|--------|----------------------------------------------------------------------------------|
+| Number | Number of milliseconds of the duration.                                          |
+| String | Either a timespan string or an ISO 8601 duration string (see below for details). |
+
+Timespan strings have the form `d.hh:mm:ss.SSS` where `d` is the number of full days, `h` is the number of full hours, `m` is the number of full minutes, `s` is the number of full seconds and `S` is the number of fractional seconds. ISO 8601 duraton strings have the form `PnYnMnDTnHnMnS` where `n` is the amount of time corresponding to the directly following unit identifier. The unit identifiers have the following meaning:
+
+| Unit | Description                                                             |
+|------|-------------------------------------------------------------------------|
+| `P`  | Period - all ISO 8601 duration strings must start with this identifier. |
+| `Y`  | Amount of years.                                                        |
+| `M`  | Amount of months.                                                       |
+| `D`  | Amount of days.                                                         |
+| `T`  | Time - indicates the beginning of the time part.                        |
+| `H`  | Amount of hours.                                                        |
+| `M`  | Amount of minutes.                                                      |
+| `S`  | Amount of seconds.                                                      |
+
+### Examples
+Duration of 2 days, 7 hours, 25 minutes, 54 seconds and 235 milliseconds as number of milliseconds:
+```javascript
+199554235
+```
+
+Duration of 2 days, 7 hours, 25 minutes, 54 seconds and 235 milliseconds as timespan string:
+```javascript
+"2.07:25:54.235"
+```
+
+Duration of 2 years, 8 months, 12 days, 4 hours, 21 minutes and 52 seconds as ISO 8601 duration string:
+```javascript
+"P2Y8M12DT4H21M52S"
+```
+
+
 ## Error Handling
 Any error that the user should be aware of is catchable using a catch node. Such errors include if the time for a given sun or moon positions cannot be calculated at the current date and the configured geographical location. This can happen for instance for sun position based times at very northern locations at specific seasons, when the sun is always above or below the horizon. Also if the moon never rises or sets, the moon position based time cannot be calculated. In this case, an error is emitted and when caught by a catch node, details of the error are available through a property with the name `errorDetails`. If the input message already contains a property called `errorDetails`, it is renamed to `_errorDetails`.
 
 The provided error information contains the following properties:
 
-| Property   | Type    | Description                                                                 |
-|------------|---------|-----------------------------------------------------------------------------|
-|`type`      | String  | Time type, can be one of "time", "sun", "moon".                             |
-|`value`     | String  | Depending on the type either the time or the name of the sun/moon position. |
-|`alwaysUp`  | Boolean | `true` if moon is always above the horizon, `false` otherwise.              |
-|`alwaysDown`| Boolean | `true` if moon is always below the horizon, `false` otherwise.              |
+| Property     | Type    | Description                                                                 |
+|--------------|---------|-----------------------------------------------------------------------------|
+| `type`       | String  | Time type, can be one of "time", "sun", "moon".                             |
+| `value`      | String  | Depending on the type either the time or the name of the sun/moon position. |
+| `alwaysUp`   | Boolean | `true` if moon is always above the horizon, `false` otherwise.              |
+| `alwaysDown` | Boolean | `true` if moon is always below the horizon, `false` otherwise.              |
 
 The properties `alwaysUp` and `alwaysDown` are only present if `type` is equal to "moon". In case of custom sun positions, property `type` is set to "sun" and `value` contains the custom sun position name prefixed by "\_\_cust\_".
 

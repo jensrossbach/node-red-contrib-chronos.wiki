@@ -36,10 +36,10 @@ The cron-based trigger type is somewhat different to the other trigger types, se
 
 |      | Daily Trigger | Cron Table |
 | ---- | ------------- | -----------|
-| **Trigger Intervals** | Once per day | Trigger intervals in the range of years up to the range of seconds |
-| **Special Times** | Dynamically calculated times based on sun/moon position possible | Only static times supported |
+| **Trigger&nbsp;Intervals** | Once per day | Trigger intervals in the range of years up to the range of seconds |
+| **Special&nbsp;Times** | Dynamically calculated times based on sun/moon position possible | Only static times supported |
 | **Offset** | Offset (static or random) can be specified | No offset supported |
-| **Filtering** | No filtering possible (must be done using a time [switch](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node) or [filter](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node) node) | Filtering possible (e.g., by days of the week) |
+| **Filtering** | No filtering possible (must be done externally using a time [switch](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node) or [filter](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node) node) | Filtering possible (e.g., by days of the week) |
 
 The format of the cron table must be according to the [CronosJS expression syntax](https://github.com/jaclarke/cronosjs#supported-expression-syntax).
 
@@ -49,7 +49,9 @@ If _env variable_, _global_ or _flow_ is selected from the dropdown menu, the tr
 
 ![Dynamic Event Trigger](images/node_statescheduler_dynamic_trigger.png)
 
-The content of such an environment, global or flow variable must follow the basic, extended or structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). The support for basic and extended formats is limited to stand-alone time values, however. For the structured format, the scheduler node additionally supports the type "crontab", corresponding to the cron table trigger type. For this type, properties `offset` and `random` can be omitted.
+The content of such an environment, global or flow variable must follow the basic, extended or structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). The support for basic and extended formats is limited to time-only values, however. For the structured format, the scheduler node additionally supports the type "crontab", corresponding to the cron table trigger type. For this type, properties `offset` and `random` can be omitted.
+
+Trigger times from environment or context variables (except cron table triggers) can have millisecond precision and the node tries to trigger as precisely as possible at that time. However, the exact precision depends on the operating system, the CPU load and some other influencing factors on the Node-RED host and cannot be guaranteed. If multiple events have trigger times within the same second, these events are grouped and triggered together at the full second (i.e., the millisecond part is dismissed).
 
 ##### Examples
 

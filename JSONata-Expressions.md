@@ -216,10 +216,10 @@ The return value is a timstamp as number of milliseconds since the Unix epoch.
 # Time Switch/Filter Node Functions
 The following functions are specific to the [Time Switch](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node) and [Time Filter](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node) node.
 
-### `$isBefore()`
-**Signature:** `$isBefore(ts, type, value, offset, random)`
+### `$isSame()`
+**Signature:** `$isSame(ts, type, value, offset, random, precision)`
 
-Checks if the given timestamp is earlier than the time specified by arguments _type_, _value_, _offset_ and _random_.
+Checks if the given timestamp is equal to the time specified by arguments _type_, _value_, _offset_, _random_ and _precision_.
 
 #### Arguments
 |Argument|Type|Mandatory|Description|
@@ -228,15 +228,34 @@ Checks if the given timestamp is earlier than the time specified by arguments _t
 |`type`|String|yes|The type of time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`value`|String|yes|The time value, whose content is depending on the type of time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`offset`|String|no|The offset to the time in minutes, must be between -300 und +300.|
-|`random`|String|no|If `true`, the offset will be randomized between 0 and the given offset value.|
+|`random`|Boolean|no|If `true`, the offset will be randomized between 0 and the given offset value.|
+|`precision`|String|no|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
+
+#### Return Value
+`true` if timestamp is earlier, `false` otherwise.
+
+### `$isBefore()`
+**Signature:** `$isBefore(ts, type, value, offset, random, precision)`
+
+Checks if the given timestamp is earlier than the time specified by arguments _type_, _value_, _offset_, _random_ and _precision_.
+
+#### Arguments
+|Argument|Type|Mandatory|Description|
+|--------|----|--------|-----------|
+|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`type`|String|yes|The type of time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
+|`value`|String|yes|The time value, whose content is depending on the type of time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
+|`offset`|String|no|The offset to the time in minutes, must be between -300 und +300.|
+|`random`|Boolean|no|If `true`, the offset will be randomized between 0 and the given offset value.|
+|`precision`|String|no|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
 
 #### Return Value
 `true` if timestamp is earlier, `false` otherwise.
 
 ### `$isAfter()`
-**Signature:** `$isAfter(ts, type, value, offset, random)`
+**Signature:** `$isAfter(ts, type, value, offset, random, precision)`
 
-Checks if the given timestamp is equal to or later than the time specified by arguments _type_, _value_, _offset_ and _random_.
+Checks if the given timestamp is later than the time specified by arguments _type_, _value_, _offset_, _random_ and _precision_.
 
 #### Arguments
 |Argument|Type|Mandatory|Description|
@@ -245,15 +264,16 @@ Checks if the given timestamp is equal to or later than the time specified by ar
 |`type`|String|yes|The type of time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`value`|String|yes|The time value, whose content is depending on the type of time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`offset`|String|no|The offset to the time in minutes, must be between -300 und +300.|
-|`random`|String|no|If `true`, the offset will be randomized between 0 and the given offset value.|
+|`random`|Boolean|no|If `true`, the offset will be randomized between 0 and the given offset value.|
+|`precision`|String|no|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
 
 #### Return Value
 `true` if timestamp is equal or later, `false` otherwise.
 
 ### `$isBetween()`
-**Signature:** `$isBetween(ts, type1, value1, offset1, random1, type2, value2, offset2, random2)`
+**Signature:** `$isBetween(ts, type1, value1, offset1, random1, precision1, type2, value2, offset2, random2, precision2)`
 
-Checks if the given timestamp is equal to or later than the time specified by arguments _type1_, _value1_, _offset1_ and _random1_ and earlier than the time specified by arguments _type2_, _value2_, _offset2_ and _random2_.
+Checks if the given timestamp is equal to or later than the time specified by arguments _type1_, _value1_, _offset1_, _random1_ and _precision1_ and earlier than or equal to the time specified by arguments _type2_, _value2_, _offset2_, _random2_ and _precision2_.
 
 #### Arguments
 |Argument|Type|Mandatory|Description|
@@ -262,19 +282,21 @@ Checks if the given timestamp is equal to or later than the time specified by ar
 |`type1`|String|yes|The type of first time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`value1`|String|yes|The first time value, whose content is depending on the type of first time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`offset1`|String|yes|The offset to the first time in minutes, must be between -300 und +300.|
-|`random1`|String|yes|If `true`, the offset will be randomized between 0 and the given offset value.|
+|`random1`|Boolean|yes|If `true`, the offset will be randomized between 0 and the given offset value.|
+|`precision1`|String|yes|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
 |`type2`|String|yes|The type of second time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`value2`|String|yes|The second time value, whose content is depending on the type of second time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`offset2`|String|yes|The offset to the second time in minutes, must be between -300 und +300.|
-|`random2`|String|yes|If `true`, the offset will be randomized between 0 and the given offset value.|
+|`random2`|Boolean|yes|If `true`, the offset will be randomized between 0 and the given offset value.|
+|`precision2`|String|yes|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
 
 #### Return Value
 `true` if timestamp is equal to or later than the first and earlier than the second time, `false` otherwise.
 
 ### `$isOutside()`
-**Signature:** `$isOutside(ts, type1, value1, offset1, random1, type2, value2, offset2, random2)`
+**Signature:** `$isOutside(ts, type1, value1, offset1, random1, precision1, type2, value2, offset2, random2, precision2)`
 
-Checks if the given timestamp is earlier than the time specified by arguments _type1_, _value1_, _offset1_ and _random1_ or later than the time specified by arguments _type2_, _value2_, _offset2_ and _random2_.
+Checks if the given timestamp is earlier than the time specified by arguments _type1_, _value1_, _offset1_, _random1_ and _precision1_ or later than the time specified by arguments _type2_, _value2_, _offset2_, _random2_ and _precision2_.
 
 #### Arguments
 |Argument|Type|Mandatory|Description|
@@ -283,11 +305,13 @@ Checks if the given timestamp is earlier than the time specified by arguments _t
 |`type1`|String|yes|The type of first time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`value1`|String|yes|The first time value, whose content is depending on the type of first time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`offset1`|String|yes|The offset to the first time in minutes, must be between -300 und +300.|
-|`random1`|String|yes|If `true`, the offset will be randomized between 0 and the given offset value.|
+|`random1`|Boolean|yes|If `true`, the offset will be randomized between 0 and the given offset value.|
+|`precision1`|String|yes|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
 |`type2`|String|yes|The type of second time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`value2`|String|yes|The second time value, whose content is depending on the type of second time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`offset2`|String|yes|The offset to the second time in minutes, must be between -300 und +300.|
-|`random2`|String|yes|If `true`, the offset will be randomized between 0 and the given offset value.|
+|`random2`|Boolean|yes|If `true`, the offset will be randomized between 0 and the given offset value.|
+|`precision2`|String|yes|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
 
 #### Return Value
 `true` if timestamp is earlier than the first or later than the second time, `false` otherwise.

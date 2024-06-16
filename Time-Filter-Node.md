@@ -28,7 +28,7 @@ The following tables explains the selection possibilities:
 |flow.|Base time is taken from a flow context variable.|
 |msg.|Base time is taken from a message property.|
 
-The format for the context variables or message properties containing the base time must be according to the basic format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For stand-alone times the date of the current day is applied.
+The format for the context variables or message properties containing the base time must be according to the basic format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the current day is applied.
 
 ## Evaluation
 Specifies the evaluation method for forwarding messages based on the results of the [conditions](#conditions).
@@ -81,28 +81,32 @@ The operator defines the type of operands which are used to evaluate the conditi
 
 | Selection | Description |
 |-----------|-------------|
+|==|This operator checks if the base time is equal to the specified time.|
+|!=|This operator checks if the base time is not equal to the specified time.|
 |before|This operator checks if the base time is earlier than the specified time.|
-|after|This operator checks if the base time is equal to or later than the specified time.|
-|between|This operator checks if the base time is equal to or later than the first and equal to or earlier than the second specified time.|
+|until|This operator checks if the base time is earlier than or equal to the specified time.|
+|since|This operator checks if the base time is equal to or later than the specified time.|
+|after|This operator checks if the base time is later than the specified time.|
+|between|This operator checks if the base time is equal to or later than the first and earlier than or equal to the second specified time.|
 |outside|This operator checks if the base time is earlier than the first or later than the second specified time.|
 |days|This operator checks if the base time matches special days of a month.|
 |week&nbsp;days|This operator checks if the base time matches one of the selected week days.|
 |months|This operator checks if the base time matches one of the selected months.|
 
 ### Operands
-For operators _before_ and _after_ a single comparison time and for operators _between_ and _outside_ two comparison times have to be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). Additionally to what is described there, time filter node supports to enter a time at a specific date if _time of day_ is selected. This can be specified either in region-specific or in ISO 8601 format (see section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input) for examples). For stand-alone times the date of the base time is applied.
-
-If the second time is equal to or before the first time and both times have no explicitly provided date (and hence, the date of the base time is applied), one day is added to the second time, forming a range of a maximum of 24 hours from the first to the second time. If the first and the second time have different dates and the second time is before the first time, the two times are flipped to form a valid range.
-
 ![Time Operands](images/node_switchfilter_operands_time.png)
 
-When selecting _env variable_, _global_, _flow_ or _msg_, the time is retrieved from the specified environment variable, context variable or property of the input message. The time can be provided in the basic or extended format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For stand-alone times the date of the base time is applied.
+For operators _==_, _!=_, _before_, _until_, _since_ and _after_ a single comparison time and for operators _between_ and _outside_ two comparison times have to be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). Additionally to what is described there, time filter node supports to enter a time at a specific date if _time of day_ is selected. This can be specified either in region-specific or in ISO 8601 format (see section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input) for examples). For time-only values the date of the base time is applied.
 
-When clicking on the expand/collapse arrow on the right side, an additional row appears, where an offset and optional randomization corresponding to the operand can be configured.
+When selecting _env variable_, _global_, _flow_ or _msg_, the time is retrieved from the specified environment variable, context variable or property of the input message. The time can be provided in the basic or extended format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the base time is applied.
+
+When clicking on the expand/collapse arrow on the right side of some of the operands, an additional row appears. Here, an (optionally randomized) offset and the precision for the comparison corresponding to the operand can be configured.
 
 ![Time Offset](images/node_switchfilter_operands_time_expanded.png)
 
-The offset will be added to or subtracted from the operand time and must be entered in minutes in the range of -300 to +300. If _Randomized_ is selected, the offset will be randomized between 0 and the specified value.
+The offset will be added to or subtracted from the operand time and must be entered in minutes in the range of -300 to +300. If the checkbox to the right of the offset is selected, the offset will be randomized between 0 and the specified value. The precision specifies the least significant part of the operand's date and time that will be considered at most for the comparison. E.g., when selecting _millisecond_ (the default), all parts from year up to millisecond will be considered. Selecting for instance _hour_ will only consider the year, the month, the day and the hour, but not the minute, the second and the millisecond.
+
+If the second time is equal to or before the first time and both times have no explicitly provided date (and hence, the date of the base time is applied), one day is added to the second time, forming a range of a maximum of 24 hours from the first to the second time. If the first and the second time have different dates and the second time is before the first time, the two times are flipped to form a valid range.
 
 For operator _days_ the type of days can be selected from the dropdown box. The provided possibilities are described in more detail in the following table.
 
@@ -163,14 +167,14 @@ When selecting _context_ in the source group of the dropdown menu, an environmen
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
-| `operator` | String | The operator for comparison, which can be one of "before", "after", "between", "outside", "days", "weekdays" or "months". |
+| `operator` | String | The operator for comparison, which can be one of "equal", "notEqual", "before", "until", "since", "after", "between", "outside", "days", "weekdays" or "months". |
 | `operands` | Object, Array | The operand(s) for comparison, see below for content. |
 
 If `operator` is:
-- "before" or "after", `operands` must be an object.
+- "equal", "notEqual", "before", "until", "since" or "after", `operands` must be an object.
 - "between" or "outside", `operands` must be an array containing two objects corresponding to the first and second operand.
 
-Above mentioned objects must follow the structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
+Above mentioned objects must follow the structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). Additionally, the operand object may contain the property `precision`. The property must be a string and can be one of "millisecond", "second", "minute", "hour", "day", "month" or "year".
 
 If `operator` is "days", `operands` must be an object containing the following properties:
 
@@ -209,16 +213,18 @@ Condition evaluates to true if base time is between sunset minus 15 minutes (ran
     "operands":
     [
         {
-            "type":   "sun",
-            "value":  "sunset",
-            "offset": -15,
-            "random": true
+            "type":      "sun",
+            "value":     "sunset",
+            "offset":    -15,
+            "random":    true,
+            "precision": "minute"
         },
         {
-            "type":   "time",
-            "value":  "22:30",
-            "offset": 0,
-            "random": false
+            "type":      "time",
+            "value":     "22:30",
+            "offset":    0,
+            "random":    false,
+            "precision": "minute"
         }
     ]
 }

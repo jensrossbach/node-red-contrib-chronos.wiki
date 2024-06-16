@@ -45,7 +45,7 @@ The following table describes how the expression result is interpreted.
 
 | Type | Range | Description |
 | ------ | -------- | ----------- |
-| String | Point in time must be at least one millisecond from now and must not be more than one week in the future. | String representation of the absolute date and time at which queued messages should be forwarded. The string must follow the basic format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For stand-alone times the date of the current day is applied. |
+| String | Point in time must be at least one millisecond from now and must not be more than one week in the future. | String representation of the absolute date and time at which queued messages should be forwarded. The string must follow the basic format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the current day is applied. |
 | Number | 1&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;604800000 | The relative time span in milliseconds after which queued messages should be forwarded. |
 | Number | now&nbsp;+&nbsp;1&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;now&nbsp;+&nbsp;604800000 | The absolute date and time in milliseconds elapsed since the UNIX epoch at which queued messages should be forwarded. |
 
