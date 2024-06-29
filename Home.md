@@ -8,21 +8,28 @@ The following nodes are available, please click on the link to get further help.
 
 [**Configuration Node**](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node)
 
-**Flow Nodes**
-* [Scheduler Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Scheduler-Node)<br>
-  Schedules the transmission of messages or setting of global/flow variables at specific times.
-* [State Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/State-Node)<br>
-  Maintains a state whose value is changed at specific times under consideration of specific conditions.
-* [Repeat Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Repeat-Node)<br>
-  Repeats each message passing through the node based on a configurable interval.
-* [Delay Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Delay-Node)<br>
-  Delays each message passing through the node for a configurable amount of time or until a specific point in time is reached.
-* [Time Switch Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node)<br>
-  Routes messages based on a specific time.
-* [Time Filter Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node)<br>
-  Filters messages based on a specific time.
-* [Time Change Node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Change-Node)<br>
-  Modifies time values in messages or context stores.
+### Flow Nodes
+* [**Scheduler Node**](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Scheduler-Node)<br>
+  Schedules the transmission of messages or setting of global/flow variables at specific times.<br>
+  ![Scheduler Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/scheduler.png)
+* [**State Node**](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/State-Node)<br>
+  Maintains a state whose value is changed at specific times under consideration of specific conditions.<br>
+  ![State Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/state.png)
+* [**Repeat Node**](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Repeat-Node)<br>
+  Repeats each message passing through the node based on a configurable interval.<br>
+  ![Repeat Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/repeat.png)
+* [**Delay Node**](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Delay-Node)<br>
+  Delays each message passing through the node for a configurable amount of time or until a specific point in time is reached.<br>
+  ![Delay Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/delay.png)
+* [**Time Switch Node**](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node)<br>
+  Routes messages based on a specific time.<br>
+  ![Time Switch Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/switch.png)
+* [**Time Filter Node**](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node)<br>
+  Filters messages based on a specific time.<br>
+  ![Time Filter Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/filter.png)
+* [**Time Change Node**](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Change-Node)<br>
+  Modifies time values in messages or context stores.<br>
+  ![Time Change Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/change.png)
 
 # Common Functions
 Functionality which is common to all nodes is explained in the following chapters.
