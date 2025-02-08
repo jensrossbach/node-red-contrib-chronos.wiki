@@ -1,4 +1,4 @@
-The delay node is similar to the Node-RED delay node but additionally to delaying messages for a certain (optionally random) amount of time, it can also queue incoming messages until a specific point in time is reached. The time can be either manually entered or based on sun or moon position. Upon reaching the target time, all messages in the queue are forwarded to the output port of the node.
+The delay node is similar to the Node-RED delay node but additionally to delaying messages for a certain (optionally random) amount of time, it can also queue incoming messages until a specific point in time is reached or until a specific control message is sent to the node. The delay can be specified in various ways including sun or moon position based times. Upon reaching the target time or receiving a special control message, all messages in the queue are forwarded to the output port of the node.
 
 ![Delay Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/delay.png)
 
@@ -15,7 +15,7 @@ The name is optional and can be used to better distinguish different delay until
 The configuration node to be used must be selected here.
 
 ## Delay
-The delay during which incoming messages are queued can be configured as fixed duration, random duration, point in time when the delay ends or by a custom expression.
+The delay during which incoming messages are queued can be configured as fixed duration, random duration, point in time when the delay ends or by a custom expression. It can also be set to unlimited for a complete control over the queuing period from outside.
 
 ### Fixed Duration
 ![Fixed Duration](images/node_delay_fixed_duration.png)
@@ -55,7 +55,18 @@ Alternatively, the delay can be taken from an environment or context variable or
 
 ![Custom Context](images/node_delay_custom_context.png)
 
+### Unlimited
+When the delay type is set to _Unlimited_, queued messages will never be sent out automatically after some delay period but instead, the message queue must be flushed explicitly via an appropriate input message (see section [Input](#input) below).
+
 ## Options
+If option _Limit queue to X messages_ is selected, an upper limit for the message queue can be specified and the queue will never exceed this limit. The behavior for an incoming message when the queue is full can be selected under _When message arrives on input and queue is full_:
+
+| Option                | Description                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------- |
+| drop incoming message | The incoming message will immediately be discarded and not enqueued.                        |
+| drop oldest message   | The oldest message in the queue will be dropped and the incoming message will be enqueued.  |
+| flush oldest message  | The oldest message in the queue will be sent out and the incoming message will be enqueued. |
+
 If the option _Preserve control properties in messages_ is selected, control properties as described in section [Input](#input) below are not deleted from enqueued input messages and hence still be present in the messages when they are sent to the output port.
 
 If the option _Ignore control properties in messages_ is selected, control properties as described in section [Input](#input) below are ignored. This is useful if messages to be delayed contain properties with the same names as the control properties and hence prevents their misinterpretation.

@@ -212,6 +212,8 @@ Set the global variable "bar" from disk context store to `42`
 
 ## Options
 
+If the option _Start with disabled schedule_ is selected, the configured schedule will be disabled initially after the node starts (e.g., after a re-deploy of the flow or after Node-RED starts).
+
 By default, the node has a single output port and all output messages, independent from the originating schedule event, are sent through this port. However, if the option _Dedicated output ports for schedule events_ is selected, the node will potentially spawn multiple output ports instead of a single one.
 
 ![Multiple Output Ports](images/node_scheduler_multi_port.png)
@@ -225,7 +227,7 @@ If the option _Output port for event times_ is selected, yet another output port
 |`msg.payload`|Number|The timestamp of the scheduled time for the next/upcoming schedule event.|
 |`msg.events`|Array|Timestamps of the scheduled times of all configured schedule events. The index in the array matches the position of the event in the configuration.|
 
-If the option _Start with disabled schedule_ is selected, the configured schedule will be disabled initially after the node starts (e.g., after a re-deploy of the flow or after Node-RED starts).
+If option _Delay messages on start by X second(s)_ is selected, any message that is scheduled to be sent directly when the node starts (like for instance event time messages) is delayed by the specified time (defaults to 0.1 seconds).
 
 # Input
 The scheduler node can be programmatically controlled via specifically formed input messages.
