@@ -61,14 +61,15 @@ Depending on the trigger and state configuration, configured conditions and time
 ### States
 The states tab contains the list of defined state values that will be activated at the configured times. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. The number displayed to the left of each state is the identifier which can be used in input messages to explicitly activate specific states (see section [Input](#input) below). Each entry in the list can be configured as described in the following chapters.
 
-**Note:** Do not specify multiple states with the same trigger time. This is not meaningful and in such case, only one of the states would be activated at the specified time.
+> [!IMPORTANT]
+> Do not specify multiple states with the same trigger time. This is not meaningful and in such case, only one of the states would be activated at the specified time.
 
 #### Trigger
 The first row defines the trigger for the state, i.e. the time when the state will be activated (provided that the [conditions](#conditions) match) or a manual trigger.
 
 ![Event Trigger](images/node_statescheduler_trigger.png)
 
-The time can be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). On the right to the time input is a numeric field where an offset can be specified which will be added to or subtracted from the event time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
+The time can be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). On the right to the time input are two numeric fields where an offset and a randomization span can be specified. The offset must be entered in the range of -300 to +300 minutes and will be added to or subtracted from the event time. If a randomization span between 1 and 300 minutes is specified, the offset will be randomized within that time span whereat the specified offset denotes the center of the randomization span.
 
 If _manual trigger_ is selected from the dropdown menu, the state will not be automatically activated based on time. Instead, the state can only be activated manually via an input message with a "set" command (see section [Input](#input) below for more information about supported input messages).
 
@@ -232,9 +233,11 @@ If `msg.timeout` is a number, the value is interpreted as minutes. Alternatively
 
 If no timeout is specified, the state remains active until the chronologically next state according to the configured trigger time and conditions is activated (either actively by the state node itself or by an external trigger source in passive trigger mode). If the state actually changed by the "trigger", "set" or "reset" command, the output of the activated state is sent or stored.
 
-**Hint:** State identifiers to be used with commands "trigger" and "set" are displayed in the state list next to each entry.
+> [!TIP]
+> State identifiers to be used with commands "trigger" and "set" are displayed in the state list next to each entry.
 
-**Note:** Resuming automatic state changes with the command "resume" does not reset the current state to the last state that would have normally been activated during paused period. If you also want to have the state reset, additionally send a message with the "reset" command.
+> [!NOTE]
+> Resuming automatic state changes with the command "resume" does not reset the current state to the last state that would have normally been activated during paused period. If you also want to have the state reset, additionally send a message with the "reset" command.
 
 ### Examples
 The following examples are JSON representations of the complete input message.
@@ -342,7 +345,7 @@ The following example is a JSON representation of the complete input message. In
                     "type":   "sun",
                     "value":  "sunset",
                     "offset": 30,
-                    "random": true
+                    "random": 20
                 },
                 "state":  // overrides the value of the first state
                 {
@@ -355,7 +358,7 @@ The following example is a JSON representation of the complete input message. In
                     "type":   "time",
                     "value":  "22:30",
                     "offset": 0,
-                    "random": true
+                    "random": 30
                 },
                 "state":  // overrides the value of the second state
                 {

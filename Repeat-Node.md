@@ -65,7 +65,7 @@ The following attributes are only available if a specific ending time has been s
 Any date entered or selected here is used as the date when the ending time applies. The entered value must be in the form `YYYY-MM-DD`. If no date is provided, the ending time is assumed to be at the same date at which the input message has been received.
 
 #### Offset
-An offset can be specified which will be added to or subtracted from the ending time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
+An offset can be entered in the range of -300 to +300 minutes and will be added to or subtracted from the ending time. If a randomization span between 1 and 300 minutes is specified in the second numeric field, the offset will be randomized within that time span whereat the specified offset denotes the center of the randomization span.
 
 ## Options
 The option _When message arrives on input_ allows to fine-tune the behavior on message ingress. The override column specifies the value that has to be used in the `msg.ingress` property for overriding the configuration.
@@ -141,7 +141,7 @@ Repeats this message every half hour from Monday to Friday (independent from con
 }
 ```
 
-Repeats this message according to configured interval until sunset minus 15 minutes (randomized):
+Repeats this message according to configured interval until sunset minus 15 minutes (randomized across 30 minutes):
 ```javascript
 {
     "payload": "My repeating message",
@@ -150,7 +150,7 @@ Repeats this message according to configured interval until sunset minus 15 minu
         "type":   "sun",
         "value":  "sunset",
         "offset": -15,
-        "random": true
+        "random": 30
     }
 }
 ```

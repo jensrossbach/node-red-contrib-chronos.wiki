@@ -104,7 +104,7 @@ When clicking on the expand/collapse arrow on the right side of some of the oper
 
 ![Time Offset](images/node_switchfilter_operands_time_expanded.png)
 
-The offset will be added to or subtracted from the operand time and must be entered in minutes in the range of -300 to +300. If the checkbox to the right of the offset is selected, the offset will be randomized between 0 and the specified value. The precision specifies the least significant part of the operand's date and time that will be considered at most for the comparison. E.g., when selecting _millisecond_ (the default), all parts from year up to millisecond will be considered. Selecting for instance _hour_ will only consider the year, the month, the day and the hour, but not the minute, the second and the millisecond.
+The offset must be entered in the range of -300 to +300 minutes and will be added to or subtracted from the operand time. If a randomization span between 1 and 300 minutes is specified in the second numeric field, the offset will be randomized within that time span whereat the specified offset denotes the center of the randomization span. The precision specifies the least significant part of the operand's date and time that will be considered at most for the comparison. E.g., when selecting _millisecond_ (the default), all parts from year up to millisecond will be considered. Selecting for instance _hour_ will only consider the year, the month, the day and the hour, but not the minute, the second and the millisecond.
 
 If the second time is equal to or before the first time and both times have no explicitly provided date (and hence, the date of the base time is applied), one day is added to the second time, forming a range of a maximum of 24 hours from the first to the second time. If the first and the second time have different dates and the second time is before the first time, the two times are flipped to form a valid range.
 
@@ -201,12 +201,12 @@ Condition evaluates to true if base time is before sunrise:
         "type":   "sun",
         "value":  "sunrise",
         "offset": 0,
-        "random": false
+        "random": 0
     }
 }
 ```
 
-Condition evaluates to true if base time is between sunset minus 15 minutes (randomized) and 22:30:
+Condition evaluates to true if base time is between sunset minus 15 minutes (randomized across 30 minutes) and 22:30:
 ```javascript
 {
     "operator": "between",
@@ -216,14 +216,14 @@ Condition evaluates to true if base time is between sunset minus 15 minutes (ran
             "type":      "sun",
             "value":     "sunset",
             "offset":    -15,
-            "random":    true,
+            "random":    30,
             "precision": "minute"
         },
         {
             "type":      "time",
             "value":     "22:30",
             "offset":    0,
-            "random":    false,
+            "random":    0,
             "precision": "minute"
         }
     ]

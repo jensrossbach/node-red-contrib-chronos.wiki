@@ -30,7 +30,8 @@ The action defines the type of operation to be executed. The provided possibilit
 
 The target defines the input value that will be set or modified. This can be either a message property, a flow variable or a global variable. Depending on the time mode, the value is interpreted and generated differently.
 
-**Note:** If the target value is a global or flow context variable, intermediate results of rules for the same target will be stored in the variable during rule processing before the final rule applies its result.
+> [!NOTE]
+> If the target value is a global or flow context variable, intermediate results of rules for the same target will be stored in the variable during rule processing before the final rule applies its result.
 
 #### Moment Mode
 In moment mode, the value is interpreted as timestamp value in either basic or extended format, see section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input) for more information. For time-only values the date of the current day is applied. The resulting value produced by a [Set](#set-action) or [Change](#change-action) action (see below) will be a numerical UTC timestamp represented as number of milliseconds elapsed since the UNIX epoch. Please be aware that numerical UTC timestamps do **not** carry any time zone information. If you need a time value for local time in a specific time zone, you have to convert it with the [Convert](#convert-action) action into a string-based format.

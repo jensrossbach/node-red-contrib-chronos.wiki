@@ -175,8 +175,8 @@ Returns the time according to the given time string or number at the date from t
 |--------|----|--------|-----------|
 |`ts`|Number, String|yes|Timestamp for the date part, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument.|
 |`time`|Number, String|yes|Time as number or string. In case of a string, the format must be the same as described in section [Time Input](#time-input). In case of a number, it must contain the number of milliseconds elapsed since midnight.|
-|`offset`|Number|no|Offset to add to or subtract from the time, must be in minutes between -300 and +300.|
-|`random`|Boolean|no|If `true`, offset will be randomized between 0 and the provided value.|
+|`offset`|Number|no|Offset to add to or subtract from the time; must be in minutes between -300 and +300.|
+|`random`|Number|no|Offset randomization span with `offset` being the center; must be in minutes between 0 and 300.|
 
 #### Return Value
 The return value is a timstamp as number of milliseconds since the Unix epoch.
@@ -189,10 +189,10 @@ Returns the sun time for the given sun position name at the date from the provid
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp for the date part, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument.|
-|`pos`|String|yes|Name of the sun position, can be one of "nightEnd", "nauticalDawn", "dawn", "sunrise", "sunriseEnd", "goldenHourEnd", "solarNoon", "goldenHour", "sunsetStart", "sunset", "dusk", "nauticalDusk", "night" or "nadir".|
-|`offset`|Number|no|Offset to add to or subtract from the time, must be in minutes between -300 and +300.|
-|`random`|Boolean|no|If `true`, offset will be randomized between 0 and the provided value.|
+|`ts`|Number, String|yes|Timestamp for the date part; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument.|
+|`pos`|String|yes|Name of the sun position; one of "nightEnd", "nauticalDawn", "dawn", "sunrise", "sunriseEnd", "goldenHourEnd", "solarNoon", "goldenHour", "sunsetStart", "sunset", "dusk", "nauticalDusk", "night" or "nadir".|
+|`offset`|Number|no|Offset to add to or subtract from the time; must be in minutes between -300 and +300.|
+|`random`|Number|no|Offset randomization span with `offset` being the center; must be in minutes between 0 and 300.|
 
 #### Return Value
 The return value is a timstamp as number of milliseconds since the Unix epoch.
@@ -205,10 +205,10 @@ Returns the moon time for the given moon position name at the date from the prov
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp for the date part, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument.|
-|`pos`|String|yes|Name of the moon position, can be one of "rise" or "set".|
-|`offset`|Number|no|Offset to add to or subtract from the time, must be in minutes between -300 and +300.|
-|`random`|Boolean|no|If `true`, offset will be randomized between 0 and the provided value.|
+|`ts`|Number, String|yes|Timestamp for the date part; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument.|
+|`pos`|String|yes|Name of the moon position; one of "rise" or "set".|
+|`offset`|Number|no|Offset to add to or subtract from the time; must be in minutes between -300 and +300.|
+|`random`|Number|no|Offset randomization span with `offset` being the center; must be in minutes between 0 and 300.|
 
 #### Return Value
 The return value is a timstamp as number of milliseconds since the Unix epoch.
@@ -224,12 +224,12 @@ Checks if the given timestamp is equal to the time specified by arguments _type_
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
-|`type`|String|yes|The type of time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`type`|String|yes|The type of time; one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`value`|String|yes|The time value, whose content is depending on the type of time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
-|`offset`|String|no|The offset to the time in minutes, must be between -300 und +300.|
-|`random`|Boolean|no|If `true`, the offset will be randomized between 0 and the given offset value.|
-|`precision`|String|no|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
+|`offset`|String|no|The offset to the time in minutes; must be between -300 und +300.|
+|`random`|Number|no|Offset randomization span with `offset` being the center; must be in minutes between 0 and 300.|
+|`precision`|String|no|The precision for comparison; one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
 
 #### Return Value
 `true` if timestamp is earlier, `false` otherwise.
@@ -242,12 +242,12 @@ Checks if the given timestamp is earlier than the time specified by arguments _t
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
-|`type`|String|yes|The type of time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`type`|String|yes|The type of time; one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`value`|String|yes|The time value, whose content is depending on the type of time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
-|`offset`|String|no|The offset to the time in minutes, must be between -300 und +300.|
-|`random`|Boolean|no|If `true`, the offset will be randomized between 0 and the given offset value.|
-|`precision`|String|no|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
+|`offset`|String|no|The offset to the time in minutes; must be between -300 und +300.|
+|`random`|Number|no|Offset randomization span with `offset` being the center; must be in minutes between 0 and 300.|
+|`precision`|String|no|The precision for comparison; one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
 
 #### Return Value
 `true` if timestamp is earlier, `false` otherwise.
@@ -260,12 +260,12 @@ Checks if the given timestamp is later than the time specified by arguments _typ
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
-|`type`|String|yes|The type of time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`type`|String|yes|The type of time; one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`value`|String|yes|The time value, whose content is depending on the type of time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
-|`offset`|String|no|The offset to the time in minutes, must be between -300 und +300.|
-|`random`|Boolean|no|If `true`, the offset will be randomized between 0 and the given offset value.|
-|`precision`|String|no|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
+|`offset`|String|no|The offset to the time in minutes; must be between -300 und +300.|
+|`random`|Number|no|Offset randomization span with `offset` being the center; must be in minutes between 0 and 300.|
+|`precision`|String|no|The precision for comparison; one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
 
 #### Return Value
 `true` if timestamp is equal or later, `false` otherwise.
@@ -278,17 +278,17 @@ Checks if the given timestamp is equal to or later than the time specified by ar
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
-|`type1`|String|yes|The type of first time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`type1`|String|yes|The type of first time; one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`value1`|String|yes|The first time value, whose content is depending on the type of first time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
-|`offset1`|String|yes|The offset to the first time in minutes, must be between -300 und +300.|
-|`random1`|Boolean|yes|If `true`, the offset will be randomized between 0 and the given offset value.|
-|`precision1`|String|yes|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
-|`type2`|String|yes|The type of second time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
+|`offset1`|Number|yes|The offset to the first time in minutes; must be between -300 und +300.|
+|`random1`|Number|yes|Offset randomization span with `offset1` being the center; must be in minutes between 0 and 300.|
+|`precision1`|String|yes|The precision for comparison; one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
+|`type2`|String|yes|The type of second time; one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`value2`|String|yes|The second time value, whose content is depending on the type of second time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
-|`offset2`|String|yes|The offset to the second time in minutes, must be between -300 und +300.|
-|`random2`|Boolean|yes|If `true`, the offset will be randomized between 0 and the given offset value.|
-|`precision2`|String|yes|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
+|`offset2`|Number|yes|The offset to the second time in minutes; must be between -300 und +300.|
+|`random2`|Number|yes|Offset randomization span with `offset2` being the center; must be in minutes between 0 and 300.|
+|`precision2`|String|yes|The precision for comparison; one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
 
 #### Return Value
 `true` if timestamp is equal to or later than the first and earlier than the second time, `false` otherwise.
@@ -301,17 +301,17 @@ Checks if the given timestamp is earlier than the time specified by arguments _t
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
-|`type1`|String|yes|The type of first time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`type1`|String|yes|The type of first time; one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`value1`|String|yes|The first time value, whose content is depending on the type of first time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
-|`offset1`|String|yes|The offset to the first time in minutes, must be between -300 und +300.|
-|`random1`|Boolean|yes|If `true`, the offset will be randomized between 0 and the given offset value.|
-|`precision1`|String|yes|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
-|`type2`|String|yes|The type of second time, which can be one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
+|`offset1`|Number|yes|The offset to the first time in minutes; must be between -300 und +300.|
+|`random1`|Number|yes|Offset randomization span with `offset1` being the center; must be in minutes between 0 and 300.|
+|`precision1`|String|yes|The precision for comparison; one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
+|`type2`|String|yes|The type of second time; one of "time", "sun", "moon" or "custom", see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
 |`value2`|String|yes|The second time value, whose content is depending on the type of second time, see also [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#time-input).|
-|`offset2`|String|yes|The offset to the second time in minutes, must be between -300 und +300.|
-|`random2`|Boolean|yes|If `true`, the offset will be randomized between 0 and the given offset value.|
-|`precision2`|String|yes|The precision for comparison, one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
+|`offset2`|Number|yes|The offset to the second time in minutes; must be between -300 und +300.|
+|`random2`|Number|yes|Offset randomization span with `offset2` being the center; must be in minutes between 0 and 300.|
+|`precision2`|String|yes|The precision for comparison; one of "millisecond", "second", "minute", "hour", "day", "month" or "year".|
 
 #### Return Value
 `true` if timestamp is earlier than the first or later than the second time, `false` otherwise.
@@ -324,8 +324,8 @@ Checks if the day of the given timestamp matches the provided type of day and if
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
-|`day`|String|no|Type of day, can be one of "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "day", "workday" or "weekend". If omitted, "day" (i.e., any day) is assumed.|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`day`|String|no|Type of day; one of "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "day", "workday" or "weekend". If omitted, "day" (i.e., any day) is assumed.|
 
 #### Return Value
 `true` for a match, `false` otherwise.
@@ -338,8 +338,8 @@ Checks if the day of the given timestamp matches the provided type of day and if
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
-|`day`|String|no|Type of day, can be one of "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday" or "day". If omitted, "day" (i.e., any day) is assumed.|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`day`|String|no|Type of day; one of "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday" or "day". If omitted, "day" (i.e., any day) is assumed.|
 
 #### Return Value
 `true` for a match, `false` otherwise.
@@ -351,8 +351,8 @@ Checks if the day of the given timestamp matches the provided type of day and if
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
-|`day`|String|no|Type of day, can be one of "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday" or "day". If omitted, "day" (i.e., any day) is assumed.|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`day`|String|no|Type of day; one of "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday" or "day". If omitted, "day" (i.e., any day) is assumed.|
 
 #### Return Value
 `true` for a match, `false` otherwise.
@@ -365,8 +365,8 @@ Checks if the day of the given timestamp matches the provided type of day and if
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
-|`day`|String|no|Type of day, can be one of "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday" or "day". If omitted, "day" (i.e., any day) is assumed.|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`day`|String|no|Type of day; one of "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday" or "day". If omitted, "day" (i.e., any day) is assumed.|
 
 #### Return Value
 `true` for a match, `false` otherwise.
@@ -379,8 +379,8 @@ Checks if the day of the given timestamp matches the provided type of day and if
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
-|`day`|String|no|Type of day, can be one of "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday" or "day". If omitted, "day" (i.e., any day) is assumed.|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`day`|String|no|Type of day; one of "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday" or "day". If omitted, "day" (i.e., any day) is assumed.|
 
 #### Return Value
 `true` for a match, `false` otherwise.
@@ -393,8 +393,8 @@ Checks if the day of the given timestamp matches the provided type of day and if
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
-|`day`|String|no|Type of day, can be one of "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "day", "workday" or "weekend". If omitted, "day" (i.e., any day) is assumed.|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`day`|String|no|Type of day; one of "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "day", "workday" or "weekend". If omitted, "day" (i.e., any day) is assumed.|
 
 #### Return Value
 `true` for a match, `false` otherwise.
@@ -407,7 +407,7 @@ Checks if the given timestamp matches a specific day of a specific month or of a
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
 |`day`|Number|yes|The day of the month (1..31).|
 |`month`|Number|no|The number of the month (1..12). If omitted, matches any month.|
 
@@ -422,7 +422,7 @@ Checks if the given timestamp matches one of the given weekdays.
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
 |`days`|Object|yes|May contain boolean properties with names of days of the week. If `true`, the timestamp must match that weekday, if `false` or not present, the timestamp must not match that weekday.|
 
 #### Return Value
@@ -436,7 +436,7 @@ Checks if the given timestamp matches one of the given months.
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date (today), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
 |`months`|Object|yes|May contain boolean properties with names of months of the year. If `true`, the timestamp must match that month, if `false` or not present, the timestamp must not match that month.|
 
 #### Return Value
@@ -450,7 +450,7 @@ Evaluates the given condition against the provided timestamp.
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument; for the configured base time, pass the variable `$baseTime`.|
 |`condition`|Object|yes|Condition to evaluate, must be in the same format as conditions that can be loaded from context variables.|
 
 #### Return Value
@@ -467,8 +467,8 @@ Sets the given part to the provided value and returns the modified timestamp.
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument.|
-|`part`|String|yes|Name of the part to set, can be one of "year", "quarter", "month", "week", "weekday", "day", "hour", "minute", "second" or "millisecond".|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument.|
+|`part`|String|yes|Name of the part to set; one of "year", "quarter", "month", "week", "weekday", "day", "hour", "minute", "second" or "millisecond".|
 |`value`|Number|yes|Value to set the part of the timestamp to.|
 
 #### Return Value
@@ -482,9 +482,9 @@ Adds time to the given timestamp and returns the modified timestamp.
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument.|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument.|
 |`value`|Number|yes|Amount of time to add.|
-|`unit`|String|yes|Unit of time, can be one of "years", "quarters", "months", "weeks", "days", "hours", "minutes", "seconds" or "milliseconds".|
+|`unit`|String|yes|Unit of time; one of "years", "quarters", "months", "weeks", "days", "hours", "minutes", "seconds" or "milliseconds".|
 
 #### Return Value
 The return value is a timstamp as number of milliseconds since the Unix epoch.
@@ -497,9 +497,9 @@ Subtracts time from the given timestamp and returns the modified timestamp.
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument.|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument.|
 |`value`|Number|yes|Amount of time to subtract.|
-|`unit`|String|yes|Unit of time, can be one of "years", "quarters", "months", "weeks", "days", "hours", "minutes", "seconds" or "milliseconds".|
+|`unit`|String|yes|Unit of time; one of "years", "quarters", "months", "weeks", "days", "hours", "minutes", "seconds" or "milliseconds".|
 
 #### Return Value
 The return value is a timstamp as number of milliseconds since the Unix epoch.
@@ -512,8 +512,8 @@ Sets the given part to its start value and returns the modified timestamp.
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument.|
-|`part`|String|yes|Part to set to the start value, can be one of "year", "quarter", "month", "week", "day", "hour", "minute", "second" or "millisecond".|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument.|
+|`part`|String|yes|Part to set to the start value; one of "year", "quarter", "month", "week", "day", "hour", "minute", "second" or "millisecond".|
 
 #### Return Value
 The return value is a timstamp as number of milliseconds since the Unix epoch.
@@ -526,8 +526,8 @@ Sets the given part to its end value and returns the modified timestamp.
 #### Arguments
 |Argument|Type|Mandatory|Description|
 |--------|----|--------|-----------|
-|`ts`|Number, String|yes|Timestamp, must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument.|
-|`part`|String|yes|Part to set to the end value, can be one of "year", "quarter", "month", "week", "day", "hour", "minute", "second" or "millisecond".|
+|`ts`|Number, String|yes|Timestamp; must be either a number of milliseconds since the Unix epoch or a string that is parsable by moment.js. For the current date and time (now), pass the result of the JSONata built-in function `millis()` as argument.|
+|`part`|String|yes|Part to set to the end value; one of "year", "quarter", "month", "week", "day", "hour", "minute", "second" or "millisecond".|
 
 #### Return Value
 The return value is a timstamp as number of milliseconds since the Unix epoch.

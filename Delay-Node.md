@@ -34,7 +34,7 @@ If _Random value always in milliseconds granularity_ is activated, the random va
 
 When the delay type is set to _Point in Time_, the delay is configured via an absolute point in time at which it ends. The time when the message buffer shall be flushed and all queued messages shall be forwarded to the output port can be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration).
 
-An offset can be specified which will be added to or subtracted from the target time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
+An offset can be entered in the range of -300 to +300 minutes and will be added to or subtracted from the target time. If a randomization span between 1 and 300 minutes is specified in the second numeric field, the offset will be randomized within that time span whereat the specified offset denotes the center of the randomization span.
 
 ### Custom
 ![Custom JSONata](images/node_delay_custom_jsonata.png)
@@ -150,7 +150,7 @@ Delays message for 2 seconds:
 }
 ```
 
-Changes target time to sunset minus 15 minutes (randomized):
+Changes target time to sunset minus 15 minutes (randomized across 30 minutes):
 ```javascript
 {
     "payload": "My overriding message",
@@ -159,7 +159,7 @@ Changes target time to sunset minus 15 minutes (randomized):
         "type":   "sun",
         "value":  "sunset",
         "offset": -15,
-        "random": true
+        "random": 30
     }
 }
 ```

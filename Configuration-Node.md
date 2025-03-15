@@ -24,7 +24,8 @@ The entered coordinates or the coordinates retrieved from environment variables 
 #### Time Zone
 The name of a valid [time zone identifier](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). If omitted, the time zone configured on the host which runs Node-RED is used.
 
-**Note:** A programmatic calculation of the time zone from the geographical coordinates is not performed! The reason is that this would require a large database to be included in the Node-RED contribution package and a regular update of that database.
+> [!IMPORTANT]
+> A programmatic calculation of the time zone from the geographical coordinates is not performed! The reason is that this would require a large database to be included in the Node-RED contribution package and a regular update of that database.
 
 ### Custom Sun Positions
 
@@ -43,4 +44,5 @@ This field specifies the name of the position for rising sun (i.e., in the morni
 #### Set Name (🡫)
 This field specifies the name of the position for setting sun (i.e., in the evening).
 
-**Note:** Names can be composed of letters, digits and underscores and must be unique.
+> [!NOTE]
+> Names can be composed of letters, digits and underscores and must be unique.

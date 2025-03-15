@@ -179,18 +179,18 @@ The _**structured**_ format describes a time without date <sup>[\[3\]](#footnote
 | `type` | String | The type of time, which can be one of "time", "sun", "moon" or "custom", see also section [UI Configuration](#ui-configuration) above. |
 | `value` | String, Number | The time value, whose content is depending on the type of time. In case of type "time", the value may be provided as 12 or 24 hour time string or as number of milliseconds elapsed since midnight. Predefined sun and moon times have to be specified with their keywords (see section [UI Configuration](#ui-configuration) above), custom sun times have to be specified by their configured custom sun time rise or set name (see section [Custom Sun Positions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node#custom-sun-positions) for more information). |
 | `offset` | Number | The offset to the time in minutes, must be between -300 und +300. |
-| `random` | Boolean | If `true`, the offset will be randomized between 0 and the given offset value. |
+| `random` | Number | Offset randomization span in minutes with `offset` being the center, must be between 0 and 300 (whereat 0 means no randomization). |
 
 Some nodes support additional time types and/or additional properties, these are described on the corresponding pages.
 
 #### Examples
-Sunset minus 15 minutes (randomized):
+Sunset minus 15 minutes (randomized in the range from sunset minus 35 minutes until sunset plus 5 minutes):
 ```javascript
 {
     "type":   "sun",
     "value":  "sunset",
     "offset": -15,
-    "random": true
+    "random": 40
 }
 ```
 
@@ -200,7 +200,7 @@ Half past ten in the evening:
     "type":   "time",
     "value":  "22:30",
     "offset": 0,
-    "random": false
+    "random": 0
 }
 ```
 
@@ -210,7 +210,7 @@ Half past ten in the evening:
     "type":   "time",
     "value":  59100000,
     "offset": 0,
-    "random": false
+    "random": 0
 }
 ```
 
@@ -220,7 +220,7 @@ Custom sun position "blueHourDawn" plus 20 minutes:
     "type":   "custom",
     "value":  "blueHourDawn",
     "offset": 20,
-    "random": false
+    "random": 0
 }
 ```
 

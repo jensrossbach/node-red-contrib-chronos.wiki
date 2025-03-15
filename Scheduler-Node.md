@@ -24,7 +24,7 @@ The first row defines the trigger for the event.
 
 ![Event Trigger](images/node_statescheduler_trigger.png)
 
-The time can be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). On the right to the time input is a numeric field where an offset can be specified which will be added to or subtracted from the event time. The offset must be entered in minutes and can be in the range of -300 to +300. If the checkbox on the right side is selected, the offset will be randomized between 0 and the specified value.
+The time can be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). On the right to the time input are two numeric fields where an offset and a randomization span can be specified. The offset must be entered in the range of -300 to +300 minutes and will be added to or subtracted from the event time. If a randomization span between 1 and 300 minutes is specified, the offset will be randomized within that time span whereat the specified offset denotes the center of the randomization span.
 
 #### Cron Table
 
@@ -328,16 +328,16 @@ The following example is a JSON representation of the complete input message.
             "type":   "time",
             "value":  "22:30",
             "offset": 0,
-            "random": false
+            "random": 0
         },
-        // override second schedule event to trigger at sunset minus 15 minutes (randomized) and override output
+        // override second schedule event to trigger at sunset minus 15 minutes (randomized across 30 minutes) and override output
         {
             "trigger":
             {
                 "type":   "sun",
                 "value":  "sunset",
                 "offset": -15,
-                "random": true
+                "random": 30
             },
             "output":
             {
@@ -369,7 +369,7 @@ The following examples are JSON representations of the complete input message.
             "type":   "sun",
             "value":  "sunrise",
             "offset": 30,
-            "random": true
+            "random": 20
         },                        // override second event to trigger at sunrise with random offset
         null,                     // ignore third event (do nothing with it)
         "trigger",                // trigger fourth event
