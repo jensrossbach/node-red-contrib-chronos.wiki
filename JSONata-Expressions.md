@@ -14,13 +14,37 @@ Contains information about the associated configuration node. The variable is an
 | Property | Type | Description |
 | ---------| ---- | ----------- |
 | `name` | String | The name of the assigned configuration node. |
-| `latitude` | Number | The latitude configured in the assigned configuration node. |
-| `longitude` | Number | The longitude configured in the assigned configuration node. |
-| `timezone` | String | The time zone configured in the assigned configuration node. |
+| `latitude` | Number | The latitude configured in the assigned configuration node or `null` if the latitude is configured as global context variable. Use `$getLatitude()` in this case. |
+| `longitude` | Number | The longitude configured in the assigned configuration node or `null` if the longitude is configured as global context variable. Use `$getLongitude()` in this case. |
+| `timezone` | String | The time zone configured in the assigned configuration node or `null` if the time zone is configured as global context variable. Use `$getTimeZone()` in this case. |
 | `locale` | String | The locale configured in the Node-RED instance or - if not specified - the locale of the OS running Node-RED. |
 
 # Common Functions
 The common functions are described below.
+
+### `$getLatitude()`
+**Signature:** `$getLatitude()`
+
+Returns the latitude configured in the assigned configuration node. If the latitude is configured as global context variable, it is retrieved from that variable on-the-fly.
+
+#### Return Value
+The latitude as number between -90° and 90°.
+
+### `$getLongitude()`
+**Signature:** `$getLongitude()`
+
+Returns the longitude configured in the assigned configuration node. If the longitude is configured as global context variable, it is retrieved from that variable on-the-fly.
+
+#### Return Value
+The longitude as number between -180° and 180°.
+
+### `$getTimeZone()`
+**Signature:** `$getTimeZone()`
+
+Returns the time zone configured in the assigned configuration node. If the time zone is configured as global context variable, it is retrieved from that variable on-the-fly.
+
+#### Return Value
+The time zone as string containing a <a href="https://en.wikipedia.org/wiki/List_of_tz_database_time_zones">time zone identifier</a>.
 
 ### `$millisecond()`
 **Signature:** `$millisecond(ts)`
