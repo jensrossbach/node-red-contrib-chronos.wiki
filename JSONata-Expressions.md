@@ -238,7 +238,7 @@ Returns the moon time for the given moon position name at the date from the prov
 The return value is a timstamp as number of milliseconds since the Unix epoch.
 
 # Time Switch/Filter Node Functions
-The following functions are specific to the [Time Switch](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node) and [Time Filter](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node) node.
+The following functions are specific to the [Time Switch](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node) and [Time Filter](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node) node (only available in moment mode).
 
 ### `$isSame()`
 **Signature:** `$isSame(ts, type, value, offset, random, precision)`

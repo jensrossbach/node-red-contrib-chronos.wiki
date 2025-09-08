@@ -6,7 +6,7 @@ The time filter node is similar to the time switch node but instead of routing m
 On the configuration page, various settings of the node can be configured.
 
 ## General
-![General Configuration](images/node_switchfilter_general.png)
+![General Configuration](images/node_general.png)
 
 ### Name
 The name is optional and can be used to better distinguish different time filter nodes. If omitted, a default name is displayed on the node instance.
@@ -14,12 +14,30 @@ The name is optional and can be used to better distinguish different time filter
 ### Configuration
 The configuration node to be used must be selected here.
 
+### Reference
+This specifies the time reference for the [base time](#base-time) (see below). If set to _absolute time_, the node is in moment mode and all conditions are compared with the absolute base time. Otherwise, the node is in duration mode and all conditions are compared with the time span between reference time and base time (which is referred to as base duration).
+
+![Base Time](images/node_switchfilter_reference.png)
+
+The reference time has to be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). Additionally to what is described there, time filter node supports to enter a time at a specific date if _time of day_ is selected. This can be specified either in region-specific or in ISO 8601 format (see section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input) for examples). For time-only values the date of the current day is applied.
+
+Furthermore, the following possibilities are given:
+
+| Selection | Description |
+|-----------|-------------|
+|env variable|Reference time is taken from an environment variable.|
+|global.|Reference time is taken from a global context variable.|
+|flow.|Reference time is taken from a flow context variable.|
+|msg.|Reference time is taken from a message property.|
+
+The format for the environment/context variables or message properties containing the reference time must be according to the basic format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the current day is applied.
+
 ### Base Time
-The base time specifies the time that is compared with the operands of the conditions. Different sources for the base time can be selected via the popup menu:
+The base time specifies the absolute time or - if a reference time is specified - the end of a time span (base duration) that is compared with the operands of the conditions. Different sources for the base time can be selected via the popup menu.
 
 ![Base Time](images/node_switchfilter_basetime.png)
 
-The following tables explains the selection possibilities:
+The following table explains the selection possibilities:
 
 | Selection | Description |
 |-----------|-------------|
@@ -72,17 +90,20 @@ $condition[3] and (topic = "lights")
 ```
 
 ## Conditions
-The conditions are evaluated against the configured base time. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. Each entry in the list can be configured as follows:
+The conditions are evaluated against the configured base time or duration. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. Each entry in the list is assigned to a dedicated output port indicated by the number on the right side.
 
-### Operator
-![Operator](images/node_switchfilter_operator.png)
+### Moment Mode
+The following sections explain the possible conditions in moment mode.
+
+#### Operator
+![Operator](images/node_switchfilter_operator_moment.png)
 
 The operator defines the type of operands which are used to evaluate the condition. The provided possibilities are described in more detail in the following table.
 
 | Selection | Description |
 |-----------|-------------|
-|==|This operator checks if the base time is equal to the specified time.|
-|!=|This operator checks if the base time is not equal to the specified time.|
+|&equals;|This operator checks if the base time is equal to the specified time.|
+|&ne;|This operator checks if the base time is not equal to the specified time.|
 |before|This operator checks if the base time is earlier than the specified time.|
 |until|This operator checks if the base time is earlier than or equal to the specified time.|
 |since|This operator checks if the base time is equal to or later than the specified time.|
@@ -93,10 +114,10 @@ The operator defines the type of operands which are used to evaluate the conditi
 |week&nbsp;days|This operator checks if the base time matches one of the selected week days.|
 |months|This operator checks if the base time matches one of the selected months.|
 
-### Operands
+#### Operands
 ![Time Operands](images/node_switchfilter_operands_time.png)
 
-For operators _==_, _!=_, _before_, _until_, _since_ and _after_ a single comparison time and for operators _between_ and _outside_ two comparison times have to be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). Additionally to what is described there, time filter node supports to enter a time at a specific date if _time of day_ is selected. This can be specified either in region-specific or in ISO 8601 format (see section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input) for examples). For time-only values the date of the base time is applied.
+For operators _&equals;_, _&ne;_, _before_, _until_, _since_ and _after_ a single comparison time and for operators _between_ and _outside_ two comparison times have to be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). Additionally to what is described there, time filter node supports to enter a time at a specific date if _time of day_ is selected. This can be specified either in region-specific or in ISO 8601 format (see section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input) for examples). For time-only values the date of the base time is applied.
 
 When selecting _env variable_, _global_, _flow_ or _msg_, the time is retrieved from the specified environment variable, context variable or property of the input message. The time can be provided in the basic or extended format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the base time is applied.
 
@@ -151,7 +172,46 @@ For operator _months_ each month of a year can be selected or cleared.
 
 ![Months](images/node_switchfilter_operands_months.png)
 
+### Duration Mode
+The following sections explain the possible conditions in duration mode.
+
+#### Operator
+![Operator](images/node_switchfilter_operator_duration.png)
+
+The operator defines the type of operands which are used to evaluate the condition. The provided possibilities are described in more detail in the following table.
+
+| Selection | Description |
+|-----------|-------------|
+|&equals;|This operator checks if the base duration is equal to the specified duration.|
+|&ne;|This operator checks if the base duration is not equal to the specified duration.|
+|&lt;|This operator checks if the base duration is earlier than the specified duration.|
+|&le;|This operator checks if the base duration is earlier than or equal to the specified duration.|
+|&ge;|This operator checks if the base duration is equal to or later than the specified duration.|
+|&gt;|This operator checks if the base duration is later than the specified duration.|
+|between|This operator checks if the base duration is equal to or later than the first and earlier than or equal to the second specified duration.|
+|outside|This operator checks if the base duration is earlier than the first or later than the second specified duration.|
+|otherwise|This operator evaluates to true if all other conditions do not match.|
+
+> [!IMPORTANT]
+> Operator _otherwise_ is only allowed once per node instance and must not be the only condition.
+
+#### Operands
+![Time Operands](images/node_switchfilter_operands_duration.png)
+
+For operators _&equals;_, _&ne;_, _&lt;_, _&le;_, _&ge;_ and _&gt;_ a single comparison duration and for operators _between_ and _outside_ two comparison durations have to be specified.
+
+When selecting _number_, the duration can be specified as a number and the unit of the duration can be selected from the dropdown box on the right side. If _string_ is selected, the duration can bespecified in the form `d.hh:mm:ss.SSS` or in ISO-8601 format.
+
+When selecting _env variable_, _global_, _flow_ or _msg_, the duration is retrieved from the specified environment variable, context variable or property of the input message. The duration can be provided as described in the following table:
+
+| Type | Description |
+|-----------|-------------|
+|Number|Duration must be provided as a number of milliseconds.|
+|String|Duration must be provided as a string in the form `d.hh:mm:ss.SSS` or in ISO-8601 format.|
+
 ### Source
+The source operators are mostly the same for moment and duration mode and only differ slightly (the differences are described below).
+
 ![Source](images/node_switchfilter_source.png)
 
 The source group specifies the data source for the condition. The provided possibilities are described in more detail in the following table.
@@ -161,9 +221,13 @@ The source group specifies the data source for the condition. The provided possi
 |expression|The condition result is taken from the provided JSONata expression.|
 |context|The condition is loaded from an enviroment or a context variable.|
 
-When selecting _expression_ in the source group of the dropdown menu, a JSONata expression must be specified which must result in a boolean value. All properties from the input message can be accessed and the base time is available through the variable `$baseTime`. Additionally there are some common expression variables and function extensions provided, see [JSONata Expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) for details.
+When selecting _expression_ in the source group of the dropdown menu, a JSONata expression must be specified which must result in a boolean value. All properties from the input message can be accessed and the base time is available through the variable `$baseTime`. In duration mode, the reference time can be accessed through the variable `$refTime` and the duration can be accessed through the variable `$duration`. Additionally there are some common expression variables and function extensions provided, see [JSONata Expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) for details.
 
-When selecting _context_ in the source group of the dropdown menu, an environment variable or a global or flow context variable can be specified from which the condition as a whole will be loaded at runtime. This allows dynamic configuration of one or more conditions and is useful when using the node in a sub flow or if the data for the conditions should be retrieved from a runtime source like e.g., a Node-RED dashboard UI. In contrast to the functionality described in section [Operands](#operands) above to retrieve single times from environment or context variables, here you can specify whole conditions including offsets for time-based operators as well as _days_, _week days_ and _months_ operators in such variables. The content of the variables is loaded on message ingress and must be an object with the following properties:
+When selecting _context_ in the source group of the dropdown menu, an environment variable or a global or flow context variable can be specified from which the condition as a whole will be loaded at runtime. This allows dynamic configuration of one or more conditions and is useful when using the node in a sub flow or if the data for the conditions should be retrieved from a runtime source like e.g., a Node-RED dashboard UI. In contrast to the functionality described in operands sections above to retrieve single times/durations from environment or context variables, here you can specify whole conditions.
+
+#### Moment Mode
+
+For moment mode, dynamic configuration includes the operators, the times, possibly with offsets if applicable as well as _days_, _week days_ and _months_ operators. The content of the variables is loaded on message ingress and must be an object with the following properties:
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
@@ -189,9 +253,25 @@ If `operator` is "weekdays", `operands` must be an object. It may contain boolea
 
 If `operator` is "months", `operands` must be an object. It may contain boolean properties with names of months of the year. If `true`, the condition is fullfilled for base times in that month or not fulfilled if the property is `false` or not present.
 
+#### Duration Mode
+
+For duration mode, dynamic configuration includes the operators and durations. The content of the variables is loaded on message ingress and must be an object with the following properties:
+
+| Property | Type | Description |
+| -------- | ---- | ----------- |
+| `operator` | String | The operator for comparison, which can be one of "equal", "notEqual", "less", "lessOrEqual", "greaterOrEqual", "greater", "between" or "outside". |
+| `operands` | Number, String, Array | The operand(s) for comparison, see below for content. |
+
+If `operator` is:
+- "equal", "notEqual", "less", "lessOrEqual", "greaterOrEqual" or "greater", `operands` must be a number or a string.
+- "between" or "outside", `operands` must be an array containing two elements being either a number or a string.
+
+If the operand is a number, it represents the duration in milliseconds. If it is a string, it can be specified either in the form `d.hh:mm:ss.SSS` or in ISO 8601 format.
+
 #### Examples
 The following examples are JSON representations of context variables as they can be loaded by the time filter node.
 
+##### Moment Mode
 Condition evaluates to true if base time is before sunrise:
 ```javascript
 {
@@ -282,6 +362,43 @@ Condition evaluates to true if base time is between october and march:
         "november": true,
         "december": true
     }
+}
+```
+
+##### Duration Mode
+Condition evaluates to true if base duration is greater than 3 hours:
+```javascript
+{
+    "operator": "greater",
+    "operands": 10800000
+}
+```
+
+Condition evaluates to true if base duration is between 10 minutes and 5 days:
+```javascript
+{
+    "operator": "between",
+    "operands":
+    [
+        600000,
+        432000000
+    ]
+}
+```
+
+Condition evaluates to true if base duration is less than 2 hours, 15 minutes and 30 seconds:
+```javascript
+{
+    "operator": "less",
+    "operands": "02:15:30"
+}
+```
+
+Condition evaluates to true if base duration is equal to 1 year, 5 months, 3 days and 10 hours:
+```javascript
+{
+    "operator": "equal",
+    "operands": "P1Y5M3DT10H"
 }
 ```
 

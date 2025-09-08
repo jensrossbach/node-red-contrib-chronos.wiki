@@ -47,8 +47,8 @@ The provided possibilities are described in more detail in the following table.
 | Selection | Description |
 |-----------|-------------|
 |time&nbsp;of&nbsp;day|This input type provides the possibility to directly enter the time in either 12 or 24 hour format with or without seconds.|
-|sun&nbsp;position|The sun position input allows the selection of a solar zenith position from a list of predefined definitions. The time is calculated based on the selected sun position.<br>![Sun Position Selection](images/sun_pos_selection.png)|
-|moon&nbsp;position|The moon position input is similar to the sun position input but calculates the time based on the selected position of the moon.<br>![Moon Position Selection](images/moon_pos_selection.png)|
+|sun&nbsp;position|The sun position input allows the selection of a solar zenith position from a list of predefined definitions. The time is calculated based on the selected sun position.<br>![Sun Position Selection](images/sun_pos_selection.png)<br>When hovering with the mouse over the selected sun position name, a preview of the time is shown. This preview is the next time from now according to the sun position.|
+|moon&nbsp;position|The moon position input is similar to the sun position input but calculates the time based on the selected position of the moon.<br>![Moon Position Selection](images/moon_pos_selection.png)<br>When hovering with the mouse over the selected moon position name, a preview of the time is shown. This preview is the next time from now according to the moon position.|
 |custom&nbsp;sun&nbsp;position|This input type allows to specify one of the user-defined sun positions which can be defined in a [configuration node](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Configuration-Node). The entered name must match the name of the sun position for either the rising or the setting sun.|
 
 The sun positions are described in the following table:
