@@ -186,10 +186,10 @@ The operator defines the type of operands which are used to evaluate the conditi
 |&ne;|This operator checks if the base duration is not equal to the specified duration.|
 |&lt;|This operator checks if the base duration is earlier than the specified duration.|
 |&le;|This operator checks if the base duration is earlier than or equal to the specified duration.|
-|&ge;|This operator checks if the base duration is equal to or later than the specified duration.|
-|&gt;|This operator checks if the base duration is later than the specified duration.|
-|between|This operator checks if the base duration is equal to or later than the first and earlier than or equal to the second specified duration.|
-|outside|This operator checks if the base duration is earlier than the first or later than the second specified duration.|
+|&ge;|This operator checks if the base duration is equal to or greater than the specified duration.|
+|&gt;|This operator checks if the base duration is greater than the specified duration.|
+|between|This operator checks if the base duration is equal to or greater than the first and earlier than or equal to the second specified duration.|
+|outside|This operator checks if the base duration is earlier than the first or greater than the second specified duration.|
 |otherwise|This operator evaluates to true if all other conditions do not match.|
 
 > [!IMPORTANT]
