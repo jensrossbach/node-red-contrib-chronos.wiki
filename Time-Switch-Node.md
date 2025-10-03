@@ -19,7 +19,7 @@ This specifies the time reference for the [base time](#base-time) (see below). I
 
 ![Base Time](images/node_switchfilter_reference.png)
 
-The reference time has to be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). Additionally to what is described there, time switch node supports to enter a time at a specific date if _time of day_ is selected. This can be specified either in region-specific or in ISO 8601 format (see section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input) for examples). For time-only values the date of the current day is applied.
+The reference time has to be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). Additionally to what is described there, time switch node supports to enter a time at a specific date if _time of day_ is selected. This can be specified either in region-specific or in ISO 8601 format (see section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input) for examples). For time-only values the date of the current day is applied.
 
 Furthermore, the following possibilities are given:
 
@@ -30,7 +30,7 @@ Furthermore, the following possibilities are given:
 |flow.|Reference time is taken from a flow context variable.|
 |msg.|Reference time is taken from a message property.|
 
-The format for the environment/context variables or message properties containing the reference time must be according to the basic format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the current day is applied.
+The format for the environment/context variables or message properties containing the reference time must be according to the basic format as described in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the current day is applied.
 
 ### Base Time
 The base time specifies the absolute time or - if a reference time is specified - the end of a time span (base duration) that is compared with the operands of the conditions. Different sources for the base time can be selected via the popup menu.
@@ -46,7 +46,7 @@ The following table explains the selection possibilities:
 |flow.|Base time is taken from a flow context variable.|
 |msg.|Base time is taken from a message property.|
 
-The format for the context variables or message properties containing the base time must be according to the basic format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the current day is applied.
+The format for the context variables or message properties containing the base time must be according to the basic format as described in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the current day is applied.
 
 ## Conditions
 The conditions are evaluated against the configured base time or duration. New entries can be added to the list using the button at the bottom. Existing entries can be reordered or deleted. Each entry in the list is assigned to a dedicated output port indicated by the number on the right side.
@@ -80,9 +80,9 @@ The operator defines the type of operands which are used to evaluate the conditi
 #### Operands
 ![Time Operands](images/node_switchfilter_operands_time.png)
 
-For operators _&equals;_, _&ne;_, _before_, _until_, _since_ and _after_ a single comparison time and for operators _between_ and _outside_ two comparison times have to be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). Additionally to what is described there, time switch node supports to enter a time at a specific date if _time of day_ is selected. This can be specified either in region-specific or in ISO 8601 format (see section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input) for examples). For time-only values the date of the base time is applied.
+For operators _&equals;_, _&ne;_, _before_, _until_, _since_ and _after_ a single comparison time and for operators _between_ and _outside_ two comparison times have to be specified as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration). Additionally to what is described there, time switch node supports to enter a time at a specific date if _time of day_ is selected. This can be specified either in region-specific or in ISO 8601 format (see section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input) for examples). For time-only values the date of the base time is applied.
 
-When selecting _env variable_, _global_, _flow_ or _msg_, the time is retrieved from the specified environment variable, context variable or property of the input message. The time can be provided in the basic or extended format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the base time is applied.
+When selecting _env variable_, _global_, _flow_ or _msg_, the time is retrieved from the specified environment variable, context variable or property of the input message. The time can be provided in the basic or extended format as described in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the base time is applied.
 
 When clicking on the expand/collapse arrow on the right side of some of the operands, an additional row appears. Here, an (optionally randomized) offset and the precision for the comparison corresponding to the operand can be configured.
 
@@ -163,14 +163,9 @@ The operator defines the type of operands which are used to evaluate the conditi
 
 For operators _&equals;_, _&ne;_, _&lt;_, _&le;_, _&ge;_ and _&gt;_ a single comparison duration and for operators _between_ and _outside_ two comparison durations have to be specified.
 
-When selecting _number_, the duration can be specified as a number and the unit of the duration can be selected from the dropdown box on the right side. If _string_ is selected, the duration can bespecified in the form `d.hh:mm:ss.SSS` or in ISO-8601 format.
+When selecting _number_, the duration can be specified as a number and the unit of the duration can be selected from the dropdown box on the right side. If _string_ is selected, the duration can be specified in the form `d.hh:mm:ss.SSS` or in ISO-8601 format (see also duration format in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input)).
 
-When selecting _env variable_, _global_, _flow_ or _msg_, the duration is retrieved from the specified environment variable, context variable or property of the input message. The duration can be provided as described in the following table:
-
-| Type | Description |
-|-----------|-------------|
-|Number|Duration must be provided as a number of milliseconds.|
-|String|Duration must be provided as a string in the form `d.hh:mm:ss.SSS` or in ISO-8601 format.|
+When selecting _env variable_, _global_, _flow_ or _msg_, the duration is retrieved from the specified environment variable, context variable or property of the input message. The duration can be provided in the duration format as described in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
 
 ### Source
 The source operators are mostly the same for moment and duration mode and only differ slightly (the differences are described below).
@@ -184,7 +179,7 @@ The source group specifies the data source for the condition. The provided possi
 |expression|The condition result is taken from the provided JSONata expression.|
 |context|The condition is loaded from an enviroment or a context variable.|
 
-When selecting _expression_ in the source group of the dropdown menu, a JSONata expression must be specified which must result in a boolean value. All properties from the input message can be accessed and the base time is available through the variable `$baseTime`. In duration mode, the reference time can be accessed through the variable `$refTime` and the duration can be accessed through the variable `$duration`. Additionally there are some common expression variables and function extensions provided, see [JSONata Expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) for details.
+When selecting _expression_ in the source group of the dropdown menu, a JSONata expression must be specified which must result in a boolean value. All properties from the input message can be accessed and the base time is available through the variable `$baseTime`. In duration mode, the reference time can be accessed through the variable `$refTime` and the base duration can be accessed through the variable `$baseDuration`. Additionally there are some common expression variables and function extensions provided, see [JSONata Expressions](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/JSONata-Expressions) for details.
 
 When selecting _context_ in the source group of the dropdown menu, an environment variable or a global or flow context variable can be specified from which the condition as a whole will be loaded at runtime. This allows dynamic configuration of one or more conditions and is useful when using the node in a sub flow or if the data for the conditions should be retrieved from a runtime source like e.g., a Node-RED dashboard UI. In contrast to the functionality described in operands sections above to retrieve single times/durations from environment or context variables, here you can specify whole conditions.
 
@@ -201,7 +196,7 @@ If `operator` is:
 - "equal", "notEqual", "before", "until", "since" or "after", `operands` must be an object.
 - "between" or "outside", `operands` must be an array containing two objects corresponding to the first and second operand.
 
-Above mentioned objects must follow the structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). Additionally, the operand object may contain the property `precision`. The property must be a string and can be one of "millisecond", "second", "minute", "hour", "day", "month" or "year".
+Above mentioned objects must follow the structured input format as described in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). Additionally, the operand object may contain the property `precision`. The property must be a string and can be one of "millisecond", "second", "minute", "hour", "day", "month" or "year".
 
 If `operator` is "days", `operands` must be an object containing the following properties:
 
@@ -229,7 +224,7 @@ If `operator` is:
 - "equal", "notEqual", "less", "lessOrEqual", "greaterOrEqual" or "greater", `operands` must be a number or a string.
 - "between" or "outside", `operands` must be an array containing two elements being either a number or a string.
 
-If the operand is a number, it represents the duration in milliseconds. If it is a string, it can be specified either in the form `d.hh:mm:ss.SSS` or in ISO 8601 format.
+The operand values must be provided in the duration format as described in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
 
 #### Examples
 The following examples are JSON representations of context variables as they can be loaded by the time switch node.

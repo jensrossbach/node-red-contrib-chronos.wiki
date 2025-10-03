@@ -9,7 +9,7 @@ The common variables are described below.
 Contains the configured name of the node or an empty string in case no name has been set.
 
 ### `$config`
-Contains information about the associated configuration node. The variable is an object and has the following proerties:
+Contains information about the associated configuration node. The variable is an object and has the following properties:
 
 | Property | Type | Description |
 | ---------| ---- | ----------- |

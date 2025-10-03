@@ -49,7 +49,7 @@ If _env variable_, _global_ or _flow_ is selected from the dropdown menu, the tr
 
 ![Dynamic Event Trigger](images/node_statescheduler_dynamic_trigger.png)
 
-The content of such an environment, global or flow variable must follow the basic, extended or structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). The support for basic and extended formats is limited to time-only values, however. For the structured format, the scheduler node additionally supports the type "crontab", corresponding to the cron table trigger type. For this type, properties `offset` and `random` can be omitted.
+The content of such an environment, global or flow variable must follow the basic, extended or structured input format as described in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). The support for basic and extended formats is limited to time-only values, however. For the structured format, the scheduler node additionally supports the type "crontab", corresponding to the cron table trigger type. For this type, properties `offset` and `random` can be omitted.
 
 Trigger times from environment or context variables (except cron table triggers) can have millisecond precision and the node tries to trigger as precisely as possible at that time. However, the exact precision depends on the operating system, the CPU load and some other influencing factors on the Node-RED host and cannot be guaranteed. If multiple events have trigger times within the same second, these events are grouped and triggered together at the full second (i.e., the millisecond part is dismissed).
 
@@ -65,7 +65,7 @@ Trigger hourly:
 }
 ```
 
-See also examples from section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
+See also examples from section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
 
 ### Output
 The next two rows define the output of the event. The scheduler node supports sending messages on its output ports as well as setting variables as a result of triggering events.

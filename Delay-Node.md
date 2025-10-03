@@ -45,7 +45,7 @@ The following table describes how the expression result is interpreted.
 
 | Type | Range | Description |
 | ------ | -------- | ----------- |
-| String | Point in time must be at least one millisecond from now and must not be more than one week in the future. | String representation of the absolute date and time at which queued messages should be forwarded. The string must follow the basic format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the current day is applied. |
+| String | Point in time must be at least one millisecond from now and must not be more than one week in the future. | String representation of the absolute date and time at which queued messages should be forwarded. The string must follow the basic format as described in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the current day is applied. |
 | Number | 1&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;604800000 | The relative time span in milliseconds after which queued messages should be forwarded. |
 | Number | now&nbsp;+&nbsp;1&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;now&nbsp;+&nbsp;604800000 | The absolute date and time in milliseconds elapsed since the UNIX epoch at which queued messages should be forwarded. |
 
@@ -110,7 +110,7 @@ The property must have the following content:
 | `unit`| String | yes | The unit for the duration range, one of "milliseconds", "seconds", "minutes", "hours" or "days". |
 | `randomizerMillis`| Boolean | no | If `true`, the random value will always be in milliseconds granularity. |
 
-If a property called `when` is present in the input message, the delay type is set to point in time and the target time for forwarding all currently and later enqueued messages is overridden. The format of the property `when` must follow the structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
+If a property called `when` is present in the input message, the delay type is set to point in time and the target time for forwarding all currently and later enqueued messages is overridden. The format of the property `when` must follow the structured input format as described in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
 
 If multiple of these overriding properties are present in the input message, property `randomDuration` takes precedence over property `fixedDuration` and property `when` takes precedence over property `randomDuration`.
 

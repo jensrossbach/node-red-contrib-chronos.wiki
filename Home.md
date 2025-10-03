@@ -22,13 +22,13 @@ The following nodes are available, please click on the link to get further help.
   Delays each message passing through the node for a configurable amount of time or until a specific point in time is reached.<br>
   ![Delay Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/delay.png)
 * [**Time Switch Node**](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Switch-Node)<br>
-  Routes messages based on a specific time.<br>
+  Routes messages based on a specific time or duration.<br>
   ![Time Switch Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/switch.png)
 * [**Time Filter Node**](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Filter-Node)<br>
-  Filters messages based on a specific time.<br>
+  Filters messages based on a specific time or duration.<br>
   ![Time Filter Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/filter.png)
 * [**Time Change Node**](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Time-Change-Node)<br>
-  Modifies time values in messages or context stores.<br>
+  Modifies time and duration values in messages or context stores.<br>
   ![Time Change Node](https://github.com/jensrossbach/node-red-contrib-chronos/blob/main/images/change.png)
 
 # Common Functions
@@ -244,7 +244,7 @@ Timespan strings have the form `d.hh:mm:ss.SSS` where `d` is the number of full 
 | `M`  | Amount of minutes.                                                      |
 | `S`  | Amount of seconds.                                                      |
 
-### Examples
+#### Examples
 Duration of 2 days, 7 hours, 25 minutes, 54 seconds and 235 milliseconds as number of milliseconds:
 ```javascript
 199554235

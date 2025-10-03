@@ -38,7 +38,7 @@ The following table describes how the expression result is interpreted.
 
 | Type | Range | Description |
 | ------ | -------- | ----------- |
-| String | Point in time must be at least one second from now and must not be more than one week in the future. | String representation of the absolute date and time of the next repetition. The string must follow the basic format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the current day is applied. |
+| String | Point in time must be at least one second from now and must not be more than one week in the future. | String representation of the absolute date and time of the next repetition. The string must follow the basic format as described in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). For time-only values the date of the current day is applied. |
 | Number | 1000&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;604800000 | The relative time span in milliseconds until the next repetition. |
 | Number | now&nbsp;+&nbsp;1000&nbsp;&le;&nbsp;_n_&nbsp;&le;&nbsp;now&nbsp;+&nbsp;604800000 | The absolute date and time of the next repetition in milliseconds elapsed since the UNIX epoch. |
 
@@ -57,7 +57,7 @@ If _next message_ is selected, this will be the only stop condition.
 
 Otherwise a specific point in time can be configured as additional ending condition according to description in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#ui-configuration) or a JSONata expression can be specified which must result in either `true` (stop condition is reached) or `false` (stop condition is not yet reached). Within the JSONata expression, the time of the next repetition can be accessed through expression variable `$next`.
 
-Alternatively, the repetition stop condition can be taken from an environment or context variable or an arbitrary property of the input message. The content of such an environment/context variable or message property must follow the basic, extended or structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
+Alternatively, the repetition stop condition can be taken from an environment or context variable or an arbitrary property of the input message. The content of such an environment/context variable or message property must follow the basic, extended or structured input format as described in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
 
 The following attributes are only available if a specific ending time has been selected.
 
@@ -105,7 +105,7 @@ If a property called `interval` is present in the input message, the interval fo
 
 The presence of property `interval` in the input message switches the repeat node to simple mode. The presence of property `crontab` switches to advanced mode respectively. If multiple of these properties are present in the input message, property `crontab` takes precedence over property `interval`.
 
-If a property called `until` is present in the input message, the condition when message sending repetition should end is overridden. The property may be `null`, in this case the repetition ends only upon reception of the next message (this is equal to selecting _next message_ as condition in the configuration UI). The format of the property `until` must follow the structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). Additionally, the repeat node supports the property `until.date` containing the date of the ending time in the form `YYYY-MM-DD`.
+If a property called `until` is present in the input message, the condition when message sending repetition should end is overridden. The property may be `null`, in this case the repetition ends only upon reception of the next message (this is equal to selecting _next message_ as condition in the configuration UI). The format of the property `until` must follow the structured input format as described in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). Additionally, the repeat node supports the property `until.date` containing the date of the ending time in the form `YYYY-MM-DD`.
 
 Please note that the above control and override properties only affect the behavior and repetition of the input message in which they are actually contained.
 

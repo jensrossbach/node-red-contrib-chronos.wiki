@@ -77,7 +77,7 @@ If _env variable_, _global_ or _flow_ is selected from the dropdown menu, the tr
 
 ![Dynamic Trigger](images/node_statescheduler_dynamic_trigger.png)
 
-The content of such an environment, global or flow variable must follow the basic, extended or structured input format as described in section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). The support for basic and extended formats is limited to time-only values, however. For the structured format, the state node additionally supports the type "manual", corresponding to the manual trigger type. For this type, properties `value`, `offset` and `random` can be omitted.
+The content of such an environment, global or flow variable must follow the basic, extended or structured input format as described in section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input). The support for basic and extended formats is limited to time-only values, however. For the structured format, the state node additionally supports the type "manual", corresponding to the manual trigger type. For this type, properties `value`, `offset` and `random` can be omitted.
 
 ##### Examples
 
@@ -90,7 +90,7 @@ The following example is a JSON representation of environment or context variabl
 }
 ```
 
-See also examples from section [Time Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
+See also examples from section [Time Input → External Input](https://github.com/jensrossbach/node-red-contrib-chronos/wiki/Home#external-input).
 
 #### State Value
 The second row defines the value of the state. Different types of values are supported (the types are not described in more detail as they are provided by Node-RED and should be well known):
